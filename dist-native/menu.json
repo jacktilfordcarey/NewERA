@@ -1,0 +1,3428 @@
+{
+  "Categories": [
+    "\u5348\u9910\u5957\u9910",
+    "\u9C7C",
+    "\u732A\u8089",
+    "\u725B\u7F8A",
+    "\u9E21\u9E2D",
+    "\u5E72\u9505",
+    "\u5BB6\u5E38",
+    "\u51C9\u83DC",
+    "\u6D77\u9C9C",
+    "\u9752\u83DC",
+    "\u751C\u54C1",
+    "\u4E3B\u98DF",
+    "\u5BB6\u5E38\u5C0F\u7092",
+    "\u6C64",
+    "\u725B",
+    "\u65E5\u5F0F\u8C46\u8150",
+    "\u706B\u9505",
+    "White Wines",
+    "\u5934\u76D8",
+    "\u9E21",
+    "\u7092\u9762 (Fried Noodles",
+    "\u65B0\u83DC",
+    "\u5957\u9910",
+    "\u52A0 (Add-ons",
+    "\u514D (Exclusions",
+    "\u9C9C\u9C7F",
+    "\u6C64\uFF08\u5927\uFF09"
+  ],
+  "Items": [
+    {
+      "Code": "9",
+      "NameEn": "Spicy Braised and Fried Hairtail",
+      "NameZh": "\u9EBB\u8FA3\u9999\u70B8\u7096\u5E26\u9C7C",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "2",
+      "NameEn": "Squirrel-Shaped Fish",
+      "NameZh": "\u677E\u9F20\u9C7C",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "11",
+      "NameEn": "Fish Slices with Chopped Chili",
+      "NameZh": "\u5241\u6912\u9C7C\u7247",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "3",
+      "NameEn": "Sweet and Sour Fish",
+      "NameZh": "\u7CD6\u918B\u9C7C\u5757",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "4",
+      "NameEn": "Twice-Cooked Fish Slices",
+      "NameZh": "\u56DE\u9505\u9C7C\u7247",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "5",
+      "NameEn": "Steamed Sea Bass",
+      "NameZh": "\u6E05\u84B8\u9C88\u9C7C",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "6",
+      "NameEn": "Chongqing Grilled Fish",
+      "NameZh": "\u91CD\u5E86\u70E4\u9C7C",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "7",
+      "NameEn": "Braised hairtail",
+      "NameZh": "\u7EA2\u70E7\u5E26\u9C7C",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "8",
+      "NameEn": "Pickled Cabbage Fish",
+      "NameZh": "\u9178\u83DC\u9C7C",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "6a",
+      "NameEn": "\u91CD\u5E86\u70E4fish \u002B\u83DC",
+      "NameZh": "\u91CD\u5E86\u70E4\u9C7C\u002B\u83DC",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "7a",
+      "NameEn": "Pan-Fried Hairtail",
+      "NameZh": "\u5E72\u714E\u5E26\u9C7C",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "x10",
+      "NameEn": "Poached Fish in Chili Oil",
+      "NameZh": "\u6C34\u716E\u9C7C",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "11a",
+      "NameEn": "Cabbage Lettuce with Fermented Black Bean and Dace",
+      "NameZh": "\u8C46\u8C49\u9CAE\u9C7C\u6CB9\u9EA6\u83DC",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "n01",
+      "NameEn": "Cabbage Lettuce with Fermented Black Bean and Dace",
+      "NameZh": "\u8C46\u8C49\u9CAE\u9C7C\u6CB9\u9EA6\u83DC",
+      "Category": "\u9C7C",
+      "Price": 0
+    },
+    {
+      "Code": "x44",
+      "NameEn": "Crispy sand-style spare ribs",
+      "NameZh": "\u98CE\u6C99\u6392\u9AA8",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x28",
+      "NameEn": "Shredded Pork with Garlic Sauce",
+      "NameZh": "\u9C7C\u9999\u8089\u4E1D",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x29",
+      "NameEn": "Braised Pork with Potatoes",
+      "NameZh": "\u7EA2\u70E7\u8089\u571F\u8C46",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x37",
+      "NameEn": "\u4E94\u82B1\u8089\u51BBtofu \u767D\u83DC",
+      "NameZh": "\u4E94\u82B1\u8089\u51BB\u8C46\u8150\u767D\u83DC",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "10",
+      "NameEn": "Shredded Pork with Garlic Sauce",
+      "NameZh": "\u9C7C\u9999\u8089\u4E1D",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "14",
+      "NameEn": "Hunan Stir-Fried Pork",
+      "NameZh": "\u6E56\u5357\u5C0F\u7092\u8089",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "15",
+      "NameEn": "Sweet and Sour Crispy Pork",
+      "NameZh": "\u9505\u5305\u8089",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "16",
+      "NameEn": "Stir-Fried Pork Tenderloin",
+      "NameZh": "\u6E9C\u8089\u6BB5",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "17",
+      "NameEn": "Beijing sauce shredded pork",
+      "NameZh": "\u4EAC\u9171\u8089\u4E1D",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "18",
+      "NameEn": "Coriander-fried shredded tripe",
+      "NameZh": "\u82AB\u7206\u809A\u4E1D",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "19",
+      "NameEn": "\u6E9Cpork intestine",
+      "NameZh": "\u6E9C\u80A5\u80A0",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "20",
+      "NameEn": "\u6E9Cpork liver",
+      "NameZh": "\u6E9C\u809D\u5C16",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "21",
+      "NameEn": "\u5E72\u7178pork intestine",
+      "NameZh": "\u5E72\u7178\u80A5\u80A0",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "22",
+      "NameEn": "Maoxuewang Spicy Hot Pot",
+      "NameZh": "\u6BDB\u8840\u65FA",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "22b",
+      "NameEn": "Braised Spare Ribs",
+      "NameZh": "\u7EA2\u70E7\u6392\u9AA8",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "23c",
+      "NameEn": "Pickled cabbage \u6C46pork belly",
+      "NameZh": "\u9178\u83DC\u6C46\u767D\u8089",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "23d",
+      "NameEn": "Pickled cabbage \u7096spare ribs",
+      "NameZh": "\u9178\u83DC\u7096\u6392\u9AA8",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "9c",
+      "NameEn": "\u9752\u6912stir-fried shredded pork",
+      "NameZh": "\u9752\u6912\u7092\u8089\u4E1D",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "19h",
+      "NameEn": "Cumin spare ribs \u002Bbitter melon",
+      "NameZh": "\u5B5C\u7136\u6392\u9AA8\u002B\u82E6\u74DC",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "19w",
+      "NameEn": "Cumin spare ribs",
+      "NameZh": "\u5B5C\u7136\u6392\u9AA8",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "19u",
+      "NameEn": "Pickled cabbage stir-fried \u8089",
+      "NameZh": "\u9178\u83DC\u7092\u8089",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "19p",
+      "NameEn": "\u8089stir-fried \u5E72tofu",
+      "NameZh": "\u8089\u7092\u5E72\u8C46\u8150",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x51",
+      "NameEn": "Braised pork trotter",
+      "NameZh": "\u7EA2\u70E7\u732A\u8E44",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x52",
+      "NameEn": "Spicy pork trotter",
+      "NameZh": "\u9EBB\u8FA3\u732A\u8E44",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x46",
+      "NameEn": "Spicy spare ribs",
+      "NameZh": "\u9999\u8FA3\u6392\u9AA8",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x47",
+      "NameEn": "Spare ribs \u70E7potato",
+      "NameZh": "\u6392\u9AA8\u70E7\u571F\u8C46",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x32",
+      "NameEn": "Spicy \u8098\u5B50",
+      "NameZh": "\u9999\u8FA3\u8098\u5B50",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x39",
+      "NameEn": "Guobaorou Sweet and Sour Pork\u6BB5",
+      "NameZh": "\u9505\u5305\u8089\u6BB5",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "23m",
+      "NameEn": "Twice-cooked pork head meat",
+      "NameZh": "\u56DE\u9505\u732A\u5934\u8089",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x48",
+      "NameEn": "Spare ribs \u70E7green beans",
+      "NameZh": "\u6392\u9AA8\u70E7\u56DB\u5B63\u8C46",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "np01",
+      "NameEn": "Braised meatballs \u5B50",
+      "NameZh": "\u7EA2\u70E7\u8089\u4E38\u5B50",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x30",
+      "NameEn": "Sweet and sour pork",
+      "NameZh": "\u9999\u6CE2\u53E4\u8001\u8089",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x23",
+      "NameEn": "Twice-Cooked Pork",
+      "NameZh": "\u56DE\u9505\u8089",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x33",
+      "NameEn": "Braised \u8098\u5B50",
+      "NameZh": "\u7EA2\u70E7\u8098\u5B50",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "np02",
+      "NameEn": "Salt and pepper meatballs \u5B50",
+      "NameZh": "\u6912\u76D0\u8089\u4E38\u5B50",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x25a",
+      "NameEn": "Braised braised pork meatballs",
+      "NameZh": "\u7EA2\u70E7\u72EE\u5B50\u5934",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x48a",
+      "NameEn": "Sweet and Sour Spare Ribs",
+      "NameZh": "\u7CD6\u918B\u6392\u9AA8",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "n02",
+      "NameEn": "Braised braised pork meatballs",
+      "NameZh": "\u7EA2\u70E7\u72EE\u5B50\u5934",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "n03",
+      "NameEn": "Salt and pepper pork \u4E38",
+      "NameZh": "\u6912\u76D0\u732A\u8089\u4E38",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "n04",
+      "NameEn": "Small meatball",
+      "NameZh": "small meatball",
+      "Category": "\u732A\u8089",
+      "Price": 0
+    },
+    {
+      "Code": "x57",
+      "NameEn": "Braised Beef with Potatoes",
+      "NameZh": "\u571F\u8C46\u70E7\u725B\u8169",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "24",
+      "NameEn": "Sizzling plate beef fillet",
+      "NameZh": "\u94C1\u677F\u725B\u67F3",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "25",
+      "NameEn": "Enoki mushroom sliced beef",
+      "NameZh": "\u91D1\u9488\u83C7\u80A5\u725B",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "26",
+      "NameEn": "Enoki mushroom sliced lamb",
+      "NameZh": "\u91D1\u9488\u83C7\u80A5\u7F8A",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "27",
+      "NameEn": "\u585E\u5916small \u5AE9\u7F8A",
+      "NameZh": "\u585E\u5916\u5C0F\u5AE9\u7F8A",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "23a",
+      "NameEn": "\u6C34boiled beef",
+      "NameZh": "\u6C34\u716E\u725B\u8089",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "27b",
+      "NameEn": "Crispy sand-style \u7F8A\u6392",
+      "NameZh": "\u98CE\u6C99\u7F8A\u6392",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "23b",
+      "NameEn": "Braised beef tendon",
+      "NameZh": "\u7EA2\u70E7\u725B\u8E44\u7B4B",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "23E",
+      "NameEn": "Spicy beef tendon",
+      "NameZh": "\u9999\u8FA3\u725B\u8E44\u7B4B",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "x61",
+      "NameEn": "Cumin beef",
+      "NameZh": "\u5B5C\u7136\u725B\u8089",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "x60",
+      "NameEn": "\u849C\u9999beef",
+      "NameZh": "\u849C\u9999\u725B\u8089",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "x58",
+      "NameEn": "Sichuan tofu beef brisket",
+      "NameZh": "\u5DDD\u5473\u8C46\u8150\u725B\u8169",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "27c",
+      "NameEn": "Spicy lamb spine",
+      "NameZh": "\u9EBB\u8FA3\u7F8A\u874E\u5B50",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "61k",
+      "NameEn": "Tomato \u7096beef brisket",
+      "NameZh": "\u756A\u8304\u7096\u725B\u8169",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "23y",
+      "NameEn": "\u9178soup sliced beef",
+      "NameZh": "\u9178\u6C64\u80A5\u725B",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "27d",
+      "NameEn": "Braised lamb spine",
+      "NameZh": "\u7EA2\u70E7\u7F8A\u874E\u5B50",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "9-1",
+      "NameEn": "\u8471\u7206lamb",
+      "NameZh": "\u8471\u7206\u7F8A\u8089",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "27e",
+      "NameEn": "Cumin lamb spine",
+      "NameZh": "\u5B5C\u7136\u7F8A\u874E\u5B50",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "9-2",
+      "NameEn": "Cumin lamb",
+      "NameZh": "\u5B5C\u7136\u7F8A\u8089",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "9-3",
+      "NameEn": "Spicy small stir-fried lamb",
+      "NameZh": "\u9999\u8FA3\u5C0F\u7092\u7F8A\u8089",
+      "Category": "\u725B\u7F8A",
+      "Price": 0
+    },
+    {
+      "Code": "28",
+      "NameEn": "Three-Cup Chicken",
+      "NameZh": "\u4E09\u676F\u9E21",
+      "Category": "\u9E21\u9E2D",
+      "Price": 0
+    },
+    {
+      "Code": "29",
+      "NameEn": "Kung Pao Chicken",
+      "NameZh": "\u5BAB\u4FDD\u9E21\u4E01",
+      "Category": "\u9E21\u9E2D",
+      "Price": 0
+    },
+    {
+      "Code": "30",
+      "NameEn": "Braising sauce duck tongue",
+      "NameZh": "\u70E7\u6C41\u9E2D\u820C",
+      "Category": "\u9E21\u9E2D",
+      "Price": 0
+    },
+    {
+      "Code": "31",
+      "NameEn": "Dry-Fried Spicy Chicken",
+      "NameZh": "\u8FA3\u5B50\u9E21",
+      "Category": "\u9E21\u9E2D",
+      "Price": 0
+    },
+    {
+      "Code": "32",
+      "NameEn": "Sichuan small \u714E\u9E21",
+      "NameZh": "\u56DB\u5DDD\u5C0F\u714E\u9E21",
+      "Category": "\u9E21\u9E2D",
+      "Price": 0
+    },
+    {
+      "Code": "33",
+      "NameEn": "Pickled wild chili stir-fried chicken gizzard",
+      "NameZh": "\u91CE\u5C71\u6912\u7092\u9E21\u80D7",
+      "Category": "\u9E21\u9E2D",
+      "Price": 0
+    },
+    {
+      "Code": "28a",
+      "NameEn": "Chicken stir-fried broccoli",
+      "NameZh": "\u9E21\u8089\u7092\u897F\u5170\u82B1",
+      "Category": "\u9E21\u9E2D",
+      "Price": 0
+    },
+    {
+      "Code": "\u4E2D\u9910",
+      "NameEn": "\u9999\u6CE2sweet and sour chicken",
+      "NameZh": "\u9999\u6CE2\u53E4\u8001\u9E21",
+      "Category": "\u9E21\u9E2D",
+      "Price": 0
+    },
+    {
+      "Code": "9-10",
+      "NameEn": "Farmhouse small stir-fried \u9E21",
+      "NameZh": "\u519C\u5BB6\u5C0F\u7092\u9E21",
+      "Category": "\u9E21\u9E2D",
+      "Price": 0
+    },
+    {
+      "Code": "9-11",
+      "NameEn": "Dry pot spicy duck tongue",
+      "NameZh": "\u5E72\u9505\u9EBB\u8FA3\u9E2D\u820C",
+      "Category": "\u9E21\u9E2D",
+      "Price": 0
+    },
+    {
+      "Code": "xm",
+      "NameEn": "Sichuan Spicy Hot Pot",
+      "NameZh": "\u9EBB\u8FA3\u9999\u9505",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "35",
+      "NameEn": "Dry pot potato \u7247",
+      "NameZh": "\u5E72\u9505\u571F\u8C46\u7247",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "36",
+      "NameEn": "Dry pot pork intestine",
+      "NameZh": "\u5E72\u9505\u80A5\u80A0",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "37",
+      "NameEn": "Dry pot \u83DC\u82B1",
+      "NameZh": "\u5E72\u9505\u83DC\u82B1",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "34a",
+      "NameEn": "Dry pot \u5305\u83DC",
+      "NameZh": "\u5E72\u9505\u5305\u83DC",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "x81",
+      "NameEn": "Dry pot king prawns",
+      "NameZh": "\u5E72\u9505\u5927\u867E",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "x82",
+      "NameEn": "Dry pot \u85D5\u7247",
+      "NameZh": "\u5E72\u9505\u85D5\u7247",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "\u514D\u8089",
+      "NameEn": "Dry pot \u85D5\u7247",
+      "NameZh": "\u5E72\u9505\u85D5\u7247",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "169",
+      "NameEn": "Dry pot beef offal",
+      "NameZh": "\u5E72\u9505\u725B\u6742",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "170",
+      "NameEn": "Dry pot lamb spine",
+      "NameZh": "\u5E72\u9505\u7F8A\u874E\u5B50",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "171",
+      "NameEn": "Dry pot spicy duck tongue",
+      "NameZh": "\u5E72\u9505\u9EBB\u8FA3\u9E2D\u820C",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "172",
+      "NameEn": "Dry pot hand-torn \u9E21",
+      "NameZh": "\u5E72\u9505\u624B\u6495\u9E21",
+      "Category": "\u5E72\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "38",
+      "NameEn": "\u5730three delicacies",
+      "NameZh": "\u5730\u4E09\u9C9C",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "40",
+      "NameEn": "\u5E72\u7178green beans",
+      "NameZh": "\u5E72\u7178\u56DB\u5B63\u8C46",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "41",
+      "NameEn": "Bitter melon \u714E\u86CB",
+      "NameZh": "\u82E6\u74DC\u714E\u86CB",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "42",
+      "NameEn": "Stir-fried bitter melon",
+      "NameZh": "\u6E05\u7092\u82E6\u74DC",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "43",
+      "NameEn": "Mapo Tofu",
+      "NameZh": "\u9EBB\u5A46\u8C46\u8150",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "\u514D\u8089",
+      "NameEn": "Stir-fried \u5E72tofu",
+      "NameZh": "\u7092\u5E72\u8C46\u8150",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "47",
+      "NameEn": "Stir-fried hand-torn \u83B2\u767D",
+      "NameZh": "\u7092\u624B\u6495\u83B2\u767D",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "43a",
+      "NameEn": "Minced pork tofu",
+      "NameZh": "\u8089\u672B\u8C46\u8150",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "39",
+      "NameEn": "\u70E7aubergine",
+      "NameZh": "\u70E7\u8304\u5B50",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "x31",
+      "NameEn": "\u8089stir-fried \u5E72tofu",
+      "NameZh": "\u8089\u7092\u5E72\u8C46\u8150",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "x98a",
+      "NameEn": "Braised \u8304\u6761",
+      "NameZh": "\u9171\u6252\u8304\u6761",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "x100",
+      "NameEn": "\u8001\u5E72\u5988green beans",
+      "NameZh": "\u8001\u5E72\u5988\u56DB\u5B63\u8C46",
+      "Category": "\u5BB6\u5E38",
+      "Price": 0
+    },
+    {
+      "Code": "58",
+      "NameEn": "Poached Chicken in Spicy Sauce",
+      "NameZh": "\u53E3\u6C34\u9E21",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "59",
+      "NameEn": "\u82A5\u59DC\u80BA\u7247",
+      "NameZh": "\u82A5\u59DC\u80BA\u7247",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "60",
+      "NameEn": "Shredded Five-Spice Beef",
+      "NameZh": "\u624B\u6495\u4E94\u9999\u725B\u8089",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "61",
+      "NameEn": "Refreshing Beef Salad",
+      "NameZh": "\u723D\u53E3\u725B\u8089",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "63",
+      "NameEn": "Scallion oil \u5E72tofu \u4E1D",
+      "NameZh": "\u8471\u6CB9\u5E72\u8C46\u8150\u4E1D",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "64",
+      "NameEn": "Garlic pork belly",
+      "NameZh": "\u849C\u6CE5\u767D\u8089",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "67",
+      "NameEn": "Cucumber \u62CCtofu skin",
+      "NameZh": "\u9EC4\u74DC\u62CC\u8150\u7AF9",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "58a",
+      "NameEn": "Scallion salad tofu",
+      "NameZh": "\u8471\u62CC\u8C46\u8150",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "58b",
+      "NameEn": "Smashed Cucumber",
+      "NameZh": "\u62CD\u9EC4\u74DC",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "62a",
+      "NameEn": "House-style pig ear \u4E1D",
+      "NameZh": "\u98CE\u5473\u732A\u8033\u4E1D",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "62c",
+      "NameEn": "Chili oil pig ear",
+      "NameZh": "\u7EA2\u6CB9\u732A\u8033",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "62f",
+      "NameEn": "Chili oil shredded tripe",
+      "NameZh": "\u7EA2\u6CB9\u809A\u4E1D",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "63a",
+      "NameEn": "Fried peanut \u7C73",
+      "NameZh": "\u70B8\u82B1\u751F\u7C73",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "x137",
+      "NameEn": "Century egg tofu",
+      "NameZh": "\u76AE\u86CB\u8C46\u8150",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "x133",
+      "NameEn": "Cucumber \u62CCmung bean sheet jelly",
+      "NameZh": "\u9EC4\u74DC\u62CC\u7C89\u76AE",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "62d",
+      "NameEn": "Cold salad pork head meat",
+      "NameZh": "\u51C9\u62CC\u732A\u5934\u8089",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "x132",
+      "NameEn": "\u709D\u62CCpotato \u4E1D",
+      "NameZh": "\u709D\u62CC\u571F\u8C46\u4E1D",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "x134",
+      "NameEn": "Enoki mushroom \u62CCshredded tripe",
+      "NameZh": "\u91D1\u9488\u83C7\u62CC\u809A\u4E1D",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "70",
+      "NameEn": "Scallion tofu prawn",
+      "NameZh": "\u9999\u8471\u8C46\u8150\u867E\u4EC1",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "71",
+      "NameEn": "Spicy crab",
+      "NameZh": "\u9999\u8FA3\u87F9",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "72",
+      "NameEn": "Ginger and scallion crab",
+      "NameZh": "\u59DC\u8471\u87F9",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "68a",
+      "NameEn": "Broccoli stir-fried king prawns",
+      "NameZh": "\u897F\u5170\u82B1\u7092\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "78X",
+      "NameEn": "Chives egg prawn",
+      "NameZh": "\u97ED\u83DC\u9E21\u86CB\u867E\u4EC1",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "x12",
+      "NameEn": "Spicy Seafood Pot",
+      "NameZh": "\u9EBB\u8FA3\u6D77\u9C9C\u7172",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "x13",
+      "NameEn": "Spicy King Prawns",
+      "NameZh": "\u9999\u8FA3\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "x14",
+      "NameEn": "Salt and Pepper King Prawns",
+      "NameZh": "\u6912\u76D0\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "x21",
+      "NameEn": "Mu Xu Prawns",
+      "NameZh": "\u6728\u987B\u867E\u4EC1",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "x17",
+      "NameEn": "Salt and Pepper Squid",
+      "NameZh": "\u6912\u76D0\u9C7F\u9C7C",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "x15",
+      "NameEn": "King Prawns in Salted Egg Yolk",
+      "NameZh": "\u54B8\u86CB\u9EC4\u7117\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "x94",
+      "NameEn": "Wood ear mushroom stir-fried Chinese cabbage",
+      "NameZh": "\u6728\u8033\u7092\u5927\u767D\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "76a",
+      "NameEn": "Garlic water spinach",
+      "NameZh": "\u849C\u84C9\u7A7A\u5FC3\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "76c",
+      "NameEn": "Garlic Broccoli",
+      "NameZh": "\u849C\u84C9\u897F\u5170\u82B1",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "76d",
+      "NameEn": "Garlic small \u767D\u83DC",
+      "NameZh": "\u849C\u84C9\u5C0F\u767D\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "76ca",
+      "NameEn": "Fermented bean curd water spinach",
+      "NameZh": "\u8150\u4E73\u7A7A\u5FC3\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "76da",
+      "NameEn": "Stir-fried water spinach",
+      "NameZh": "\u6E05\u7092\u7A7A\u5FC3\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "76dd",
+      "NameEn": "Stir-fried small \u767D\u83DC",
+      "NameZh": "\u6E05\u7092\u5C0F\u767D\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "76k",
+      "NameEn": "Cabbage Lettuce with Oyster Sauce",
+      "NameZh": "\u869D\u6CB9\u6CB9\u9EA6\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "x93",
+      "NameEn": "Garlic Chinese cabbage",
+      "NameZh": "\u849C\u84C9\u5927\u767D\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "7601",
+      "NameEn": "Stir-Fried Spinach",
+      "NameZh": "\u6E05\u7092\u83E0\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "\u514D\u8089",
+      "NameEn": "Chives stir-fried \u5E72tofu",
+      "NameZh": "\u97ED\u83DC\u7092\u5E72\u8C46\u8150",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "x101",
+      "NameEn": "Oyster sauce small \u767D\u83DC",
+      "NameZh": "\u869D\u6CB9\u5C0F\u767D\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "x104",
+      "NameEn": "Crab \u8089broccoli",
+      "NameZh": "\u87F9\u8089\u897F\u5170\u82B1",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "76j",
+      "NameEn": "broccoli",
+      "NameZh": "broccoli",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "9-5",
+      "NameEn": "Blanched \u6CB9\u9EA6",
+      "NameZh": "\u767D\u707C\u6CB9\u9EA6",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "9-6",
+      "NameEn": "Blanched small \u767D\u83DC",
+      "NameZh": "\u767D\u707C\u5C0F\u767D\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "9-7",
+      "NameEn": "Blanched Chinese cabbage",
+      "NameZh": "\u767D\u707C\u5927\u767D\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "78b",
+      "NameEn": "Two-Flavor Ice Cream",
+      "NameZh": "\u53CC\u8272\u51B0\u6DC7\u6DCB",
+      "Category": "\u751C\u54C1",
+      "Price": 0
+    },
+    {
+      "Code": "77",
+      "NameEn": "Sweet corn pudding",
+      "NameZh": "\u7389\u7C73\u916A",
+      "Category": "\u751C\u54C1",
+      "Price": 0
+    },
+    {
+      "Code": "78",
+      "NameEn": "Candied sweet potato",
+      "NameZh": "\u62D4\u4E1D\u5730\u74DC",
+      "Category": "\u751C\u54C1",
+      "Price": 0
+    },
+    {
+      "Code": "79",
+      "NameEn": "Candied taro",
+      "NameZh": "\u62D4\u4E1D\u828B\u5934",
+      "Category": "\u751C\u54C1",
+      "Price": 0
+    },
+    {
+      "Code": "78a",
+      "NameEn": "Glutinous Rice Balls with Fermented Rice",
+      "NameZh": "\u65E0\u9985\u9152\u917F\u6C64\u5706",
+      "Category": "\u751C\u54C1",
+      "Price": 0
+    },
+    {
+      "Code": "78c",
+      "NameEn": "Three-Flavor Ice Cream",
+      "NameZh": "\u4E09\u8272\u51B0\u6DC7\u6DCB",
+      "Category": "\u751C\u54C1",
+      "Price": 0
+    },
+    {
+      "Code": "78e",
+      "NameEn": "Banana Boat",
+      "NameZh": "\u9999\u8549\u8239",
+      "Category": "\u751C\u54C1",
+      "Price": 0
+    },
+    {
+      "Code": "78g",
+      "NameEn": "Fried Banana",
+      "NameZh": "\u70B8\u9999\u8549",
+      "Category": "\u751C\u54C1",
+      "Price": 0
+    },
+    {
+      "Code": "78o",
+      "NameEn": "lychee",
+      "NameZh": "lychee",
+      "Category": "\u751C\u54C1",
+      "Price": 0
+    },
+    {
+      "Code": "78h",
+      "NameEn": "Fried Pineapple",
+      "NameZh": "\u70B8\u83E0\u841D",
+      "Category": "\u751C\u54C1",
+      "Price": 0
+    },
+    {
+      "Code": "142",
+      "NameEn": "Pumpkin with Salted Egg Yolk",
+      "NameZh": "\u54B8\u86CB\u9EC4\u5357\u74DC",
+      "Category": "\u751C\u54C1",
+      "Price": 0
+    },
+    {
+      "Code": "Z001",
+      "NameEn": "Rice Dumpling",
+      "NameZh": "\u7CBD\u5B50",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "1gd",
+      "NameEn": "Chicken Dough-Drop Soup",
+      "NameZh": "\u9F99\u642D\u6C64",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "\u756A\u8304\u9E21\u86CB\u8089",
+      "NameEn": "Noodles with gravy noodles",
+      "NameZh": "\u6253\u5364\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "83",
+      "NameEn": "Pork \u767D\u83DCdumplings",
+      "NameZh": "\u732A\u8089\u767D\u83DC\u997A",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "82",
+      "NameEn": "Three delicacies \u6C34dumplings",
+      "NameZh": "\u4E09\u9C9C\u6C34\u997A",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "84",
+      "NameEn": "Vegetarian dumplings",
+      "NameZh": "\u7D20\u997A",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "86",
+      "NameEn": "Egg pancake",
+      "NameZh": "\u86CB\u997C",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "87",
+      "NameEn": "Steamed Rice",
+      "NameZh": "\u767D\u996D",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "88",
+      "NameEn": "Soy sauce rice",
+      "NameZh": "\u9171\u6CB9\u996D",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "89",
+      "NameEn": "Zhajiang Noodles",
+      "NameZh": "\u70B8\u9171\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "91",
+      "NameEn": "Roast duck noodle soup",
+      "NameZh": "\u70E7\u9E2D\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "92",
+      "NameEn": "Beef brisket noodle soup",
+      "NameZh": "\u725B\u8169\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "80a",
+      "NameEn": "Tomato egg dough drop soup",
+      "NameZh": "\u756A\u8304\u9E21\u86CB\u7599\u7629\u6C64",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "\u8089\u5364",
+      "NameEn": "Noodles with gravy noodles",
+      "NameZh": "\u6253\u5364\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "\u8D60\u9001",
+      "NameEn": "\u957F\u5BFFnoodles",
+      "NameZh": "\u957F\u5BFF\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "80e",
+      "NameEn": "\u9ED1sesame soup \u5706",
+      "NameZh": "\u9ED1\u829D\u9EBB\u6C64\u5706",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "80f",
+      "NameEn": "Peanut soup \u5706",
+      "NameZh": "\u82B1\u751F\u6C64\u5706",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "80g",
+      "NameEn": "Red bean paste soup \u5706",
+      "NameZh": "\u7EA2\u8C46\u6C99\u6C64\u5706",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "80h",
+      "NameEn": "Steamed Buns",
+      "NameZh": "\u9992\u5934",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "\u4EAC\u9171\u8089\u4E1D",
+      "NameEn": "Tofu skin",
+      "NameZh": "\u8C46\u76AE",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "80",
+      "NameEn": "Dan Dan Noodles",
+      "NameZh": "\u62C5\u62C5\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "90",
+      "NameEn": "Spare ribs noodles",
+      "NameZh": "\u6392\u9AA8\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "12\u4E2A",
+      "NameEn": "Wonton Soup",
+      "NameZh": "\u4E91\u541E\u6C64",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "h1k",
+      "NameEn": "Century Egg and Pork Congee",
+      "NameZh": "\u76AE\u86CB\u7626\u8089\u7CA5",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "z002",
+      "NameEn": "\u67A3\u7CD5",
+      "NameZh": "\u67A3\u7CD5",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "x148",
+      "NameEn": "Pickled mustard greens shredded pork noodle soup",
+      "NameZh": "\u96EA\u83DC\u8089\u4E1D\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "85",
+      "NameEn": "Yangzhou Fried Rice",
+      "NameZh": "\u626C\u5DDE\u7092\u996D",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "x150",
+      "NameEn": "Mixed vegetables noodle soup",
+      "NameZh": "\u4EC0\u83DC\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "x149",
+      "NameEn": "Seafood noodle soup",
+      "NameZh": "\u6D77\u9C9C\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "92ab",
+      "NameEn": "Sizzling plate seafood udon",
+      "NameZh": "\u94C1\u677F\u6D77\u9C9C\u4E4C\u51AC",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "S01",
+      "NameEn": "Mu Xu \u8089",
+      "NameZh": "\u6728\u987B\u8089",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "x98",
+      "NameEn": "Braised \u8304\u6761",
+      "NameZh": "\u9171\u6252\u8304\u6761",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S03",
+      "NameEn": "Stir-Fried Shredded Potato",
+      "NameZh": "\u7092\u571F\u8C46\u4E1D",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S04",
+      "NameEn": "Hot and Sour Shredded Potato",
+      "NameZh": "\u9178\u8FA3\u571F\u8C46\u4E1D",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S06",
+      "NameEn": "Stir-Fried Tomato and Egg",
+      "NameZh": "\u756A\u8304\u7092\u9E21\u86CB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S07",
+      "NameEn": "Pork pickled cabbage stir-fried \u7C89",
+      "NameZh": "\u732A\u8089\u9178\u83DC\u7092\u7C89",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S08",
+      "NameEn": "Pickled cabbage \u6C46pork belly",
+      "NameZh": "\u9178\u83DC\u6C46\u767D\u8089",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S09",
+      "NameEn": "\u4E09\u4E1D\u9178\u8FA3soup",
+      "NameZh": "\u4E09\u4E1D\u9178\u8FA3\u6C64",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S11",
+      "NameEn": "Ants Climbing a Tree",
+      "NameZh": "\u8682\u8681\u4E0A\u6811",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S12",
+      "NameEn": "Fish \u9999aubergine",
+      "NameZh": "\u9C7C\u9999\u8304\u5B50",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S14",
+      "NameEn": "Spicy \u70EB",
+      "NameZh": "\u9EBB\u8FA3\u70EB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S22",
+      "NameEn": "Bitter melon stir-fried \u86CB",
+      "NameZh": "\u82E6\u74DC\u7092\u86CB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S16",
+      "NameEn": "Northeast Mixed Stew",
+      "NameZh": "\u4E1C\u5317\u4E71\u7096",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S17",
+      "NameEn": "Chives stir-fried \u86CB",
+      "NameZh": "\u97ED\u83DC\u7092\u86CB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S012",
+      "NameEn": "Pickled cabbage \u7096spare ribs",
+      "NameZh": "\u9178\u83DC\u7096\u6392\u9AA8",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S23",
+      "NameEn": "\u82B1\u4EC1\u8106\u76AEtofu",
+      "NameZh": "\u82B1\u4EC1\u8106\u76AE\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "S41",
+      "NameEn": "Curry beef brisket",
+      "NameZh": "\u5496\u55B1\u725B\u8169",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "SS2K",
+      "NameEn": "Minced pork tofu",
+      "NameZh": "\u8089\u672B\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "X111",
+      "NameEn": "Braised tofu",
+      "NameZh": "\u7EA2\u70E7\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "X112",
+      "NameEn": "Home-style tofu",
+      "NameZh": "\u5BB6\u5E38\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "X115",
+      "NameEn": "\u5F69\u5858\u6ED1tofu",
+      "NameZh": "\u5F69\u5858\u6ED1\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "X92",
+      "NameEn": "\u918B\u6E9CChinese cabbage",
+      "NameZh": "\u918B\u6E9C\u5927\u767D\u83DC",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "N05",
+      "NameEn": "Aubergine stir-fried \u7C89",
+      "NameZh": "\u8304\u5B50\u7092\u7C89",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "X91",
+      "NameEn": "\u5C16\u6912stir-fried \u5E72tofu",
+      "NameZh": "\u5C16\u6912\u7092\u5E72\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "X84",
+      "NameEn": "\u918B\u6E9Cpotato \u4E1D",
+      "NameZh": "\u918B\u6E9C\u571F\u8C46\u4E1D",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "9-8",
+      "NameEn": "Aubergine \u7172",
+      "NameZh": "\u8304\u5B50\u7172",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "9-9",
+      "NameEn": "Minced pork \u51AC\u74DC",
+      "NameZh": "\u8089\u672B\u51AC\u74DC",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "A2",
+      "NameEn": "Crab \u7C73soup",
+      "NameZh": "\u87F9\u7C73\u6C64",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "A3",
+      "NameEn": "Hot and Sour Soup",
+      "NameZh": "\u9178\u8FA3\u6C64",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "A4",
+      "NameEn": "Vegetarian \u9178\u8FA3soup",
+      "NameZh": "\u7D20\u9178\u8FA3\u6C64",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "A5",
+      "NameEn": "Wonton Soup",
+      "NameZh": "\u4E91\u541E\u6C64",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "A6",
+      "NameEn": "\u9E21noodles soup",
+      "NameZh": "\u9E21\u9762\u6C64",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "A7",
+      "NameEn": "Mixed seafood tofu soup",
+      "NameZh": "\u4EC0\u624D\u8C46\u8150\u6C64",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "A1",
+      "NameEn": "Chicken \u7C73\u6E6F",
+      "NameZh": "\u96DE\u7C73\u6E6F",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "a1a",
+      "NameEn": "Mogu-style \u9E21soup",
+      "NameZh": "\u6BDB\u53E4\u9E21\u6C64",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "x117",
+      "NameEn": "Lamb radish soup",
+      "NameZh": "\u7F8A\u8089\u841D\u535C\u6C64",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "\u5C4F\u5E55\u5E95\u90E8",
+      "NameEn": "\u5206\u7C7B\u6309\u94AE",
+      "NameZh": "\u5206\u7C7B\u6309\u94AE",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "\u5927",
+      "NameEn": "\u4E2D\u5348\u5957\u9910\u3001fish \u3001pork \u3001\u725B\u7F8A\u3001\u9E21\u9E2D\u3001dry pot \u3001home-style \u3001\u51C9\u83DC\u3001seafood \u3001\u9752\u83DC\u3001\u751C\u54C1\u3001\u4E3B\u98DF\u3001home-style small stir-fried \u3001soup \u3001\u5934\u76D8\u3001\u9E21\u3001\u725B\u3001char siu \u70E7\u3001\u9E2D\u3001king prawns \u3001mixed seafood \u3001tofu \u3001\u5495\u565C\u3001rice \u3001fried noodles \u3001\u3001\u3001\u9009\u62E9\u3001\u81EA\u9009\u3001\u7802\u9505\u3001Japanese-style tofu \u3001\u5176\u5B83\u3001\u65B0\u83DC\u3001setmeal\u3001\u5957\u9910\u3001\u706B\u9505\u3001fresh \u9C7F\u3001soup",
+      "NameZh": "\u4E2D\u5348\u5957\u9910\u3001\u9C7C\u3001\u732A\u8089\u3001\u725B\u7F8A\u3001\u9E21\u9E2D\u3001\u5E72\u9505\u3001\u5BB6\u5E38\u3001\u51C9\u83DC\u3001\u6D77\u9C9C\u3001\u9752\u83DC\u3001\u751C\u54C1\u3001\u4E3B\u98DF\u3001\u5BB6\u5E38\u5C0F\u7092\u3001\u6C64\u3001\u5934\u76D8\u3001\u9E21\u3001\u725B\u3001\u53C9\u70E7\u3001\u9E2D\u3001\u5927\u867E\u3001\u4EC0\u624D\u3001\u8C46\u8150\u3001\u5495\u565C\u3001\u996D\u3001\u7092\u9762\u3001\u52A0\u3001\u514D\u3001\u9009\u62E9\u3001\u81EA\u9009\u3001\u7802\u9505\u3001\u65E5\u5F0F\u8C46\u8150\u3001\u5176\u5B83\u3001\u65B0\u83DC\u3001setmeal\u3001\u5957\u9910\u3001\u706B\u9505\u3001\u9C9C\u9C7F\u3001\u6C64",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "s11",
+      "NameEn": "Ants Climbing a Tree",
+      "NameZh": "\u8682\u8681\u4E0A\u6811",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "s12",
+      "NameEn": "Fish \u9999aubergine",
+      "NameZh": "\u9C7C\u9999\u8304\u5B50",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "s14",
+      "NameEn": "Spicy \u70EB",
+      "NameZh": "\u9EBB\u8FA3\u70EB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "s22",
+      "NameEn": "Bitter melon stir-fried \u86CB",
+      "NameZh": "\u82E6\u74DC\u7092\u86CB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "s16",
+      "NameEn": "Northeast Mixed Stew",
+      "NameZh": "\u4E1C\u5317\u4E71\u7096",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "s17",
+      "NameEn": "Chives stir-fried \u86CB",
+      "NameZh": "\u97ED\u83DC\u7092\u86CB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "s012",
+      "NameEn": "Pickled cabbage \u7096spare ribs",
+      "NameZh": "\u9178\u83DC\u7096\u6392\u9AA8",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "s23",
+      "NameEn": "\u82B1\u4EC1\u8106\u76AEtofu",
+      "NameZh": "\u82B1\u4EC1\u8106\u76AE\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "s41",
+      "NameEn": "Curry beef brisket",
+      "NameZh": "\u5496\u55B1\u725B\u8169",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "ss2k",
+      "NameEn": "Minced pork tofu",
+      "NameZh": "\u8089\u672B\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "x92",
+      "NameEn": "\u918B\u6E9CChinese cabbage",
+      "NameZh": "\u918B\u6E9C\u5927\u767D\u83DC",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "n05",
+      "NameEn": "Aubergine stir-fried \u7C89",
+      "NameZh": "\u8304\u5B50\u7092\u7C89",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "x91",
+      "NameEn": "\u5C16\u6912stir-fried \u5E72tofu",
+      "NameZh": "\u5C16\u6912\u7092\u5E72\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "a19l",
+      "NameEn": "Mixed vegetables \u725B",
+      "NameZh": "\u4EC0\u83DC\u725B",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "A19G",
+      "NameEn": "Cashew \u725B",
+      "NameZh": "\u8170\u679C\u725B",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "A19F",
+      "NameEn": "Kung Pao Beef",
+      "NameZh": "\u5BAB\u4FDD\u725B",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "A19E",
+      "NameEn": "Beef with Oyster Sauce",
+      "NameZh": "\u869D\u6CB9\u725B",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "A19D",
+      "NameEn": "Sichuan \u725B",
+      "NameZh": "\u56DB\u5DDD\u725B",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "A19C",
+      "NameEn": "Bamboo shoot and mushroom \u725B",
+      "NameZh": "\u53CC\u51AC\u725B",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "A19A",
+      "NameEn": "Ginger and scallion \u725B",
+      "NameZh": "\u59DC\u51B2\u725B",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "A27",
+      "NameEn": "Stir-Fried Shredded Dry Beef",
+      "NameZh": "\u5E72\u725B\u4E1D",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "A19B",
+      "NameEn": "Beef with Black Bean and Green Pepper",
+      "NameZh": "\u8C49\u6912\u725B",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "a19s",
+      "NameEn": "Mixed vegetables \u725B",
+      "NameZh": "\u4EC0\u83DC\u725B",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "A19H",
+      "NameEn": "Curried Beef",
+      "NameZh": "\u5496\u55B1\u725B",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "165",
+      "NameEn": "Crab \u9EC4tofu thick soup",
+      "NameZh": "\u87F9\u9EC4\u8C46\u8150\u7FB9",
+      "Category": "\u65E5\u5F0F\u8C46\u8150",
+      "Price": 0
+    },
+    {
+      "Code": "166",
+      "NameEn": "Sichuan silken tofu pudding \u725B",
+      "NameZh": "\u5DDD\u5473\u8C46\u82B1\u725B",
+      "Category": "\u65E5\u5F0F\u8C46\u8150",
+      "Price": 0
+    },
+    {
+      "Code": "167",
+      "NameEn": "Sichuan silken tofu pudding fish",
+      "NameZh": "\u5DDD\u5473\u8C46\u82B1\u9C7C",
+      "Category": "\u65E5\u5F0F\u8C46\u8150",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Soup \u5706",
+      "NameZh": "\u6C64\u5706",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u5DDD\u5D0E",
+      "NameZh": "\u5DDD\u5D0E",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u4E2D\u56FD\u767D\u9152",
+      "NameZh": "\u4E2D\u56FD\u767D\u9152",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u81EA\u5236\u996E\u6599",
+      "NameZh": "\u81EA\u5236\u996E\u6599",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Hot Pot",
+      "NameZh": "\u706B\u9505",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Options",
+      "NameZh": "Options",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Tea/Coffee",
+      "NameZh": "Tea/Coffee",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Spirits",
+      "NameZh": "Spirits",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "/Sparklin",
+      "NameZh": "hampagne/Sparklin",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "large glass",
+      "NameEn": "House white",
+      "NameZh": "house white",
+      "Category": "White Wines",
+      "Price": 0
+    },
+    {
+      "Code": "bottle",
+      "NameEn": "House white",
+      "NameZh": "house white",
+      "Category": "White Wines",
+      "Price": 0
+    },
+    {
+      "Code": "small glass",
+      "NameEn": "House white",
+      "NameZh": "house white",
+      "Category": "White Wines",
+      "Price": 0
+    },
+    {
+      "Code": "59",
+      "NameEn": "Sliced Beef and Ox Offal",
+      "NameZh": "\u592B\u59BB\u80BA\u7247",
+      "Category": "\u51C9\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "X12",
+      "NameEn": "Spicy Seafood Pot",
+      "NameZh": "\u9EBB\u8FA3\u6D77\u9C9C\u7172",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "X13",
+      "NameEn": "Spicy King Prawns",
+      "NameZh": "\u9999\u8FA3\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "X14",
+      "NameEn": "Salt and Pepper King Prawns",
+      "NameZh": "\u6912\u76D0\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "X21",
+      "NameEn": "Mu Xu Prawns",
+      "NameZh": "\u6728\u987B\u867E\u4EC1",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "X17",
+      "NameEn": "Salt and Pepper Squid",
+      "NameZh": "\u6912\u76D0\u9C7F\u9C7C",
+      "Category": "\u6D77\u9C9C",
+      "Price": 0
+    },
+    {
+      "Code": "9_6",
+      "NameEn": "Blanched small \u767D\u83DC",
+      "NameZh": "\u767D\u707C\u5C0F\u767D\u83DC",
+      "Category": "\u9752\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "1gd",
+      "NameEn": "Dough drop soup",
+      "NameZh": "\u7599\u7629\u6C64",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "\u756A\u8304\u9E21\u86CB\u5364",
+      "NameEn": "Noodles with gravy noodles",
+      "NameZh": "\u6253\u5364\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "86",
+      "NameEn": "\u86CBrice",
+      "NameZh": "\u86CB\u996D",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "z002",
+      "NameEn": "\u67A3\u68D5",
+      "NameZh": "\u67A3\u68D5",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "X148",
+      "NameEn": "Pickled mustard greens shredded pork noodle soup",
+      "NameZh": "\u96EA\u83DC\u8089\u4E1D\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "X150",
+      "NameEn": "Mixed vegetables noodle soup",
+      "NameZh": "\u4EC0\u83DC\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "X149",
+      "NameEn": "Seafood noodle soup",
+      "NameZh": "\u6D77\u9C9C\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
+      "Price": 0
+    },
+    {
+      "Code": "s82k",
+      "NameEn": "Minced pork tofu",
+      "NameZh": "\u8089\u672B\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
+      "Price": 0
+    },
+    {
+      "Code": "x117c",
+      "NameEn": "Lamb radish soup",
+      "NameZh": "\u7F8A\u8089\u841D\u535C\u6C64",
+      "Category": "\u6C64",
+      "Price": 0
+    },
+    {
+      "Code": "A8",
+      "NameEn": "Vegetarian Spring Rolls",
+      "NameZh": "\u7D20\u6625\u5377",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "A9",
+      "NameEn": "Prawns \u591A\u58EB",
+      "NameZh": "\u867E\u591A\u58EB",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "A10a",
+      "NameEn": "Braising sauce \u9AA8",
+      "NameZh": "\u70E7\u6C41\u9AA8",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "A10b",
+      "NameEn": "Crispy spare ribs",
+      "NameZh": "\u5E72\u9AA8",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "\u5C0F",
+      "NameEn": "Salt and pepper \u9AA8",
+      "NameZh": "\u6912\u76D0\u9AA8",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "A11",
+      "NameEn": "Chicken skewers",
+      "NameZh": "\u4E32\u9E21",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "\u5C0F",
+      "NameEn": "Salt and Pepper Squid",
+      "NameZh": "\u6912\u76D0\u9C7F\u9C7C",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "\u5C0F",
+      "NameEn": "Salt and pepper prawns",
+      "NameZh": "\u6912\u76D0\u867E",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "A14",
+      "NameEn": "Salt and Pepper Tofu",
+      "NameZh": "\u6912\u76D0\u8C46\u8150",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "6\u4E2A",
+      "NameEn": "Pork \u934B\u8CBC",
+      "NameZh": "\u732A\u8089\u934B\u8CBC",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "6\u4E2A",
+      "NameEn": "\u658B\u934B\u8CBC",
+      "NameZh": "\u658B\u934B\u8CBC",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "A16a",
+      "NameEn": "Fragrant duck 1/4",
+      "NameZh": "\u9999\u9E2D1/4",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "A16b",
+      "NameEn": "Fragrant duck 1/2",
+      "NameZh": "\u9999\u9E2D1/2",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "A17",
+      "NameEn": "Prawn Crackers",
+      "NameZh": "\u867E\u7247",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "A17a",
+      "NameEn": "Special dark sauce",
+      "NameZh": "\u53E4\u6C41",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "a16c",
+      "NameEn": "Duck skin",
+      "NameZh": "\u9E2D\u76AE",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "a17b",
+      "NameEn": "Curry \u6C41",
+      "NameZh": "\u5496\u55B1\u6C41",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "6",
+      "NameEn": "Three delicacies potstickers",
+      "NameZh": "\u4E09\u9C9C\u9505\u8D34",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "a17k",
+      "NameEn": "Satay \u6C41",
+      "NameZh": "\u6C99\u7239\u6C41",
+      "Category": "\u5934\u76D8",
+      "Price": 0
+    },
+    {
+      "Code": "A18G",
+      "NameEn": "Chicken with Cashew Nuts",
+      "NameZh": "\u8170\u679C\u9E21",
+      "Category": "\u9E21",
+      "Price": 0
+    },
+    {
+      "Code": "A18F",
+      "NameEn": "\u5BAB\u4FDD\u9E21",
+      "NameZh": "\u5BAB\u4FDD\u9E21",
+      "Category": "\u9E21",
+      "Price": 0
+    },
+    {
+      "Code": "A18E",
+      "NameEn": "Oyster sauce \u9E21",
+      "NameZh": "\u869D\u6CB9\u9E21",
+      "Category": "\u9E21",
+      "Price": 0
+    },
+    {
+      "Code": "A18D",
+      "NameEn": "Sichuan \u9E21",
+      "NameZh": "\u56DB\u5DDD\u9E21",
+      "Category": "\u9E21",
+      "Price": 0
+    },
+    {
+      "Code": "A18C",
+      "NameEn": "Bamboo shoot and mushroom \u9E21",
+      "NameZh": "\u53CC\u51AC\u9E21",
+      "Category": "\u9E21",
+      "Price": 0
+    },
+    {
+      "Code": "A18A",
+      "NameEn": "Ginger and scallion \u9E21",
+      "NameZh": "\u59DC\u51B2\u9E21",
+      "Category": "\u9E21",
+      "Price": 0
+    },
+    {
+      "Code": "A18B",
+      "NameEn": "\u8C49\u6912\u9E21",
+      "NameZh": "\u8C49\u6912\u9E21",
+      "Category": "\u9E21",
+      "Price": 0
+    },
+    {
+      "Code": "A18I",
+      "NameEn": "Mixed vegetables \u9E21",
+      "NameZh": "\u4EC0\u83DC\u9E21",
+      "Category": "\u9E21",
+      "Price": 0
+    },
+    {
+      "Code": "A18H",
+      "NameEn": "Curry \u9E21",
+      "NameZh": "\u5496\u55B1\u9E21",
+      "Category": "\u9E21",
+      "Price": 0
+    },
+    {
+      "Code": "a19I",
+      "NameEn": "Mixed vegetables \u725B",
+      "NameZh": "\u4EC0\u83DC\u725B",
+      "Category": "\u725B",
+      "Price": 0
+    },
+    {
+      "Code": "A44",
+      "NameEn": "Plain Noodles",
+      "NameZh": "\u51C0\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "A45",
+      "NameEn": "Beef Noodles",
+      "NameZh": "\u725B\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "A46",
+      "NameEn": "Chicken Noodles",
+      "NameZh": "\u9E21\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "A47",
+      "NameEn": "Char Siu Noodles",
+      "NameZh": "\u53C9\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "A48",
+      "NameEn": "Duck Noodles",
+      "NameZh": "\u9E2D\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "A49",
+      "NameEn": "King prawns noodles",
+      "NameZh": "\u5927\u867E\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "A50",
+      "NameEn": "Mixed seafood noodles",
+      "NameZh": "\u4EC0\u624D\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "A51",
+      "NameEn": "Rice vermicelli",
+      "NameZh": "\u661F\u7C73",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "A52",
+      "NameEn": "Vegetable Vermicelli",
+      "NameZh": "\u7D20\u661F\u7C73",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "A53",
+      "NameEn": "Lamb Noodles",
+      "NameZh": "\u7F8A\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "a53a",
+      "NameEn": "Lamb Noodles",
+      "NameZh": "\u7F8A\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "a53g",
+      "NameEn": "Mogu-style noodles",
+      "NameZh": "\u6BDB\u53E4\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "a51q",
+      "NameEn": "Beef Vermicelli",
+      "NameZh": "\u725B\u7C73",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "a51t",
+      "NameEn": "\u7279curry",
+      "NameZh": "\u7279\u5496\u55B1",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 0
+    },
+    {
+      "Code": "n5",
+      "NameEn": "Golden salted egg yolk house-special tofu",
+      "NameZh": "\u91D1\u6C99\u4E00\u54C1\u8C46\u8150",
+      "Category": "\u65B0\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "n6",
+      "NameEn": "Salted egg yolk baked pumpkin",
+      "NameZh": "\u54B8\u86CB\u9EC4\u7117\u5357\u74DC",
+      "Category": "\u65B0\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "k03",
+      "NameEn": "\u4E09\u4EBA\u5957\u9910",
+      "NameZh": "\u4E09\u4EBA\u5957\u9910",
+      "Category": "\u65B0\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "n8",
+      "NameEn": "Poached Fish in Chili Oil",
+      "NameZh": "\u6C34\u716E\u9C7C",
+      "Category": "\u65B0\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "n9",
+      "NameEn": "\u6C34boiled \u725B",
+      "NameZh": "\u6C34\u716E\u725B",
+      "Category": "\u65B0\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "n10",
+      "NameEn": "\u6C34boiled pork",
+      "NameZh": "\u6C34\u716E\u732A\u8089",
+      "Category": "\u65B0\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "n11",
+      "NameEn": "Enoki mushroom shredded pork",
+      "NameZh": "\u91D1\u9488\u83C7\u8089\u4E1D",
+      "Category": "\u65B0\u83DC",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Vegetarian \u9910",
+      "NameZh": "\u7D20\u9910",
+      "Category": "\u5957\u9910",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Vegetarian \u98DF",
+      "NameZh": "\u7D20\u98DF",
+      "Category": "\u5957\u9910",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002Bgreen beans",
+      "NameZh": "\u002B\u56DB\u5B63\u8C46",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002Bbitter melon",
+      "NameZh": "\u002B\u82E6\u74DC",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Noodles",
+      "NameZh": "\u9762",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Noodles",
+      "NameZh": "\u52A0\u9762",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Fried noodles \u5E95",
+      "NameZh": "\u7092\u9762\u5E95",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002Bsmall \u767D\u83DC",
+      "NameZh": "\u002B\u5C0F\u767D\u83DC",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u918B",
+      "NameZh": "\u52A0\u918B",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002B",
+      "NameZh": "\u002B\uFF08\u85D5\uFF09",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002Btofu skin",
+      "NameZh": "\u002B\u8150\u7AF9",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002B\u767Dradish",
+      "NameZh": "\u002B\u767D\u841D\u535C",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002B\u8840",
+      "NameZh": "\u002B\u8840",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002B\u7C89\u4E1D",
+      "NameZh": "\u002B\u7C89\u4E1D",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u82B1\u6912",
+      "NameZh": "\u52A0\u82B1\u6912",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u5916\u5356",
+      "NameZh": "\u5916\u5356",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002B\u5348\u9910\u8089",
+      "NameZh": "\u002B\u5348\u9910\u8089",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002Benoki mushroom",
+      "NameZh": "\u002B\u91D1\u9488\u83C7",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002Bwood ear mushroom",
+      "NameZh": "\u002B\u6728\u8033",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002Bpotato \u7247",
+      "NameZh": "\u002B\u571F\u8C46\u7247",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002B\u9999\u83DC",
+      "NameZh": "\u002B\u9999\u83DC",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002Btofu",
+      "NameZh": "\u002B\u8C46\u8150",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u7AF9\u9A6C",
+      "NameZh": "\u52A0\u7AF9\u9A6C",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u9752\u51B2\u4ED4",
+      "NameZh": "\u52A0\u9752\u51B2\u4ED4",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u91D1\u7B0B",
+      "NameZh": "\u52A0\u91D1\u7B0B",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Cashew",
+      "NameZh": "\u52A0\u8170\u679C",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u6D0B\u51B2",
+      "NameZh": "\u52A0\u6D0B\u51B2",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u9752\u6912",
+      "NameZh": "\u52A0\u9752\u6912",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Mogu-style",
+      "NameZh": "\u52A0\u6BDB\u53E4",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u9752\u74DC",
+      "NameZh": "\u52A0\u9752\u74DC",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u9ED1\u6912\u6C41",
+      "NameZh": "\u9ED1\u6912\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u59DC",
+      "NameZh": "\u52A0\u59DC",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u82BD\u624D",
+      "NameZh": "\u52A0\u82BD\u624D",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Pineapple",
+      "NameZh": "\u52A0\u83E0\u841D",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u8C46",
+      "NameZh": "\u52A0\u8C46",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u725B",
+      "NameZh": "\u52A0\u725B",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u5927\u4E0B",
+      "NameZh": "\u52A0\u5927\u4E0B",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u9E21",
+      "NameZh": "\u52A0\u9E21",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u9E2D",
+      "NameZh": "\u52A0\u9E2D",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u4E0B\u4ED4",
+      "NameZh": "\u52A0\u4E0B\u4ED4",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Char siu \u70E7",
+      "NameZh": "\u52A0\u53C9\u70E7",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u5BAB\u4FDD",
+      "NameZh": "\u5BAB\u4FDD",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u5495\u54BE\u6C41",
+      "NameZh": "\u5495\u54BE\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Satay \u6C41",
+      "NameZh": "\u6C99\u7239\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u6885\u9171",
+      "NameZh": "\u6885\u9171",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u5317\u4EAC\u6C41",
+      "NameZh": "\u5317\u4EAC\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Oyster sauce",
+      "NameZh": "\u869D\u6CB9",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "BBQ\u6C41",
+      "NameZh": "BBQ\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u67E0\u6C41",
+      "NameZh": "\u67E0\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Sichuan \u6C41",
+      "NameZh": "\u56DB\u5DDD\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Seafood \u9171",
+      "NameZh": "\u6D77\u9C9C\u9171",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u5496\u6C41",
+      "NameZh": "\u5496\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u8FA3\u6C41",
+      "NameZh": "\u8FA3\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u4E2D\u5F0F\u6C41",
+      "NameZh": "\u4E2D\u5F0F\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u8C49\u6912\u6C41",
+      "NameZh": "\u8C49\u6912\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u6A59\u6C41",
+      "NameZh": "\u6A59\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u5206\u6C41",
+      "NameZh": "\u5206\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u591A\u6C41",
+      "NameZh": "\u591A\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "G\u6C41",
+      "NameZh": "G\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u8C49\u6CB9",
+      "NameZh": "\u8C49\u6CB9",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Fried rice",
+      "NameZh": "\u7092\u996D",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u6DE1",
+      "NameZh": "\u6DE1",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u002Bduck skin",
+      "NameZh": "\u002B\u9E2D\u76AE",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u719F",
+      "NameZh": "\u719F",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u86CB",
+      "NameZh": "\u52A0\u86CB",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u624D",
+      "NameZh": "\u52A0\u624D",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u62DB\u724C\u6C41",
+      "NameZh": "\u62DB\u724C\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u849C",
+      "NameZh": "\u52A0\u849C",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u8FA3",
+      "NameZh": "\u52A0\u8FA3",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u8543\u8304",
+      "NameZh": "\u52A0\u8543\u8304",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u6761",
+      "NameZh": "\u6761",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Steamed Rice",
+      "NameZh": "\u767D\u996D",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u849Cfried rice",
+      "NameZh": "\u849C\u7092\u996D",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u7C9F\u7C73",
+      "NameZh": "\u52A0\u7C9F\u7C73",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u4E2D\u719F",
+      "NameZh": "\u4E2D\u719F",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u871C\u6C41",
+      "NameZh": "\u871C\u6C41",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u9752\u6912",
+      "NameZh": "\u514D\u9752\u6912",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Less \u8089",
+      "NameZh": "\u5C11\u8089",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Less \u918B",
+      "NameZh": "\u5C11\u918B",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Less less \u8FA3",
+      "NameZh": "\u5C11\u5C11\u8FA3",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u6539small \u4EFD",
+      "NameZh": "\u6539\u5C0F\u4EFD",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Less \u7CD6",
+      "NameZh": "\u5C11\u7CD6",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Pork intestine",
+      "NameZh": "\u514D\u80A5\u80A0",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Less \u6CB9",
+      "NameZh": "\u5C11\u6CB9",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u8471\u59DC\u849C",
+      "NameZh": "\u514D\u8471\u59DC\u849C",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u918B",
+      "NameZh": "\u514D\u918B",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u8471",
+      "NameZh": "\u514D\u8471",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u9999\u83DC",
+      "NameZh": "\u514D\u9999\u83DC",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Century egg",
+      "NameZh": "\u514D\u76AE\u86CB",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u9EBB\u6912",
+      "NameZh": "\u514D\u9EBB\u6912",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u7259\u624D",
+      "NameZh": "\u514D\u7259\u624D",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u7AF9\u7B0B",
+      "NameZh": "\u514D\u7AF9\u7B0B",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u8C46",
+      "NameZh": "\u514D\u8C46",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Pineapple",
+      "NameZh": "\u514D\u83E0\u841D",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Mogu-style",
+      "NameZh": "\u514D\u6BDB\u53E4",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u624D",
+      "NameZh": "\u514D\u624D",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u9A6C\u8E44",
+      "NameZh": "\u514D\u9A6C\u8E44",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Less \u51B2",
+      "NameZh": "\u5C11\u51B2",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u6D0B\u51B2",
+      "NameZh": "\u514D\u6D0B\u51B2",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Cashew",
+      "NameZh": "\u514D\u8170\u679C",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u91D1\u7B0B",
+      "NameZh": "\u514D\u91D1\u7B0B",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u59DC",
+      "NameZh": "\u514D\u59DC",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u732A",
+      "NameZh": "\u514D\u732A",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u4E0B\u4ED4",
+      "NameZh": "\u514D\u4E0B\u4ED4",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u4E0B",
+      "NameZh": "\u514D\u4E0B",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u6C41",
+      "NameZh": "\u514D\u6C41",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Less \u6C41",
+      "NameZh": "\u5C11\u6C41",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u8FA3",
+      "NameZh": "\u514D\u8FA3",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u86CB",
+      "NameZh": "\u514D\u86CB",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u5473\u7CBE",
+      "NameZh": "\u514D\u5473\u7CBE",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u76D0",
+      "NameZh": "\u514D\u76D0",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Noodles \u7C89",
+      "NameZh": "\u514D\u9762\u7C89",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Rice \u6761",
+      "NameZh": "\u514D\u996D\u6761",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Less \u849C",
+      "NameZh": "\u5C11\u849C",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Less \u76D0",
+      "NameZh": "\u5C11\u76D0",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u849C",
+      "NameZh": "\u514D\u849C",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "Less \u8FA3",
+      "NameZh": "\u5C11\u8FA3",
+      "Category": "\u514D (Exclusions",
+      "Price": 0
+    },
+    {
+      "Code": "h01",
+      "NameEn": "Hot Pot",
+      "NameZh": "\u706B\u9505",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "h02",
+      "NameEn": "\u5B66\u751F\u706B\u9505",
+      "NameZh": "\u5B66\u751F\u706B\u9505",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "h03",
+      "NameEn": "\u7279\u4EF7\u706B\u9505",
+      "NameZh": "\u7279\u4EF7\u706B\u9505",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "h04",
+      "NameEn": "Kawasaki Sauce",
+      "NameZh": "\u5DDD\u5D0E\u9171",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "hg102",
+      "NameEn": "Meal for 1",
+      "NameZh": "meal for 1",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "h05",
+      "NameEn": "Lamb spine \u706B\u9505",
+      "NameZh": "\u7F8A\u874E\u5B50\u706B\u9505",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "h06",
+      "NameEn": "\u5237\u5361lamb spine \u706B\u9505",
+      "NameZh": "\u5237\u5361\u7F8A\u874E\u5B50\u706B\u9505",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "ht01",
+      "NameEn": "\u56DB\u5C42\u4E00soup",
+      "NameZh": "\u56DB\u5C42\u4E00\u6C64",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "ht02",
+      "NameEn": "4 \u5C422soup",
+      "NameZh": "4 \u5C422\u6C64",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "jc",
+      "NameEn": "\u8089",
+      "NameZh": "\u8089",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "jc02",
+      "NameEn": "\u4E38\u5B50",
+      "NameZh": "\u4E38\u5B50",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "jc03",
+      "NameEn": "\u5305",
+      "NameZh": "\u5305",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "ht04",
+      "NameEn": "\u83DC",
+      "NameZh": "\u83DC",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "h30",
+      "NameEn": "Crab",
+      "NameZh": "\u8783\u87F9",
+      "Category": "\u706B\u9505",
+      "Price": 0
+    },
+    {
+      "Code": "A220",
+      "NameEn": "\u8C49\u6912squid",
+      "NameZh": "\u8C49\u6912\u9C7F\u9C7C",
+      "Category": "\u9C9C\u9C7F",
+      "Price": 0
+    },
+    {
+      "Code": "n07",
+      "NameEn": "\u51AC\u74DC\u4E38\u5B50soup",
+      "NameZh": "\u51AC\u74DC\u4E38\u5B50\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "n08",
+      "NameEn": "Small \u767D\u83DC\u4E38\u5B50soup",
+      "NameZh": "\u5C0F\u767D\u83DC\u4E38\u5B50\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x117",
+      "NameEn": "\u51AC\u74DCspare ribs soup",
+      "NameZh": "\u51AC\u74DC\u6392\u9AA8\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x118",
+      "NameEn": "West Lake Beef Soup",
+      "NameZh": "\u897F\u6E56\u725B\u8089\u7FB9",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x119",
+      "NameEn": "\u9752\u83DCtofu soup",
+      "NameZh": "\u9752\u83DC\u8C46\u8150\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x120",
+      "NameEn": "\u9999\u83DCseafood tofu thick soup",
+      "NameZh": "\u9999\u83DC\u6D77\u9C9C\u8C46\u8150\u7FB9",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x121",
+      "NameEn": "Fish slices tofu soup",
+      "NameZh": "\u9C7C\u7247\u8C46\u8150\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x122",
+      "NameEn": "Three delicacies \u9178\u8FA3soup",
+      "NameZh": "\u4E09\u9C9C\u9178\u8FA3\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x123",
+      "NameEn": "\u4E09\u4E1D\u9178\u8FA3soup",
+      "NameZh": "\u4E09\u4E1D\u9178\u8FA3\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x124",
+      "NameEn": "Tomato \u7D2B\u83DC\u86CB\u82B1soup",
+      "NameZh": "\u756A\u8304\u7D2B\u83DC\u86CB\u82B1\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x125",
+      "NameEn": "\u8425\u517B\u83CCsoup",
+      "NameZh": "\u8425\u517B\u83CC\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x1176",
+      "NameEn": "\u4E0Asoup Chinese cabbage",
+      "NameZh": "\u4E0A\u6C64\u5927\u767D\u83DC",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x1110",
+      "NameEn": "Lamb radish soup",
+      "NameZh": "\u7F8A\u8089\u841D\u535C\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x1170",
+      "NameEn": "\u51AC\u74DC\u4E38\u5B50soup",
+      "NameZh": "\u51AC\u74DC\u4E38\u5B50\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    },
+    {
+      "Code": "x1170",
+      "NameEn": "Small \u767D\u83DC\u4E38\u5B50soup",
+      "NameZh": "\u5C0F\u767D\u83DC\u4E38\u5B50\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
+      "Price": 0
+    }
+  ]
+}
