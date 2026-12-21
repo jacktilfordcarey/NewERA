@@ -51,6 +51,7 @@ public partial class Form1 : Form
     private readonly List<CartLine> cart = [];
     private string activeCategory = "All";
     private bool showEnglish;
+    private bool drinkMode;
     private string orderMode = "Restaurant";
     private OrderReceipt? receiptToPrint;
 
@@ -151,12 +152,14 @@ public partial class Form1 : Form
         var title = new Label { Text = "NEWERA POS  |  菜单", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Font = new Font("Microsoft YaHei", 17, FontStyle.Bold), Padding = new Padding(18, 0, 0, 0), BackColor = Color.FromArgb(37, 99, 235), ForeColor = Color.White };
         var printerButton = CreateSecondaryButton("打印机 / Printer");
         var englishButton = CreateSecondaryButton("English / 英文");
+        var drinksButton = CreatePrimaryButton("饮品 / Drinks");
         var addButton = CreatePrimaryButton("添加菜品");
         var manageButton = CreateSecondaryButton("管理菜单");
-        var leftHeader = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 5, Padding = new Padding(0, 8, 10, 8), BackColor = Color.FromArgb(37, 99, 235) };
+        var leftHeader = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 6, Padding = new Padding(0, 8, 10, 8), BackColor = Color.FromArgb(37, 99, 235) };
         leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 155));
         leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 178));
+        leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150));
         leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150));
         leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150));
         leftHeader.Controls.Add(title, 0, 0);
@@ -164,6 +167,7 @@ public partial class Form1 : Form
         leftHeader.Controls.Add(englishButton, 2, 0);
         leftHeader.Controls.Add(manageButton, 3, 0);
         leftHeader.Controls.Add(addButton, 4, 0);
+        leftHeader.Controls.Add(drinksButton, 5, 0);
         left.Controls.Add(leftHeader, 0, 0);
 
         var toolbar = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, Padding = new Padding(18, 8, 18, 8), BackColor = Color.FromArgb(255, 255, 255) };
@@ -191,7 +195,7 @@ public partial class Form1 : Form
         categoryBack.Click += (_, _) =>
         {
             activeCategory = "All";
-            categoryTitle.Text = "请选择分类";
+            categoryTitle.Text = drinkMode ? "请选择饮品分类" : "请选择分类";
             categoryBack.Visible = false;
             RenderMenu();
         };
@@ -203,6 +207,17 @@ public partial class Form1 : Form
 
         addButton.Click += (_, _) => ShowAddItemDialog();
         manageButton.Click += (_, _) => ShowManageMenuDialog();
+        drinksButton.Click += (_, _) =>
+        {
+            drinkMode = !drinkMode;
+            activeCategory = "All";
+            search.Clear();
+            drinksButton.BackColor = drinkMode ? Color.FromArgb(22, 78, 166) : Color.FromArgb(37, 99, 235);
+            drinksButton.Text = drinkMode ? "返回菜单 / Menu" : "饮品 / Drinks";
+            categoryTitle.Text = drinkMode ? "请选择饮品分类" : "请选择分类";
+            categoryBack.Visible = false;
+            RenderMenu();
+        };
         englishButton.Click += (_, _) =>
         {
             showEnglish = !showEnglish;
@@ -598,6 +613,24 @@ public partial class Form1 : Form
         }
     }
 
+    private static readonly HashSet<string> DrinkCategories = new(StringComparer.Ordinal)
+    {
+        "瓶装啤酒",
+        "香槟/气泡酒",
+        "红葡萄酒",
+        "桃红葡萄酒",
+        "软饮料",
+        "烈酒",
+        "茶/咖啡",
+        "白葡萄酒",
+        "调饮"
+    };
+
+    private static bool IsDrinkCategory(string category)
+    {
+        return DrinkCategories.Contains(category);
+    }
+
     private static void StyleField(Control field)
     {
         field.Font = new Font("Segoe UI", 10);
@@ -620,9 +653,10 @@ public partial class Form1 : Form
 
         if (activeCategory == "All")
         {
-            categoryTitle.Text = "请选择分类";
+            categoryTitle.Text = drinkMode ? "请选择饮品分类" : "请选择分类";
             categoryBack.Visible = false;
-            foreach (var categoryName in menu.Categories)
+            foreach (var categoryName in menu.Categories.Where(c =>
+                drinkMode ? IsDrinkCategory(c) : !IsDrinkCategory(c)))
             {
                 var categoryCount = menu.Items.Count(i => i.Category == categoryName);
                 var button = new Button
