@@ -155,7 +155,7 @@ public partial class Form1 : Form
         Controls.Add(root);
 
         var left = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 3, BackColor = Surface, Margin = new Padding(0, 0, 10, 0) };
-        left.RowStyles.Add(new RowStyle(SizeType.Absolute, 76));
+        left.RowStyles.Add(new RowStyle(SizeType.Absolute, 128));
         left.RowStyles.Add(new RowStyle(SizeType.Absolute, 64));
         left.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         root.Controls.Add(left, 0, 0);
@@ -171,22 +171,21 @@ public partial class Form1 : Form
         englishButton.Margin = new Padding(2, 4, 0, 4);
         languagePanel.Controls.Add(chineseButton, 0, 0);
         languagePanel.Controls.Add(englishButton, 1, 0);
-        var drinksButton = CreatePrimaryButton("饮品");
-        var addButton = CreatePrimaryButton("添加菜品");
-        var manageButton = CreateSecondaryButton("管理菜单");
-        var leftHeader = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 6, Padding = new Padding(0, 6, 8, 6), BackColor = Primary };
-        leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150));
-        leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130));
-        leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150));
-        leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150));
-        leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130));
+        var drinksButton = CreateSecondaryButton("饮品\nDrinks");
+        var addButton = CreateSecondaryButton("添加菜品\nAdd item");
+        var manageButton = CreateSecondaryButton("管理菜单\nManage");
+        var leftHeader = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 6, Padding = new Padding(8), BackColor = Primary };
+        leftHeader.RowStyles.Add(new RowStyle(SizeType.Absolute, 52));
+        leftHeader.RowStyles.Add(new RowStyle(SizeType.Absolute, 60));
+        for (var column = 0; column < 6; column++)
+            leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F / 6));
         leftHeader.Controls.Add(title, 0, 0);
-        leftHeader.Controls.Add(printerButton, 1, 0);
-        leftHeader.Controls.Add(languagePanel, 2, 0);
-        leftHeader.Controls.Add(manageButton, 3, 0);
-        leftHeader.Controls.Add(addButton, 4, 0);
-        leftHeader.Controls.Add(drinksButton, 5, 0);
+        leftHeader.SetColumnSpan(title, 6);
+        leftHeader.Controls.Add(printerButton, 0, 1);
+        leftHeader.Controls.Add(languagePanel, 1, 1);
+        leftHeader.Controls.Add(manageButton, 2, 1);
+        leftHeader.Controls.Add(addButton, 3, 1);
+        leftHeader.Controls.Add(drinksButton, 4, 1);
         left.Controls.Add(leftHeader, 0, 0);
 
         var toolbar = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, Padding = new Padding(18, 8, 18, 8), BackColor = Color.FromArgb(255, 255, 255) };
@@ -504,6 +503,7 @@ public partial class Form1 : Form
             BackColor = Primary,
             ForeColor = Color.White,
             Font = new Font("Segoe UI", 18, FontStyle.Bold),
+            TextAlign = ContentAlignment.MiddleCenter,
             Cursor = Cursors.Hand
         };
         button.FlatAppearance.BorderSize = 0;
@@ -521,6 +521,7 @@ public partial class Form1 : Form
             BackColor = Surface,
             ForeColor = TextDark,
             Font = new Font("Segoe UI", 18, FontStyle.Bold),
+            TextAlign = ContentAlignment.MiddleCenter,
             Cursor = Cursors.Hand
         };
         button.FlatAppearance.BorderSize = 0;
@@ -614,7 +615,7 @@ public partial class Form1 : Form
         {
             Text = table.ToString(),
             Dock = DockStyle.Fill,
-            Margin = new Padding(2),
+            Margin = new Padding(3),
             FlatStyle = FlatStyle.Flat,
             BackColor = table == selectedTable ? Accent : Surface,
             ForeColor = TextDark,
