@@ -155,27 +155,35 @@ public partial class Form1 : Form
         Controls.Add(root);
 
         var left = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 3, BackColor = Surface, Margin = new Padding(0, 0, 10, 0) };
-        left.RowStyles.Add(new RowStyle(SizeType.Absolute, 86));
-        left.RowStyles.Add(new RowStyle(SizeType.Absolute, 72));
+        left.RowStyles.Add(new RowStyle(SizeType.Absolute, 76));
+        left.RowStyles.Add(new RowStyle(SizeType.Absolute, 64));
         left.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         root.Controls.Add(left, 0, 0);
 
         var title = new Label { Text = "NEWERA POS", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, Font = new Font("Microsoft YaHei", 24, FontStyle.Bold), Padding = new Padding(18, 0, 0, 0), BackColor = Primary, ForeColor = Color.White };
-        var printerButton = CreateSecondaryButton("打印机");
-        var englishButton = CreateSecondaryButton("中文 / EN");
+        var printerButton = CreateSecondaryButton("打印机\nPrinter");
+        var languagePanel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Margin = new Padding(4) };
+        languagePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        languagePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+        var chineseButton = CreatePrimaryButton("中文");
+        var englishButton = CreateSecondaryButton("EN");
+        chineseButton.Margin = new Padding(0, 4, 2, 4);
+        englishButton.Margin = new Padding(2, 4, 0, 4);
+        languagePanel.Controls.Add(chineseButton, 0, 0);
+        languagePanel.Controls.Add(englishButton, 1, 0);
         var drinksButton = CreatePrimaryButton("饮品");
         var addButton = CreatePrimaryButton("添加菜品");
         var manageButton = CreateSecondaryButton("管理菜单");
         var leftHeader = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 6, Padding = new Padding(0, 6, 8, 6), BackColor = Primary };
         leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-        leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130));
+        leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150));
         leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130));
         leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150));
         leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 150));
         leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 130));
         leftHeader.Controls.Add(title, 0, 0);
         leftHeader.Controls.Add(printerButton, 1, 0);
-        leftHeader.Controls.Add(englishButton, 2, 0);
+        leftHeader.Controls.Add(languagePanel, 2, 0);
         leftHeader.Controls.Add(manageButton, 3, 0);
         leftHeader.Controls.Add(addButton, 4, 0);
         leftHeader.Controls.Add(drinksButton, 5, 0);
@@ -233,14 +241,19 @@ public partial class Form1 : Form
             categoryBack.Visible = false;
             RenderMenu();
         };
-        englishButton.Click += (_, _) =>
+        void SetLanguage(bool english)
         {
-            showEnglish = !showEnglish;
-            englishButton.Text = showEnglish ? "中文" : "English / 英文";
+            showEnglish = english;
+            chineseButton.BackColor = english ? Surface : Primary;
+            chineseButton.ForeColor = english ? TextDark : Color.White;
+            englishButton.BackColor = english ? Primary : Surface;
+            englishButton.ForeColor = english ? Color.White : TextDark;
             search.PlaceholderText = showEnglish ? "Search / 搜索" : "搜索菜品 / Search";
             RenderMenu();
             RenderCart();
-        };
+        }
+        chineseButton.Click += (_, _) => SetLanguage(false);
+        englishButton.Click += (_, _) => SetLanguage(true);
         printerButton.Click += (_, _) =>
         {
             using var dialog = new PrintDialog();
@@ -258,18 +271,18 @@ public partial class Form1 : Form
         };
 
         var right = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 7, BackColor = Color.White, Margin = new Padding(0), Padding = new Padding(16) };
-        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 224));
+        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 330));
         right.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         right.RowStyles.Add(new RowStyle(SizeType.Absolute, 56));
         right.RowStyles.Add(new RowStyle(SizeType.Absolute, 72));
         right.RowStyles.Add(new RowStyle(SizeType.Absolute, 62));
-        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 64));
-        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 30));
+        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 68));
+        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 18));
         root.Controls.Add(right, 1, 0);
 
         var modePanel = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 2, BackColor = Color.White };
         modePanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
-        modePanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 162));
+        modePanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 268));
         modePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
         modePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
 
@@ -344,13 +357,26 @@ public partial class Form1 : Form
 
         right.Controls.Add(cartGrid, 0, 1);
 
-        var discountRow = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3 };
-        discountRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40));
-        discountRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30));
-        discountRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 30));
+        var discountRow = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 4 };
+        discountRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 32));
+        discountRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22));
+        discountRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 24));
+        discountRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 22));
         discountRow.Controls.Add(subtotalLabel, 0, 0);
         discountRow.Controls.Add(new Label { Text = "优惠", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleRight, Font = new Font("Segoe UI", 18, FontStyle.Bold) }, 1, 0);
         discountRow.Controls.Add(discount, 2, 0);
+        var clear = CreateSecondaryButton("清除 / Clear");
+        clear.Dock = DockStyle.Fill;
+        clear.BackColor = Surface;
+        clear.ForeColor = Danger;
+        clear.FlatAppearance.BorderColor = Danger;
+        clear.Click += (_, _) =>
+        {
+            if (cart.Count == 0) return;
+            if (MessageBox.Show(this, "清除当前订单？\nClear current order?", "确认 / Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                ClearOrder();
+        };
+        discountRow.Controls.Add(clear, 3, 0);
         discount.Font = new Font("Segoe UI", 18, FontStyle.Bold);
         discount.BorderStyle = BorderStyle.FixedSingle;
         discount.ValueChanged += (_, _) => UpdateTotal();
@@ -370,32 +396,20 @@ public partial class Form1 : Form
         StyleField(note);
         right.Controls.Add(note, 0, 4);
 
-        var bottom = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Margin = new Padding(0, 2, 0, 0) };
-        bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-        bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-        var clear = CreateSecondaryButton("清除 / Clear");
-        clear.Dock = DockStyle.Fill;
-        clear.BackColor = Surface;
-        clear.ForeColor = Danger;
-        clear.FlatAppearance.BorderColor = Danger;
+        var bottom = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, Margin = new Padding(0, 4, 0, 0) };
+        bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         var place = CreatePrimaryButton("下单并打印 / Place & Print");
         place.Dock = DockStyle.Fill;
         place.BackColor = Success;
-        place.Margin = new Padding(8, 0, 0, 0);
-        clear.Click += (_, _) =>
-        {
-            if (cart.Count == 0) return;
-            if (MessageBox.Show(this, "清除当前订单？\nClear current order?", "确认 / Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
-                ClearOrder();
-        };
+        place.Margin = new Padding(0);
+        place.Font = new Font("Microsoft YaHei", 20, FontStyle.Bold);
         place.Click += (_, _) => PlaceOrder();
-        bottom.Controls.Add(clear, 0, 0);
-        bottom.Controls.Add(place, 1, 0);
+        bottom.Controls.Add(place, 0, 0);
         right.Controls.Add(bottom, 0, 5);
 
         status.Text = "Ready / 就绪";
         status.ForeColor = Primary;
-        status.Font = new Font("Segoe UI", 8.5f);
+        status.Font = new Font("Segoe UI", 14, FontStyle.Bold);
         right.Controls.Add(status, 0, 6);
         UpdateTotal();
     }
@@ -706,6 +720,24 @@ public partial class Form1 : Form
             : category;
     }
 
+    private static (string Chinese, string English) SplitCategoryName(string category)
+    {
+        if (!category.Any(c => c >= 0x3400))
+            return (category, category);
+        if (category.Contains("(") && category.Contains(")"))
+        {
+            var open = category.IndexOf('(');
+            var chinese = category[..open].Trim();
+            var english = category[(open + 1)..category.LastIndexOf(')')].Trim();
+            return (chinese, string.IsNullOrWhiteSpace(english) ? "English name unavailable" : english);
+        }
+        var chineseName = CategoryTranslations.ContainsKey(category) ? category : category;
+        var englishName = TranslateCategory(category);
+        if (englishName == category)
+            englishName = "English name unavailable";
+        return (chineseName, englishName);
+    }
+
     private static void StyleField(Control field)
     {
         field.Font = new Font("Segoe UI", 18);
@@ -745,10 +777,11 @@ public partial class Form1 : Form
                     Color.FromArgb(245, 243, 255),
                     Color.FromArgb(255, 251, 235)
                 }[tintIndex];
+                var split = SplitCategoryName(categoryName);
                 var button = new Button
                 {
                     Width = 280,
-                    Height = 170,
+                    Height = 120,
                     Margin = new Padding(16),
                     BackColor = Surface,
                     FlatStyle = FlatStyle.Flat,
@@ -760,10 +793,10 @@ public partial class Form1 : Form
                 button.FlatAppearance.BorderColor = Border;
                 button.FlatAppearance.BorderSize = 2;
                 button.FlatAppearance.MouseOverBackColor = Color.FromArgb(236, 246, 244);
-                var displayCategory = showEnglish ? TranslateCategory(categoryName) : categoryName;
-                var label = showEnglish
-                    ? $"{displayCategory}\r\n{categoryCount} items"
-                    : $"{categoryName}\r\n{categoryCount} 项";
+                var displayCategory = showEnglish
+                    ? $"{split.English}\r\n{split.Chinese}"
+                    : $"{split.Chinese}\r\n{split.English}";
+                var label = $"{displayCategory}\r\n{categoryCount} 项";
                 button.Text = label;
                 button.Click += (_, _) =>
                 {
@@ -830,6 +863,20 @@ public partial class Form1 : Form
     private void RenderCart()
     {
         cartGrid.Controls.Clear();
+        if (cart.Count == 0)
+        {
+            cartGrid.Controls.Add(new Label
+            {
+                Text = "No items yet / 暂无菜品",
+                Dock = DockStyle.Top,
+                Height = 80,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font("Microsoft YaHei", 16, FontStyle.Bold),
+                ForeColor = TextMuted
+            });
+            UpdateTotal();
+            return;
+        }
         foreach (var line in cart)
         {
             var itemName = showEnglish && !string.IsNullOrWhiteSpace(line.Item.NameEn)
@@ -838,7 +885,7 @@ public partial class Form1 : Form
             var card = new Panel
             {
                 Width = Math.Max(360, cartGrid.ClientSize.Width - 12),
-                Height = 76,
+                Height = 92,
                 Margin = new Padding(0, 0, 0, 8),
                 BackColor = Color.FromArgb(248, 250, 252),
                 BorderStyle = BorderStyle.FixedSingle
@@ -847,28 +894,28 @@ public partial class Form1 : Form
             {
                 Text = itemName,
                 Location = new Point(10, 8),
-                Size = new Size(Math.Max(150, card.Width - 220), 42),
-                Font = new Font("Microsoft YaHei", 9, FontStyle.Bold),
+                Size = new Size(Math.Max(150, card.Width - 260), 48),
+                Font = new Font("Microsoft YaHei", 14, FontStyle.Bold),
                 TextAlign = ContentAlignment.MiddleLeft
             };
             var price = new Label
             {
                 Text = $"£{line.Item.Price * line.Quantity:0.00}",
-                Location = new Point(card.Width - 210, 8),
+                Location = new Point(card.Width - 240, 8),
                 Size = new Size(80, 34),
-                Font = new Font("Segoe UI", 10, FontStyle.Bold),
+                Font = new Font("Segoe UI", 16, FontStyle.Bold),
                 ForeColor = Primary,
                 TextAlign = ContentAlignment.MiddleRight
             };
             var remove = CreateCartButton("×");
-            remove.Location = new Point(card.Width - 48, 8);
+            remove.Location = new Point(card.Width - 60, 8);
             remove.Click += (_, _) =>
             {
                 cart.Remove(line);
                 RenderCart();
             };
             var minus = CreateCartButton("−");
-            minus.Location = new Point(card.Width - 122, 40);
+            minus.Location = new Point(card.Width - 132, 44);
             minus.Click += (_, _) =>
             {
                 line.Quantity--;
@@ -878,13 +925,13 @@ public partial class Form1 : Form
             var quantity = new Label
             {
                 Text = line.Quantity.ToString(),
-                Location = new Point(card.Width - 82, 40),
-                Size = new Size(34, 34),
+                Location = new Point(card.Width - 84, 44),
+                Size = new Size(48, 48),
                 TextAlign = ContentAlignment.MiddleCenter,
-                Font = new Font("Segoe UI", 10, FontStyle.Bold)
+                Font = new Font("Segoe UI", 16, FontStyle.Bold)
             };
             var plus = CreateCartButton("+");
-            plus.Location = new Point(card.Width - 48, 40);
+            plus.Location = new Point(card.Width - 36, 44);
             plus.Click += (_, _) =>
             {
                 line.Quantity++;
@@ -900,7 +947,7 @@ public partial class Form1 : Form
     {
         return new Button
         {
-            Size = new Size(34, 34),
+            Size = new Size(48, 48),
             Text = text,
             FlatStyle = FlatStyle.Flat,
             BackColor = Surface,
