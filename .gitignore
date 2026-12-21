@@ -3,3 +3,7 @@
 *.pdb
 *.binlog
 dist-native/orders/
+*.ldb
+*.laccdb
+*.tmp
+*.bak
