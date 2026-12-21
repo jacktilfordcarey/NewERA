@@ -995,7 +995,7 @@ public partial class Form1 : Form
         categorySelect.Items.AddRange(menu.Categories.Cast<object>().ToArray());
         if (categorySelect.Items.Count > 0) categorySelect.SelectedIndex = 0;
         var price = new NumericUpDown { DecimalPlaces = 2, Maximum = 100000, Minimum = 0 };
-        layout.RowCount = 6;
+        layout.RowCount = 7;
         layout.Controls.Add(new Label { Text = "Code / 编号", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 0);
         layout.Controls.Add(code, 1, 0);
         layout.Controls.Add(new Label { Text = "Chinese / 中文", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft }, 0, 1);
@@ -1112,6 +1112,40 @@ public partial class Form1 : Form
         layout.Controls.Add(price, 1, 4);
         var save = CreatePrimaryButton("保存");
         layout.Controls.Add(save, 1, 5);
+        var deleteButton = new Button
+        {
+            Text = "删除菜品 / Delete Item",
+            Dock = DockStyle.Fill,
+            Margin = new Padding(6),
+            FlatStyle = FlatStyle.Flat,
+            BackColor = Color.FromArgb(190, 24, 32),
+            ForeColor = Color.White,
+            Font = new Font("Microsoft YaHei", 10, FontStyle.Bold),
+            Cursor = Cursors.Hand
+        };
+        deleteButton.FlatAppearance.BorderSize = 0;
+        layout.Controls.Add(deleteButton, 1, 6);
+        deleteButton.Click += (_, _) =>
+        {
+            var displayName = !string.IsNullOrWhiteSpace(item.NameZh)
+                ? item.NameZh
+                : item.NameEn;
+            var confirmation = MessageBox.Show(
+                dialog,
+                $"确定删除 {displayName} 吗？\nDelete {displayName}?",
+                "删除菜品 / Delete Item",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+            if (confirmation != DialogResult.Yes)
+                return;
+
+            menu.Items.Remove(item);
+            SaveMenu();
+            RefreshCategoryList();
+            RenderMenu();
+            RenderCart();
+            dialog.Close();
+        };
         save.Click += (_, _) =>
         {
             if (string.IsNullOrWhiteSpace(nameZh.Text) && string.IsNullOrWhiteSpace(nameEn.Text))
