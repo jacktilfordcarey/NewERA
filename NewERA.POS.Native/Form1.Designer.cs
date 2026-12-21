@@ -30,7 +30,7 @@ partial class Form1
     {
         SuspendLayout();
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-        AutoScaleMode = AutoScaleMode.Font;
+        AutoScaleMode = AutoScaleMode.Dpi;
         Text = "NewERA POS";
         ResumeLayout(false);
     }

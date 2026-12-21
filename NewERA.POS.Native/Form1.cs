@@ -149,7 +149,7 @@ public partial class Form1 : Form
     private void BuildInterface()
     {
         Text = "NewERA POS";
-        MinimumSize = new Size(1180, 760);
+        MinimumSize = new Size(1366, 768);
         Size = new Size(1600, 950);
         StartPosition = FormStartPosition.CenterScreen;
         BackColor = Background;
@@ -158,14 +158,14 @@ public partial class Form1 : Form
         Padding = new Padding(12);
 
         var root = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2 };
-        root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60));
-        root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40));
+        root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58));
+        root.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 42));
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         Controls.Add(root);
 
         var left = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 3, BackColor = Surface, Margin = new Padding(0, 0, 10, 0) };
-        left.RowStyles.Add(new RowStyle(SizeType.Absolute, 150));
-        left.RowStyles.Add(new RowStyle(SizeType.Absolute, 84));
+        left.RowStyles.Add(new RowStyle(SizeType.Absolute, 176));
+        left.RowStyles.Add(new RowStyle(SizeType.Absolute, 92));
         left.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         root.Controls.Add(left, 0, 0);
 
@@ -189,8 +189,8 @@ public partial class Form1 : Form
         var addButton = CreateSecondaryButton("添加菜品\nAdd item");
         var manageButton = CreateSecondaryButton("管理菜单\nManage");
         var leftHeader = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 6, Padding = new Padding(8), BackColor = Primary };
-        leftHeader.RowStyles.Add(new RowStyle(SizeType.Absolute, 58));
-        leftHeader.RowStyles.Add(new RowStyle(SizeType.Absolute, 72));
+        leftHeader.RowStyles.Add(new RowStyle(SizeType.Absolute, 68));
+        leftHeader.RowStyles.Add(new RowStyle(SizeType.Absolute, 88));
         for (var column = 0; column < 6; column++)
             leftHeader.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F / 6));
         leftHeader.Controls.Add(title, 0, 0);
@@ -202,18 +202,18 @@ public partial class Form1 : Form
         leftHeader.Controls.Add(drinksButton, 4, 1);
         left.Controls.Add(leftHeader, 0, 0);
 
-        var toolbar = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, Padding = new Padding(18, 8, 18, 8), BackColor = Color.FromArgb(255, 255, 255) };
+        var toolbar = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, Padding = new Padding(18, 10, 18, 10), BackColor = Color.FromArgb(255, 255, 255) };
         toolbar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
         search.PlaceholderText = "搜索菜品 / Search";
         StyleField(search);
         search.Font = new Font("Microsoft YaHei", 22, FontStyle.Bold);
-        search.MinimumSize = new Size(200, 52);
+        search.MinimumSize = new Size(200, 60);
         toolbar.Controls.Add(search, 0, 0);
         left.Controls.Add(toolbar, 0, 1);
         var menuHeader = new TableLayoutPanel
         {
             Dock = DockStyle.Top,
-            Height = 88,
+            Height = 100,
             ColumnCount = 2,
             BackColor = Color.White,
             Padding = new Padding(12)
@@ -286,18 +286,18 @@ public partial class Form1 : Form
         };
 
         var right = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 7, BackColor = Color.White, Margin = new Padding(0), Padding = new Padding(16) };
-        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 350));
+        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 376));
         right.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         right.RowStyles.Add(new RowStyle(SizeType.Absolute, 56));
-        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 84));
+        right.RowStyles.Add(new RowStyle(SizeType.Absolute, 96));
         right.RowStyles.Add(new RowStyle(SizeType.Absolute, 62));
         right.RowStyles.Add(new RowStyle(SizeType.Absolute, 76));
         right.RowStyles.Add(new RowStyle(SizeType.Absolute, 18));
         root.Controls.Add(right, 1, 0);
 
         var modePanel = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 2, BackColor = Color.White };
-        modePanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 58));
-        modePanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 280));
+        modePanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 64));
+        modePanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 300));
         modePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
         modePanel.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
 
@@ -522,10 +522,11 @@ public partial class Form1 : Form
             FlatStyle = FlatStyle.Flat,
             BackColor = Primary,
             ForeColor = Color.White,
-            Font = new Font("Segoe UI", 18, FontStyle.Bold),
+            Font = new Font("Segoe UI", 16, FontStyle.Bold),
             TextAlign = ContentAlignment.MiddleCenter,
             AutoSize = false,
             AutoEllipsis = false,
+            MinimumSize = new Size(48, 48),
             Cursor = Cursors.Hand
         };
         button.FlatAppearance.BorderSize = 0;
@@ -542,8 +543,11 @@ public partial class Form1 : Form
             FlatStyle = FlatStyle.Flat,
             BackColor = Surface,
             ForeColor = TextDark,
-            Font = new Font("Segoe UI", 18, FontStyle.Bold),
+            Font = new Font("Segoe UI", 16, FontStyle.Bold),
             TextAlign = ContentAlignment.MiddleCenter,
+            AutoSize = false,
+            AutoEllipsis = false,
+            MinimumSize = new Size(48, 48),
             Cursor = Cursors.Hand
         };
         button.FlatAppearance.BorderSize = 0;
@@ -804,13 +808,13 @@ public partial class Form1 : Form
                 var button = new Button
                 {
                     Width = 280,
-                    Height = 140,
+                    Height = 160,
                     Margin = new Padding(16),
                     BackColor = Surface,
                     FlatStyle = FlatStyle.Flat,
                     Tag = categoryName,
                     TextAlign = ContentAlignment.MiddleCenter,
-                    Font = new Font("Microsoft YaHei", 19, FontStyle.Bold),
+                    Font = new Font("Microsoft YaHei", 20, FontStyle.Bold),
                     Cursor = Cursors.Hand
                 };
                 button.FlatAppearance.BorderColor = Border;
@@ -847,7 +851,7 @@ public partial class Form1 : Form
             var button = new Button
             {
                 Width = 280,
-                Height = 190,
+                Height = 210,
                 Margin = new Padding(16),
                 BackColor = Surface,
                 FlatStyle = FlatStyle.Flat,
