@@ -4090,6 +4090,300 @@
       "NameEn": "Coca-Cola",
       "Category": "调饮",
       "Price": 0
+    },
+    {
+      "Code": "L18b",
+      "NameZh": "肉末豆腐饭",
+      "NameEn": "Minced Pork Tofu Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L18A",
+      "NameZh": "红烧豆腐饭",
+      "NameEn": "Braised Tofu Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L1",
+      "NameZh": "土豆烧牛腩饭",
+      "NameEn": "Braised Beef Brisket with Potato Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L16A",
+      "NameZh": "蟹肉西兰花饭",
+      "NameEn": "Crab Meat Broccoli Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L24",
+      "NameZh": "溜肉段饭",
+      "NameEn": "Sweet and Sour Pork Tenderloin Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L2",
+      "NameZh": "古老鸡饭",
+      "NameEn": "Sweet and Sour Chicken Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L3",
+      "NameZh": "宫保鸡丁饭",
+      "NameEn": "Kung Pao Chicken Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L4",
+      "NameZh": "古老肉饭",
+      "NameEn": "Sweet and Sour Pork Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L5",
+      "NameZh": "木须肉饭",
+      "NameEn": "Mu Xu Pork Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L6",
+      "NameZh": "回锅肉饭",
+      "NameEn": "Twice-Cooked Pork Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L7",
+      "NameZh": "鱼香肉丝饭",
+      "NameEn": "Yu Xiang Shredded Pork Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L8",
+      "NameZh": "红烧肉土豆饭",
+      "NameEn": "Braised Pork and Potato Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L9",
+      "NameZh": "干煸四季豆饭",
+      "NameEn": "Dry-Fried Green Beans Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L10",
+      "NameZh": "酸菜肉丝饭",
+      "NameEn": "Pickled Cabbage with Pork Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L11",
+      "NameZh": "麻婆豆腐饭",
+      "NameEn": "Mapo Tofu Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L12",
+      "NameZh": "地三鲜饭",
+      "NameEn": "Three Fresh Vegetables Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L13",
+      "NameZh": "鱼香茄子饭",
+      "NameEn": "Yu Xiang Aubergine Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L14",
+      "NameZh": "烧茄子饭",
+      "NameEn": "Braised Aubergine Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L15",
+      "NameZh": "酸辣土豆丝饭",
+      "NameEn": "Hot and Sour Potato Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L16",
+      "NameZh": "蒜蓉西兰花饭",
+      "NameEn": "Garlic Broccoli Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L17",
+      "NameZh": "番茄鸡蛋饭",
+      "NameEn": "Tomato and Egg Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L18",
+      "NameZh": "家常豆腐饭",
+      "NameEn": "Home-Style Tofu Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L19",
+      "NameZh": "黑椒牛肉饭",
+      "NameEn": "Black Pepper Beef Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L20",
+      "NameZh": "黑椒鸡肉饭",
+      "NameEn": "Black Pepper Chicken Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L22",
+      "NameZh": "咖喱鸡饭",
+      "NameEn": "Chicken Curry Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L21",
+      "NameZh": "什菜豆腐(炸)饭",
+      "NameEn": "Fried Mixed Vegetable Tofu Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L23",
+      "NameZh": "咖喱牛饭",
+      "NameEn": "Beef Curry Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L30",
+      "NameZh": "扬州炒面",
+      "NameEn": "Yangzhou Fried Noodles",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L31",
+      "NameZh": "鸡肉炒面",
+      "NameEn": "Chicken Fried Noodles",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L32",
+      "NameZh": "星洲炒米粉",
+      "NameEn": "Singapore-Style Fried Rice Vermicelli",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L33",
+      "NameZh": "扬州炒饭",
+      "NameEn": "Yangzhou Fried Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "l34",
+      "NameZh": "古下饭",
+      "NameEn": "Gu Xia Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "le01",
+      "NameZh": "毛古鸡饭",
+      "NameEn": "Mogu Chicken Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L26",
+      "NameZh": "蚂蚁上树饭",
+      "NameEn": "Ants Climbing a Tree Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "ls01",
+      "NameZh": "蚝油鸡饭",
+      "NameEn": "Chicken with Oyster Sauce Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L25",
+      "NameZh": "蒜薹炒肉饭",
+      "NameEn": "Garlic Chive Pork Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L27",
+      "NameZh": "排骨烧土豆饭",
+      "NameEn": "Spare Ribs with Potato Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L1A",
+      "NameZh": "川味豆腐牛腩饭",
+      "NameEn": "Sichuan Tofu and Beef Brisket Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "ll001",
+      "NameZh": "烧鸭饭",
+      "NameEn": "Roast Duck Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L6A",
+      "NameZh": "回锅鱼片饭",
+      "NameEn": "Twice-Cooked Fish Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L28",
+      "NameZh": "韭菜炒蛋饭",
+      "NameEn": "Chive and Egg Rice",
+      "Category": "午餐套餐",
+      "Price": 0
+    },
+    {
+      "Code": "L29",
+      "NameZh": "酱扒茄条饭",
+      "NameEn": "Braised Aubergine Rice",
+      "Category": "午餐套餐",
+      "Price": 0
     }
   ]
 }
