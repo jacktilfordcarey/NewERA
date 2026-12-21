@@ -195,7 +195,9 @@ public partial class Form1 : Form
         categoryBack.Click += (_, _) =>
         {
             activeCategory = "All";
-            categoryTitle.Text = drinkMode ? "请选择饮品分类" : "请选择分类";
+            categoryTitle.Text = drinkMode
+                ? showEnglish ? "Select a Drink Category" : "请选择饮品分类"
+                : showEnglish ? "Select a Category" : "请选择分类";
             categoryBack.Visible = false;
             RenderMenu();
         };
@@ -214,7 +216,9 @@ public partial class Form1 : Form
             search.Clear();
             drinksButton.BackColor = drinkMode ? Color.FromArgb(22, 78, 166) : Color.FromArgb(37, 99, 235);
             drinksButton.Text = drinkMode ? "返回菜单 / Menu" : "饮品 / Drinks";
-            categoryTitle.Text = drinkMode ? "请选择饮品分类" : "请选择分类";
+            categoryTitle.Text = drinkMode
+                ? showEnglish ? "Select a Drink Category" : "请选择饮品分类"
+                : showEnglish ? "Select a Category" : "请选择分类";
             categoryBack.Visible = false;
             RenderMenu();
         };
@@ -613,6 +617,45 @@ public partial class Form1 : Form
         }
     }
 
+    private static readonly Dictionary<string, string> CategoryTranslations = new(StringComparer.Ordinal)
+    {
+        ["午餐套餐"] = "Lunch Set Meals",
+        ["鱼"] = "Fish",
+        ["猪肉"] = "Pork",
+        ["牛羊"] = "Beef & Lamb",
+        ["鸡鸭"] = "Chicken & Duck",
+        ["干锅"] = "Dry Pot",
+        ["家常"] = "Home-style",
+        ["凉菜"] = "Cold Dishes",
+        ["海鲜"] = "Seafood",
+        ["青菜"] = "Vegetables",
+        ["甜品"] = "Desserts",
+        ["主食"] = "Staples",
+        ["家常小炒"] = "Home-style Stir-fry",
+        ["汤"] = "Soup",
+        ["牛"] = "Beef",
+        ["日式豆腐"] = "Japanese Tofu",
+        ["火锅"] = "Hot Pot",
+        ["头盘"] = "Appetizers",
+        ["鸡"] = "Chicken",
+        ["炒面"] = "Fried Noodles",
+        ["新菜"] = "New Dishes",
+        ["套餐"] = "Set Meals",
+        ["加"] = "Add-ons",
+        ["免"] = "No / Less",
+        ["鲜鱿"] = "Squid",
+        ["汤（大）"] = "Large Soups",
+        ["瓶装啤酒"] = "Bottled Beer",
+        ["香槟/气泡酒"] = "Champagne / Sparkling",
+        ["红葡萄酒"] = "Red Wines",
+        ["桃红葡萄酒"] = "Rosé Wines",
+        ["软饮料"] = "Soft Drinks",
+        ["烈酒"] = "Spirits",
+        ["茶/咖啡"] = "Tea / Coffee",
+        ["白葡萄酒"] = "White Wines",
+        ["调饮"] = "Mixers / Options"
+    };
+
     private static readonly HashSet<string> DrinkCategories = new(StringComparer.Ordinal)
     {
         "瓶装啤酒",
@@ -629,6 +672,13 @@ public partial class Form1 : Form
     private static bool IsDrinkCategory(string category)
     {
         return DrinkCategories.Contains(category);
+    }
+
+    private static string TranslateCategory(string category)
+    {
+        return CategoryTranslations.TryGetValue(category, out var translated)
+            ? translated
+            : category;
     }
 
     private static void StyleField(Control field)
@@ -653,7 +703,9 @@ public partial class Form1 : Form
 
         if (activeCategory == "All")
         {
-            categoryTitle.Text = drinkMode ? "请选择饮品分类" : "请选择分类";
+            categoryTitle.Text = drinkMode
+                ? showEnglish ? "Select a Drink Category" : "请选择饮品分类"
+                : showEnglish ? "Select a Category" : "请选择分类";
             categoryBack.Visible = false;
             foreach (var categoryName in menu.Categories.Where(c =>
                 drinkMode ? IsDrinkCategory(c) : !IsDrinkCategory(c)))
@@ -674,8 +726,9 @@ public partial class Form1 : Form
                 button.FlatAppearance.BorderColor = Color.FromArgb(37, 99, 235);
                 button.FlatAppearance.BorderSize = 2;
                 button.FlatAppearance.MouseOverBackColor = Color.FromArgb(226, 236, 255);
-                var label = showEnglish && categoryName.Length > 0
-                    ? $"{categoryName}\r\n{categoryCount} items"
+                var displayCategory = showEnglish ? TranslateCategory(categoryName) : categoryName;
+                var label = showEnglish
+                    ? $"{displayCategory}\r\n{categoryCount} items"
                     : $"{categoryName}\r\n{categoryCount} 项";
                 button.Text = label;
                 button.Click += (_, _) =>
@@ -683,7 +736,7 @@ public partial class Form1 : Form
                     activeCategory = categoryName;
                     search.Clear();
                     categoryTitle.Text = showEnglish
-                        ? $"{categoryName} - {categoryCount} items"
+                        ? $"{TranslateCategory(categoryName)} - {categoryCount} items"
                         : $"{categoryName} - {categoryCount} 项";
                     categoryBack.Visible = true;
                     RenderMenu();
