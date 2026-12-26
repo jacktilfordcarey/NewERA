@@ -1,0 +1,189 @@
+=== DRINKS ===
+
+--- Non-alcoholic ---
+Mineral water (still or sparkling) - £5.90 (per bottle) / £2.80 (per glass)
+Chinese Hot Tea (Green, Jasmine, Po Nee, Oolong) - £2.50 (per head)
+English Tea, Filter Coffee - £2.50
+Coke, Diet. Coke, Sprite, Tango - £2.90
+Orange, Apple and Mango Juice - £2.90
+Aloe Vera Drink - £3.50
+Red Tea, Green Tea Drink, Plum Drink - £3.50
+Herber Tea (Can) - £3.00
+Lemon Tea (cold) - £2.80
+Soy Milk - £2.80
+Peach Tea - £3.50
+鲜豆浆 (Fresh Soy Milk) - £3.80
+
+--- Home Made Drink ---
+冻柠茶 Iced Lemon Tea - £4.50
+荔枝冰 Lychee Juice with Lychee - £4.80
+芒果冰 Mango Juice with Mango - £4.80
+港式奶茶 Milk Tea - £3.80
+鸳鸯奶茶 Milk Tea with Coffee - £3.80
+盆栽奶茶 Creamy Milk Tea - £5.80
+
+--- Red Wines ---
+1. House Red (Marcel Hubert Medium Dry) - £21.90 (75cl) / £5.50 (175ml glass) / £7.50 (250ml glass)
+2. Merlot (Resplandy) - £26.90 (75cl)
+3. Cabernet sauvignon (Volandas) - £26.90 (75cl)
+4. Rioja (Vega) - £28.90 (75cl)
+5. Primitivo Di Puglia (Canatetto) - £32.90 (75cl)
+
+--- Rosé Wine ---
+6. Gold County - £21.90 (75cl) / £5.50 (175ml glass)
+
+--- White Wine ---
+7. House White (Marcel Hubert Medium Dry) - £21.90 (75cl) / £5.50 (175ml glass) / £7.50 (250ml glass)
+8. Sauvignon Blanc (Vin de pays, Remy pannier) - £25.90 (75cl)
+9. Chenin Blanc (Kleindal) - £25.90 (75cl)
+10. Pinot Grigio (canaletto) - £25.90 (75cl)
+11. Chardonnay - £25.90 (75cl)
+12. Chablis (PaulDelane) - £38.90 (75cl)
+
+--- Sparkling Wine ---
+13. Prosecco Botter - £28.95
+
+--- Spirits ---
+Sake (Japan) - £9.90 (1/4 Bottle) / £18.90 (1/2 Bottle)
+Whisky, Jamesons Irish Whisky, Jack Daniels - £3.80
+Vodka, Gin, Rum, Brandy - £3.80
+Mixers- with juice or carbonates - £1.80
+Mixers- with tonic water - £1.80
+五粮宜宾液 Chinese Spirit - £128.00
+泸州老窖 Chinese Spirit - £88.00
+汾酒 Chinese Spirit - £78.00
+红星二锅头 Chinese Spirit - £48.00
+
+--- Beer and Cider ---
+Tsingtao (China) 青岛 - £4.30
+Tiger (Singapore) 老虎 - £4.30
+Becks (Germany) - £3.80
+Bulmers Cider (U.K) - £6.90
+Long Blonde (LongMan) (Sussex) - £6.80
+Adnams - £6.80
+
+
+=== RICE AND NOODLE (主食) ===
+143. 担担面 Sichuan Noodle with Peppery Sauce - £11.90
+144. 打卤面 Noodle with Broth - £11.90
+145. 炸酱面 Noodle with Yellow Bean Sauce - £11.90
+146. 排骨面 Noodle Soup with Spare Ribs - £11.90
+147. 烧鸭汤面 Noodle Soup with Sliced Roasted Duck - £12.90
+148. 雪菜肉丝汤面 Noodle Soup with Shredded Pork & Pickled Radish leaves - £11.90
+149. 海鲜汤面 Noodle Soup with Mixed Seafood - £14.90
+150. 什菜汤面 Noodle Soup With Mixed Vegetable - £10.90
+151. 牛腩汤面 Noodle Soup with Beef Brisket - £11.90
+152. 手工三鲜水饺 (12个) Dumplings with Egg, Chinese Chives & Chopped King Prawn - £11.90
+153. 手工猪肉白菜饺 (12个) Dumplings with Pork & Chinese Leaves - £11.90
+154. 素馅水饺 (12个) Vegetable Dumplings - £10.90
+155. 扬州炒饭 Special Fried Rice - £8.80
+156. 酱油饭 Fried Rice with Soy Sauce - £7.80
+157. 蛋炒饭 Egg Fried Rice - £6.80
+158. 白饭 Boiled Rice - £3.50
+
+
+=== COLD DISH (凉菜) ===
+126. 口水鸡 Chicken with Peanuts In Chilli Sauce - £12.90
+127. 夫妻肺片 Beef and Beef offal with Chilli - £12.90
+128. 手撕五香牛肉 Five Fragrance Beef with Chilli - £12.90
+129. 爽口牛肉 Beef With Chilli, Sugar & Vinegar - £12.90
+130. 葱油干豆腐丝 (V) Sliced Beancurd Sheets with Spring Onion - £11.90
+131. 蒜泥白肉 Sliced Pork with Garlic - £12.90
+132. 炝拌土豆丝 (V) Shredded Potato in Chilli Sauce - £10.90
+133. 黄瓜拌粉皮 Cucumber with Shredded Green Bean Sheets - £12.90
+134. 金针菇拌肚丝 Shredded Tripe with Golden Mushrooms - £12.90
+135. 红油肚丝 Shredded Tripe with Chilli Oil - £12.90
+136. 红油猪耳 Shredded Pig's Ears with Chilli Oil - £12.90
+137. 皮蛋豆腐 Fresh Tofu with Preserved Egg - £13.90
+138. 黄瓜拌腐竹 (V) Cucumber with Dry Tofu - £9.90
+
+
+=== SWEET (甜品) ===
+139. 玉米烙 Deep Fried Corn Niblet with Potato Starch and Sugar - £13.90
+140. 拔丝地瓜 Toffee Sweet Potato - £13.90
+142. 咸蛋黄焗南瓜 Deep Fried Pumpkin with Salty Yolk Sauce - £16.90
+
+
+=== CLAY POT (砂锅类) ===
+159. 白菜豆腐粉丝砂锅 (V) Tofu with Chinese Leave & Sweet Potato Noodle Soup - £14.90
+161. 牛腩滋补砂锅 Braised Beef Brisket Stew with White & Black Funges, Carrot - £16.90
+163. 酸菜白肉粉丝砂锅 Sliced pork stew with pickled cabbage & vermiceli - £16.90
+162. 排骨滋补砂锅 Spare Ribs Stew with White & Black Funges, Carrot - £16.90
+164. 红烧肉宽粉砂锅 Braised Pork stew with Wide-Flat glass Noodles - £17.90
+
+
+=== SOUP (汤类) ===
+117. 冬瓜排骨汤 Soup with Spare Ribs & Chinese Winter melon - £12.90
+118. 西湖牛肉羹 Broth with Beef - £10.90
+119. 青菜豆腐汤 (V) Soup with Tofu & Mixed Vegetable - £9.90
+120. 香菜海鲜豆腐羹 Broth with Mixed Seafood & Coriander - £10.90
+121. 鱼片豆腐汤 Soup with Sliced Fish Fillet or Tofu - £11.90
+122. 三鲜酸辣汤 Hot&Sour Soup with Mixed Seafood - £11.90
+123. 三丝酸辣汤 (V) Hot&Sour Soup with Shredded Bamboo Shoots, Carrot & Black Fung - £9.90
+124. 番茄紫菜蛋花汤 (V) Soup with Tomato, laver and Egg - £9.90
+125. 营养菌汤 (V) Soup with Varied Mushrooms - £9.90
+
+
+=== VEGETABLES (蔬菜类) ===
+101. 蚝油小白菜 (V) Stir-Fried Chinese Green with Oyster Sauce - £12.90
+102. 蒜蓉小白菜 (V) Stir-Fried Chinese Green with Garlic - £12.90
+103. 蒜蓉西兰花 (V) Stir-Fried Broccoli with Garlic - £10.90
+104. 蟹肉西兰花 (V) Stir-Fried Broccoli with Crab Flavour stick - £10.90
+105. 蒜蓉空心菜 (V) Stir-Fried Tongcai with Garlic - £13.90
+106. 清炒空心菜 (V) Stir-Fried Tongcai - £13.90
+107. 腐乳空心菜 (V) Stir-Fried Tongcai with Red Beancurd Sauce - £13.90
+107A. 蒜蓉西兰花 - £12.90
+107B. 茄子煲 (V) Aubergine Stew - £14.90
+107C. 白灼小白菜 (V) Boiled Chinese Green - £12.90
+110. 麻辣烫 (V) Tingling Spicy Hot Pot - £13.90
+111. 红烧豆腐 (V) Braised Tofu in Sauce - £12.90
+112. 家常豆腐 (V) Deep Fried Tofu with Green Pepper & Chilli Sauce - £12.90
+113. 麻婆豆腐 Tofu with Minced Pork and Chilli Sauce (Ma Po Tofu) - £13.90
+114. 肉沫豆腐 Tofu with Minced Pork - £13.90
+116. 炝炒手撕莲白 (V) Stir-Fried Cabbage - £11.90
+
+
+=== SEAFOOD (海鲜类) ===
+1A. 川味豆花鱼 Spicy Fish Fillet with Japanese Tofu - £18.90
+1B. 蟹黄豆腐羹 Japanese Tofu in salty Yolk Sauce - £17.90
+2. 松鼠鱼 Deep Fried Fish with Sauce - £28.90
+3. 糖醋鱼块 Fish Pieces with Sauce (sugar & vinegar) - £16.90
+4. 回锅鱼片 Double Cooked Fish Fillet with Chilli - £16.90
+5. 清蒸鲈鱼 Steamed Sea bass (Whole Fish with Head) - £26.90
+6. 重庆烤鱼 Grilled the Fish in Chilli Sauce with a Burner - £32.90
+7. 红烧带鱼 Braised Belt Fish (Contains bones) - £14.90
+8. 酸菜鱼 Boiled Fish Fillet with Pickled Cabbage and Chilli - £19.90
+9. 麻辣香炸带鱼 Braised Belt Fish with Chilli (Contains bones) - £16.90
+10. 水煮鱼 Sichuan Porched Fish Fillet in Chilli Oil - £18.90
+11. 剁椒鱼片 Fish Fillet with Glass Noodle and Chilli Sauce - £16.90
+12. 麻辣海鲜煲 Spicy Mixed Seafood Stew - £18.90
+13. 香辣大虾 Deep Fried King Prawn with Chilli Sauce (With Shell) - £18.90
+14. 椒盐大虾 Deep Fried King Prawn with Chilli Sauce - £18.90
+15. 咸蛋黄焗大虾 King Prawn with Salty Yolk Sauce - £18.90
+16. 西兰花炒大虾 King Prawn with Broccoli - £18.90
+17. 椒盐鱿鱼 Deep Fried Squid with Chilli Pepper Salt - £14.90
+18. 香辣蟹 Spicy Whole Crab - £24.90
+19. 姜葱蟹 Whole Crabs with Ginger & Spring Onion - £24.90
+20. 香葱豆腐炒虾仁 Stir-Fried Tofu, Shrimps with Spring Onion - £16.90
+21. 木须虾仁 Stir-Fried Shrimp with Eggs, Cucumber & Black Fungus - £16.90
+22. 韭菜虾仁炒蛋 Stir-Fried Shrimp with Egg & Chinese Chives - £16.90
+
+
+=== PORK (猪肉类) ===
+23. 回锅肉 Double Cooked Sliced Pork with Chilli - £13.90
+24. 溜肉段 Crispy Pork - £13.90
+25. 湖南小炒肉 Stir-Fried Sliced Pork with Chilli - £14.90
+27. 京酱肉丝 Stir Fried Shredded Pork in Sweet Bean Sauce on a Bed of Raw Spring Onions - £14.90
+28. 鱼香肉丝 Stir-Fried Shredded Pork with Chilli - £13.90
+29. 红烧肉土豆 Braised Pork with Potato - £13.90
+30. 香菠古老肉 Sweet & Sour Pork - £12.90
+31. 肉炒干豆腐 Stir-Fried Sliced Pork with Tofu Sheets - £13.90
+32. 香辣肘子 Pig Knuckle with Chilli - £18.90
+33. 红烧肘子 Braised Pig Knuckle - £18.90
+34. 酸菜炒肉 Stir-Fried Pork, Pickle Cabbage - £13.90
+35. 猪肉酸菜炒粉 Stir-Fried Pork, Pickle Cabbage & Glass Noodle - £13.90
+36. 酸菜汆白肉 Boiled Sliced Pork with Pickled Cabbage in Soup - £15.90
+37. 五花肉冻豆腐白菜 Sliced Pork, Frozen Tofu & Chinese Leaves in Soup - £14.90
+38. 锅包肉 Deep Fried Sliced Pork with Sweet & Sour Sauce - £18.90
+39. 锅包肉段 Deep Fried Crispy Pork with Sweet & Sour Sauce - £14.90
+40. 毛血旺 Mixed Pig Offal in Chilli Oil - £18.90
