@@ -2,16 +2,12 @@ namespace NewERA.POS.Native;
 
 static class Program
 {
-    /// <summary>
-    ///  The main entry point for the application.
-    /// </summary>
     [STAThread]
     static void Main()
     {
-        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
-        // To customize application configuration such as set high DPI settings or default font,
-        // see https://aka.ms/applicationconfiguration.
         ApplicationConfiguration.Initialize();
+        using (var screen = Graphics.FromHwnd(IntPtr.Zero))
+            Theme.Initialize(Screen.PrimaryScreen?.WorkingArea ?? new Rectangle(0, 0, 1280, 700), screen.DpiX / 96F);
         Application.Run(new Form1());
-    }    
+    }
 }
