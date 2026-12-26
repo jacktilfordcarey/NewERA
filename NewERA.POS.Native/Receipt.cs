@@ -7,8 +7,9 @@ internal sealed class Receipt
 {
     private sealed record Row(string Text, Font Font, string Right = "", StringAlignment Align = StringAlignment.Near, bool Rule = false);
 
-    private static readonly Font Body = new("Microsoft YaHei", 9, FontStyle.Regular);
-    private static readonly Font Title = new("Microsoft YaHei", 13, FontStyle.Bold);
+    private static readonly Font Body = new("Microsoft YaHei", 11, FontStyle.Regular);
+    private static readonly Font Item = new("Microsoft YaHei", 15, FontStyle.Bold);
+    private static readonly Font Title = new("Microsoft YaHei", 17, FontStyle.Bold);
 
     private readonly List<Row> rows = [];
     private int next;
@@ -17,7 +18,7 @@ internal sealed class Receipt
     {
         var receipt = new Receipt();
         receipt.Add("NEWERA POS", Title, align: StringAlignment.Center);
-        receipt.Add($"Order / 订单 #{order.Id}");
+        receipt.Add($"Order / 订单 #{order.Id}", Title);
         receipt.Add(order.CreatedAt.ToString("yyyy-MM-dd HH:mm"));
         receipt.Add(order.OrderType == "Takeaway" ? "外卖 / Takeaway" : "堂食 / Restaurant");
         if (order.OrderType == "Takeaway")
@@ -33,13 +34,14 @@ internal sealed class Receipt
 
         foreach (var line in order.Lines)
         {
-            receipt.Add(string.Join(" / ", new[] { line.Item.NameZh, line.Item.NameEn }.Where(n => !string.IsNullOrWhiteSpace(n))));
-            receipt.Add($"{line.Quantity} x £{line.Item.Price:0.00}", right: $"£{line.Item.Price * line.Quantity:0.00}");
+            receipt.Add(string.Join(" / ", new[] { line.Item.NameZh, line.Item.NameEn }.Where(n => !string.IsNullOrWhiteSpace(n))), Item);
+            receipt.Add($"{line.Quantity} x £{line.Item.Price:0.00}", Item, $"£{line.Item.Price * line.Quantity:0.00}");
         }
 
         receipt.Rule();
         receipt.Add("Subtotal / 小计", right: $"£{order.Subtotal:0.00}");
-        receipt.Add("Discount / 优惠", right: $"£{order.Discount:0.00}");
+        if (order.Discount > 0)
+            receipt.Add($"Discount / 优惠 {order.DiscountPercent:0.#}%", right: $"-£{order.Discount:0.00}");
         receipt.Add("TOTAL / 合计", Title, $"£{order.Total:0.00}");
         if (!string.IsNullOrWhiteSpace(order.Note))
         {

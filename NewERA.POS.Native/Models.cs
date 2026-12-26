@@ -30,6 +30,7 @@ public sealed class SavedOrder
     public string PhoneNumber { get; set; } = "";
     public int? TableNumber { get; set; }
     public decimal Subtotal { get; set; }
+    public decimal DiscountPercent { get; set; }
     public decimal Discount { get; set; }
     public decimal Total { get; set; }
     public string Note { get; set; } = "";

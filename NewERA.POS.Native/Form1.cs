@@ -20,6 +20,7 @@ public partial class Form1 : Form
 
     private readonly string menuPath = Path.Combine(AppContext.BaseDirectory, "menu.json");
     private readonly string ordersDirectory = Path.Combine(AppContext.BaseDirectory, "orders");
+    private readonly string printersPath = Path.Combine(AppContext.BaseDirectory, "printers.json");
     private MenuData menu = new();
     private readonly List<CartLine> cart = [];
     private string? activeCategory;
@@ -28,6 +29,7 @@ public partial class Form1 : Form
     private bool takeaway;
     private int selectedTable = 1;
     private string receiptPrinter = "";
+    private string secondPrinter = "";
     private int cartWidth;
 
     private readonly FitButton chineseButton = new("中文", ButtonKind.HeaderSelected);
@@ -35,6 +37,7 @@ public partial class Form1 : Form
     private readonly FitButton addButton = new("", ButtonKind.Header);
     private readonly FitButton manageButton = new("", ButtonKind.Header);
     private readonly FitButton printerButton = new("", ButtonKind.Header) { TextSize = 14, SubtitleSize = 12 };
+    private readonly FitButton secondPrinterButton = new("", ButtonKind.Header) { TextSize = 14, SubtitleSize = 12 };
 
     private readonly FitButton foodButton = new("", ButtonKind.Selected);
     private readonly FitButton drinksButton = new();
@@ -62,7 +65,10 @@ public partial class Form1 : Form
     };
     private readonly FitLabel subtotalLabel = new() { TextSize = 16 };
     private readonly FitLabel discountLabel = new() { TextSize = 16, Align = StringAlignment.Far };
-    private readonly NumericUpDown discount = new() { DecimalPlaces = 2, Minimum = 0, Maximum = 100000 };
+    private readonly NumericUpDown discount = new() { DecimalPlaces = 1, Minimum = 0, Maximum = 100 };
+    private readonly FitLabel discountCaption = new() { TextSize = 16 };
+    private readonly (decimal Percent, FitButton Button)[] quickDiscounts =
+        [(10, new("10%")), (15, new("15%")), (20, new("20%"))];
     private readonly FitLabel totalCaption = new() { TextSize = 20, Bold = true };
     private readonly FitLabel totalLabel = new() { TextSize = 38, Bold = true, Align = StringAlignment.Far, ForeColor = Theme.Primary };
     private readonly TextBox note = new();
@@ -77,7 +83,7 @@ public partial class Form1 : Form
         ApplyLanguage();
         Load += (_, _) =>
         {
-            SelectInstalledPrinter();
+            LoadPrinters();
             RenderMenu();
             RenderCart();
         };
@@ -154,7 +160,7 @@ public partial class Form1 : Form
         WindowState = FormWindowState.Maximized;
 
         var brand = new FitLabel { Text = "NEWERA POS", TextSize = 24, Bold = true, ForeColor = Color.White };
-        var header = Columns((brand, 0), (chineseButton, 72), (englishButton, 72), (addButton, 140), (manageButton, 160), (printerButton, 270));
+        var header = Columns((brand, 0), (chineseButton, 72), (englishButton, 72), (addButton, 140), (manageButton, 160), (printerButton, 210), (secondPrinterButton, 210));
         header.Dock = DockStyle.Top;
         header.Height = Theme.S(68);
         header.BackColor = Theme.Header;
@@ -191,7 +197,12 @@ public partial class Form1 : Form
 
         AddRow(right, Columns((cartTitle, 0), (clearButton, 110)), 40);
         AddRow(right, cartGrid, 0);
-        AddRow(right, Columns((subtotalLabel, 0), (discountLabel, 104), (new InputBox(discount), 130)), 40);
+        AddRow(right, Columns((subtotalLabel, 0), (discountLabel, 0)), 30);
+        AddRow(right, Columns(
+            [(discountCaption, 64),
+            .. quickDiscounts.Select(quick => ((Control)quick.Button, 0)),
+            (new InputBox(discount), 108),
+            (new FitLabel { Text = "%", TextSize = 18, Bold = true }, 30)]), 46);
         AddRow(right, Columns((totalCaption, 140), (totalLabel, 0)), 52);
         AddRow(right, new InputBox(note), 40);
         AddRow(right, placeButton, 60);
@@ -206,6 +217,7 @@ public partial class Form1 : Form
         addButton.Click += (_, _) => ShowItemDialog(null);
         manageButton.Click += (_, _) => ShowManageMenuDialog();
         printerButton.Click += (_, _) => ChoosePrinter();
+        secondPrinterButton.Click += (_, _) => ChooseSecondPrinter();
         foodButton.Click += (_, _) => SetDrinkMode(false);
         drinksButton.Click += (_, _) => SetDrinkMode(true);
         backButton.Click += (_, _) => ShowCategory(null);
@@ -224,7 +236,9 @@ public partial class Form1 : Form
         {
             if (cartGrid.Width != cartWidth) RenderCart();
         };
-        discount.ValueChanged += (_, _) => UpdateTotal();
+        discount.TextChanged += (_, _) => UpdateTotal(); // Also fires while typing.
+        foreach (var (percent, button) in quickDiscounts)
+            button.Click += (_, _) => discount.Value = DiscountPercent == percent ? 0 : percent;
         placeButton.Click += (_, _) => PlaceOrder();
     }
 
@@ -242,8 +256,9 @@ public partial class Form1 : Form
     {
         addButton.Text = T("添加菜品", "Add item");
         manageButton.Text = T("管理菜单", "Manage menu");
-        printerButton.Text = T("打印机", "Printer");
-        printerButton.Subtitle = receiptPrinter.Length > 0 ? receiptPrinter : T("未选择", "Not selected");
+        printerButton.Text = T("打印机 1", "Printer 1");
+        secondPrinterButton.Text = T("打印机 2", "Printer 2");
+        ShowPrinterNames();
         foodButton.Text = T("菜单", "Food");
         drinksButton.Text = T("饮品", "Drinks");
         search.PlaceholderText = T("搜索名称或编号", "Search name or code");
@@ -254,7 +269,7 @@ public partial class Form1 : Form
         customerName.PlaceholderText = T("顾客姓名", "Customer name");
         phoneNumber.PlaceholderText = T("电话（选填）", "Phone (optional)");
         clearButton.Text = T("清除订单", "Clear");
-        discountLabel.Text = T("优惠 £", "Discount £");
+        discountCaption.Text = T("优惠", "Disc.");
         totalCaption.Text = T("合计", "TOTAL");
         note.PlaceholderText = T("订单备注", "Order note");
         placeButton.Text = T("下单并打印", "Place & Print");
@@ -501,8 +516,19 @@ public partial class Form1 : Form
         var count = cart.Sum(x => x.Quantity);
         cartTitle.Text = T($"当前订单 · {count} 件", $"Order · {count} " + (count == 1 ? "item" : "items"));
         subtotalLabel.Text = T($"小计 £{subtotal:0.00}", $"Subtotal £{subtotal:0.00}");
-        totalLabel.Text = $"£{Math.Max(0, subtotal - discount.Value):0.00}";
+        var off = DiscountAmount(subtotal);
+        discountLabel.Text = off > 0 ? T($"优惠 -£{off:0.00}", $"Discount -£{off:0.00}") : "";
+        totalLabel.Text = $"£{subtotal - off:0.00}";
+        foreach (var (percent, button) in quickDiscounts)
+            button.Kind = DiscountPercent == percent ? ButtonKind.Selected : ButtonKind.Plain;
     }
+
+    // Read from the text, because reading Value while someone is typing would reformat the box.
+    private decimal DiscountPercent =>
+        decimal.TryParse(discount.Text, out var percent) ? Math.Clamp(Math.Round(percent, 1), 0, 100) : 0;
+
+    private decimal DiscountAmount(decimal subtotal) =>
+        Math.Round(subtotal * DiscountPercent / 100, 2, MidpointRounding.AwayFromZero);
 
     private void ClearOrder()
     {
@@ -516,19 +542,80 @@ public partial class Form1 : Form
         RenderCart();
     }
 
-    private void ChoosePrinter()
+    private string? PickPrinter(string current)
     {
         using var dialog = new PrintDialog();
-        if (dialog.ShowDialog(this) != DialogResult.OK) return;
-        SetPrinter(dialog.PrinterSettings.PrinterName);
-        PrintTestPage();
+        if (current.Length > 0) dialog.PrinterSettings.PrinterName = current;
+        return dialog.ShowDialog(this) == DialogResult.OK ? dialog.PrinterSettings.PrinterName : null;
+    }
+
+    private void ChoosePrinter()
+    {
+        if (PickPrinter(receiptPrinter) is not { } name) return;
+        SetPrinter(name);
+        SavePrinters();
+        PrintTestPage(name);
+    }
+
+    private void ChooseSecondPrinter()
+    {
+        if (secondPrinter.Length > 0)
+        {
+            var answer = MessageBox.Show(this, $"打印机 2: {secondPrinter}\n\n是 = 更换　否 = 关闭打印机 2\nYes = change it, No = turn printer 2 off", "打印机 2 / Printer 2", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+            if (answer == DialogResult.Cancel) return;
+            if (answer == DialogResult.No)
+            {
+                SetSecondPrinter("");
+                return;
+            }
+        }
+        if (PickPrinter(secondPrinter) is not { } name) return;
+        SetSecondPrinter(name);
+        PrintTestPage(name);
     }
 
     private void SetPrinter(string name)
     {
         receiptPrinter = name;
-        printerButton.Subtitle = name;
+        ShowPrinterNames();
     }
+
+    private void SetSecondPrinter(string name)
+    {
+        secondPrinter = name;
+        ShowPrinterNames();
+        SavePrinters();
+    }
+
+    private void ShowPrinterNames()
+    {
+        printerButton.Subtitle = receiptPrinter.Length > 0 ? receiptPrinter : T("未选择", "Not selected");
+        secondPrinterButton.Subtitle = secondPrinter.Length > 0 ? secondPrinter : T("未启用", "Off");
+    }
+
+    private void LoadPrinters()
+    {
+        var saved = Array.Empty<string>();
+        try
+        {
+            if (File.Exists(printersPath))
+                saved = JsonSerializer.Deserialize<string[]>(File.ReadAllText(printersPath)) ?? saved;
+        }
+        catch (JsonException)
+        {
+            status.Text = T("请重新选择打印机", "Please select the printers again");
+        }
+
+        // Printer 2 keeps its saved name even if missing, so printing reports it instead of skipping it.
+        secondPrinter = saved.ElementAtOrDefault(1) ?? "";
+        ShowPrinterNames();
+        var first = saved.ElementAtOrDefault(0) ?? "";
+        if (PrinterSettings.InstalledPrinters.Cast<string>().Contains(first)) SetPrinter(first);
+        else SelectInstalledPrinter();
+    }
+
+    private void SavePrinters() =>
+        File.WriteAllText(printersPath, JsonSerializer.Serialize(new[] { receiptPrinter, secondPrinter }));
 
     private void SelectInstalledPrinter()
     {
@@ -554,18 +641,35 @@ public partial class Form1 : Form
         return false;
     }
 
-    private void PrintTestPage()
+    private void PrintTestPage(string printer)
     {
-        if (!EnsurePrinter()) return;
         try
         {
-            Receipt.TestPage(receiptPrinter).Print(receiptPrinter, "NewERA POS Printer Test");
+            Receipt.TestPage(printer).Print(printer, "NewERA POS Printer Test");
             status.Text = T("已发送打印测试", "Printer test sent");
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, $"无法打印到 {receiptPrinter}\n{ex.Message}", "打印失败 / Print Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(this, $"无法打印到 {printer}\n{ex.Message}", "打印失败 / Print Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+    }
+
+    /// <summary>Prints to every selected printer; one failing does not stop the other.</summary>
+    private List<string> PrintToAll(Receipt receipt, string documentName)
+    {
+        var failures = new List<string>();
+        foreach (var printer in new[] { receiptPrinter, secondPrinter }.Where(name => name.Length > 0))
+        {
+            try
+            {
+                receipt.Print(printer, documentName);
+            }
+            catch (Exception ex)
+            {
+                failures.Add($"{printer}: {ex.Message}");
+            }
+        }
+        return failures;
     }
 
     private void PlaceOrder()
@@ -594,23 +698,20 @@ public partial class Form1 : Form
             PhoneNumber = takeaway ? phoneNumber.Text.Trim() : "",
             TableNumber = takeaway ? null : selectedTable,
             Subtotal = subtotal,
-            Discount = discount.Value,
-            Total = Math.Max(0, subtotal - discount.Value),
+            DiscountPercent = DiscountPercent,
+            Discount = DiscountAmount(subtotal),
+            Total = subtotal - DiscountAmount(subtotal),
             Note = note.Text,
             Lines = cart.Select(x => new CartLine { Item = x.Item, Quantity = x.Quantity }).ToList()
         };
         var orderPath = Path.Combine(ordersDirectory, $"order-{order.Id:D6}.json");
         File.WriteAllText(orderPath, JsonSerializer.Serialize(order, new JsonSerializerOptions { WriteIndented = true }));
 
-        try
-        {
-            Receipt.ForOrder(order).Print(receiptPrinter, $"NewERA POS Receipt {order.Id}");
+        var failures = PrintToAll(Receipt.ForOrder(order), $"NewERA POS Receipt {order.Id}");
+        if (failures.Count == 0)
             status.Text = T($"已发送小票 #{order.Id}", $"Receipt #{order.Id} sent");
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(this, "订单已保存，但打印失败。\nOrder saved, but printing failed:\n" + ex.Message, "打印失败 / Print failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-        }
+        else
+            MessageBox.Show(this, "订单已保存，但打印失败。\nOrder saved, but printing failed:\n" + string.Join("\n", failures), "打印失败 / Print failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         ClearOrder();
     }
 
