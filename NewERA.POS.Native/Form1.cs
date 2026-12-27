@@ -31,6 +31,7 @@ public partial class Form1 : Form
     private bool showEnglish;
     private bool drinkMode;
     private bool takeaway;
+    private bool compactPrinter1Receipt;
     private int selectedTable = 1;
     private string receiptPrinter = "";
     private string secondPrinter = "";
@@ -55,6 +56,7 @@ public partial class Form1 : Form
     private readonly FitButton dineInButton = new("", ButtonKind.Selected);
     private readonly FitButton takeawayButton = new();
     private readonly FitButton tableButton = new() { TextSize = 18 };
+    private readonly FitButton compactReceiptButton = new("", ButtonKind.Plain) { TextSize = 13, SubtitleSize = 12 };
     private readonly TableLayoutPanel takeawayFields = NewGrid();
     private readonly TextBox customerName = new();
     private readonly TextBox phoneNumber = new();
@@ -198,7 +200,7 @@ public partial class Form1 : Form
         context.Controls.Add(takeawayFields);
         AddRow(right, context, 50);
 
-        AddRow(right, Columns((cartTitle, 0), (clearButton, 110)), 40);
+        AddRow(right, Columns((cartTitle, 0), (compactReceiptButton, 112), (clearButton, 78)), 44);
         AddRow(right, cartGrid, 0);
         AddRow(right, Columns((subtotalLabel, 0), (drinksNote, 0)), 28);
         AddRow(right, Columns(discount.Cells()), 46);
@@ -232,6 +234,11 @@ public partial class Form1 : Form
             if (cart.Count == 0) return;
             if (MessageBox.Show(this, "清除当前订单？\nClear current order?", "确认 / Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 ClearOrder();
+        };
+        compactReceiptButton.Click += (_, _) =>
+        {
+            compactPrinter1Receipt = !compactPrinter1Receipt;
+            UpdateCompactReceiptButton();
         };
         cartGrid.SizeChanged += (_, _) =>
         {
@@ -270,10 +277,22 @@ public partial class Form1 : Form
         customerName.PlaceholderText = T("顾客姓名", "Customer name");
         phoneNumber.PlaceholderText = T("电话（选填）", "Phone (optional)");
         clearButton.Text = T("清除订单", "Clear");
+        discount.ClearButton.Text = T("清除", "Clear");
+        service.ClearButton.Text = T("清除", "Clear");
+        UpdateCompactReceiptButton();
         totalCaption.Text = T("合计", "TOTAL");
         note.PlaceholderText = T("订单备注", "Order note");
         placeButton.Text = T("下单并打印", "Place & Print");
         status.Text = T("就绪", "Ready");
+    }
+
+    private void UpdateCompactReceiptButton()
+    {
+        compactReceiptButton.Text = T("打印机 1", "Printer 1");
+        compactReceiptButton.Subtitle = compactPrinter1Receipt
+            ? T("小字", "Small print")
+            : T("正常", "Normal print");
+        compactReceiptButton.Kind = compactPrinter1Receipt ? ButtonKind.Selected : ButtonKind.Plain;
     }
 
     private void SetDrinkMode(bool drinks)
@@ -550,6 +569,8 @@ public partial class Form1 : Form
         cart.Clear();
         discount.Reset();
         service.Reset();
+        compactPrinter1Receipt = false;
+        UpdateCompactReceiptButton();
         note.Clear();
         customerName.Clear();
         phoneNumber.Clear();
@@ -690,12 +711,34 @@ public partial class Form1 : Form
         if (selected != null) SetPrinter(selected);
     }
 
-    private bool EnsurePrinter()
+    private bool EnsurePrinter(IWin32Window? owner = null)
     {
         if (receiptPrinter.Length == 0) SelectInstalledPrinter();
         if (receiptPrinter.Length > 0) return true;
-        MessageBox.Show(this, "未找到可用打印机，请先连接并选择打印机。\nNo printer found. Connect and select a printer first.", "打印机 / Printer", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        MessageBox.Show(owner ?? this, "未找到可用打印机，请先连接并选择打印机。\nNo printer found. Connect and select a printer first.", "打印机 / Printer", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         return false;
+    }
+
+    private void PrintTableReceipt(IWin32Window owner, int table)
+    {
+        if (!EnsurePrinter(owner)) return;
+        var open = OpenOrders(table);
+        if (open.Count == 0)
+        {
+            MessageBox.Show(owner, T("此桌没有未结订单。", "This table has no unpaid orders."), "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        try
+        {
+            Receipt.ForOpenTable(table, open).Print(receiptPrinter, $"NewERA POS Table {table} Customer Receipt", compact: true);
+            status.Text = T($"桌号 {table} 顾客小票已发送", $"Table {table} customer receipt sent");
+            MessageBox.Show(owner, T("顾客小票已发送至打印机 1。", "Customer receipt sent to printer 1."), "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(owner, $"无法打印到 {receiptPrinter}\n{ex.Message}", "打印失败 / Print Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 
     private void PrintTestPage(string printer)
@@ -712,14 +755,15 @@ public partial class Form1 : Form
     }
 
     /// <summary>Prints to every selected printer; one failing does not stop the other.</summary>
-    private List<string> PrintToAll(Receipt receipt, string documentName)
+    private List<string> PrintToAll(Receipt receipt, string documentName, bool compactPrinter1)
     {
         var failures = new List<string>();
         foreach (var printer in new[] { receiptPrinter, secondPrinter }.Where(name => name.Length > 0))
         {
             try
             {
-                receipt.Print(printer, documentName);
+                var compact = compactPrinter1 && string.Equals(printer, receiptPrinter, StringComparison.OrdinalIgnoreCase);
+                receipt.Print(printer, documentName, compact);
             }
             catch (Exception ex)
             {
@@ -776,7 +820,7 @@ public partial class Form1 : Form
         }
         if (order.Unpaid) openOrders.Add(order);
 
-        var failures = PrintToAll(Receipt.ForOrder(order), $"NewERA POS Receipt {order.Id}");
+        var failures = PrintToAll(Receipt.ForOrder(order), $"NewERA POS Receipt {order.Id}", compactPrinter1Receipt);
         if (failures.Count == 0)
             status.Text = T($"已发送小票 #{order.Id}", $"Receipt #{order.Id} sent");
         else

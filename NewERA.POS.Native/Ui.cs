@@ -225,6 +225,7 @@ internal sealed class PercentRow
     private readonly (decimal Percent, FitButton Button)[] quick;
 
     public FitLabel Caption { get; } = new() { TextSize = 16 };
+    public FitButton ClearButton { get; } = new("Clear", ButtonKind.Danger) { TextSize = 12 };
 
     /// <summary>Raised whenever the percentage changes, including while it is being typed.</summary>
     public event Action? Changed;
@@ -241,6 +242,7 @@ internal sealed class PercentRow
         // Tapping the selected percentage again switches it off.
         foreach (var (percent, button) in quick)
             button.Click += (_, _) => input.Value = Percent == percent ? 0 : percent;
+        ClearButton.Click += (_, _) => input.Value = 0;
     }
 
     // Read from the text, because reading Value while someone is typing would reformat the box.
@@ -255,7 +257,8 @@ internal sealed class PercentRow
         (Caption, 104),
         .. quick.Select(item => ((Control)item.Button, 0)),
         (new InputBox(input), 108),
-        (new FitLabel { Text = "%", TextSize = 18, Bold = true }, 30)
+        (new FitLabel { Text = "%", TextSize = 18, Bold = true }, 30),
+        (ClearButton, 62)
     ];
 }
 

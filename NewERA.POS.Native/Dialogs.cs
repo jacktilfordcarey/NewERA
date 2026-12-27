@@ -92,7 +92,7 @@ public partial class Form1
         var open = OpenOrders(table);
         var total = open.Sum(o => o.Total);
         using var dialog = CreateDialog(T($"桌号 {table}", $"Table {table}"));
-        dialog.ClientSize = FitToScreen(520, 340);
+        dialog.ClientSize = FitToScreen(520, 410);
         var choice = BusyTableChoice.Cancel;
 
         var summary = new FitLabel
@@ -103,6 +103,7 @@ public partial class Form1
             Align = StringAlignment.Center
         };
         var add = new FitButton(T("加单", "Add an order to this table"), ButtonKind.Selected);
+        var print = new FitButton(T("打印顾客小票", "Print customer receipt"));
         var pay = new FitButton(T($"已结账　£{total:0.00}", $"Mark paid  £{total:0.00}"), ButtonKind.Success);
         var cancel = new FitButton(T("取消", "Cancel")) { DialogResult = DialogResult.Cancel };
         dialog.CancelButton = cancel;
@@ -111,6 +112,7 @@ public partial class Form1
             choice = BusyTableChoice.AddOrder;
             dialog.Close();
         };
+        print.Click += (_, _) => PrintTableReceipt(dialog, table);
         pay.Click += (_, _) =>
         {
             if (!MarkTablePaid(dialog, table)) return;
@@ -122,6 +124,7 @@ public partial class Form1
         layout.Padding = new Padding(Theme.S(14));
         AddRow(layout, summary, 90);
         AddRow(layout, add, 62);
+        AddRow(layout, print, 62);
         AddRow(layout, pay, 62);
         AddRow(layout, cancel, 52);
         dialog.Controls.Add(layout);
@@ -129,28 +132,28 @@ public partial class Form1
         return choice;
     }
 
-    /// <summary>Sets the price of one line of the current order. The menu price is never changed.</summary>
-    private void ShowCartPriceDialog(CartLine line)
+    private decimal? ShowPriceEntryDialog(string title, string nameText, string noteText, decimal initialPrice,
+        string? resetLabel = null, decimal? resetValue = null, IWin32Window? owner = null)
     {
-        using var dialog = CreateDialog(T("修改本单价格", "Edit price for this order"));
+        using var dialog = CreateDialog(title);
         dialog.ClientSize = FitToScreen(520, 640);
         dialog.KeyPreview = true;
-        var changed = false;
 
         // The amount is only a display: it is filled from the number pad (or a keyboard), so tapping
         // it never pops up the Windows on-screen keyboard over the dialog.
-        var price = new TextBox { Text = line.UnitPrice.ToString("0.00"), TextAlign = HorizontalAlignment.Center, ReadOnly = true, TabStop = false, ForeColor = Theme.Muted };
-        var name = new FitLabel { Text = ItemName(line.Item), TextSize = 20, Bold = true, Align = StringAlignment.Center };
+        var price = new TextBox { Text = initialPrice.ToString("0.00"), TextAlign = HorizontalAlignment.Center, ReadOnly = true, TabStop = false, ForeColor = Theme.Muted };
+        var name = new FitLabel { Text = nameText, TextSize = 20, Bold = true, Align = StringAlignment.Center };
         var note = new FitLabel
         {
-            Text = T($"菜单价 £{line.Item.Price:0.00}\n只改本单，不会更改菜单", $"Menu price £{line.Item.Price:0.00}\nThis order only. The menu is not changed."),
+            Text = noteText,
             TextSize = 14,
             ForeColor = Theme.Muted,
             Align = StringAlignment.Center
         };
         var save = new FitButton(T("确定", "OK"), ButtonKind.Selected);
-        var reset = new FitButton(T("恢复菜单价", "Use menu price"));
+        var reset = resetLabel != null && resetValue.HasValue ? new FitButton(resetLabel) : null;
         var cancel = new FitButton(T("取消", "Cancel")) { DialogResult = DialogResult.Cancel };
+        decimal? result = null;
         dialog.AcceptButton = save;
         dialog.CancelButton = cancel;
 
@@ -164,17 +167,17 @@ public partial class Form1
                 return;
             }
             typed = Math.Round(typed, 2, MidpointRounding.AwayFromZero);
-            // Typing the menu price back in is the same as having no override.
-            line.PriceOverride = typed == line.Item.Price ? null : typed;
-            changed = true;
+            result = typed;
             dialog.Close();
         };
-        reset.Click += (_, _) =>
+        if (reset != null)
         {
-            line.PriceOverride = null;
-            changed = true;
-            dialog.Close();
-        };
+            reset.Click += (_, _) =>
+            {
+                result = resetValue;
+                dialog.Close();
+            };
+        }
 
         // The first key replaces the old price; after that keys add to what is shown. The old price is
         // grey until then, as a hint that typing starts afresh.
@@ -234,12 +237,29 @@ public partial class Form1
         AddRow(layout, note, 50);
         AddRow(layout, new InputBox(price, 30), 66);
         AddRow(layout, pad, 0);
-        AddRow(layout, line.PriceOverride != null ? Columns((reset, 0), (cancel, 0), (save, 0)) : Columns((cancel, 0), (save, 0)), 64);
+        AddRow(layout, reset != null ? Columns((reset, 0), (cancel, 0), (save, 0)) : Columns((cancel, 0), (save, 0)), 64);
         dialog.Controls.Add(layout);
         // Enter confirms, because the default button has the focus.
         dialog.Shown += (_, _) => save.Select();
-        dialog.ShowDialog(this);
-        if (changed) RenderCart();
+        dialog.ShowDialog(owner ?? this);
+        return result;
+    }
+
+    /// <summary>Sets the price of one line of the current order. The menu price is never changed.</summary>
+    private void ShowCartPriceDialog(CartLine line)
+    {
+        var result = ShowPriceEntryDialog(
+            T("修改本单价格", "Edit price for this order"),
+            ItemName(line.Item),
+            T($"菜单价 £{line.Item.Price:0.00}\n只改本单，不会更改菜单", $"Menu price £{line.Item.Price:0.00}\nThis order only. The menu is not changed."),
+            line.UnitPrice,
+            line.PriceOverride != null ? T("恢复菜单价", "Use menu price") : null,
+            line.Item.Price);
+        if (result is not decimal typed) return;
+
+        // Typing the menu price back in is the same as having no override.
+        line.PriceOverride = typed == line.Item.Price ? null : typed;
+        RenderCart();
     }
 
     /// <summary>Adds a new menu item, or edits <paramref name="item"/> when one is given.</summary>
@@ -273,13 +293,30 @@ public partial class Form1
         var categorySelect = new ComboBox { DropDownStyle = ComboBoxStyle.DropDown };
         categorySelect.Items.AddRange(menu.Categories.ToArray());
         categorySelect.Text = item?.Category ?? activeCategory ?? menu.Categories.FirstOrDefault() ?? "";
-        var price = new NumericUpDown { DecimalPlaces = 2, Maximum = 100000, Value = item?.Price ?? 0 };
+        var menuPrice = item?.Price ?? 0m;
+        var price = new FitButton($"£{menuPrice:0.00}") { TextSize = 20 };
+        price.Click += (_, _) =>
+        {
+            var itemName = string.Join(" / ", new[] { nameZh.Text, nameEn.Text }.Where(name => !string.IsNullOrWhiteSpace(name)));
+            if (itemName.Length == 0) itemName = T("新菜品价格", "New menu item price");
+            var result = ShowPriceEntryDialog(
+                T("修改菜单价格", "Edit menu price"),
+                itemName,
+                T("此价格会保存到菜单。", "This price will be saved to the menu."),
+                menuPrice,
+                owner: dialog);
+            if (result is decimal typed)
+            {
+                menuPrice = typed;
+                price.Text = $"£{menuPrice:0.00}";
+            }
+        };
         layout.RowCount = 0;
         AddField(T("编号", "Code"), code);
         AddField(T("中文名称", "Chinese name"), nameZh);
         AddField(T("英文名称", "English name"), nameEn);
         AddField(T("类别", "Category"), categorySelect);
-        AddField(T("价格 £", "Price £"), price);
+        AddField(T("价格", "Price"), price);
 
         var buttons = new FlowLayoutPanel { AutoSize = true, FlowDirection = FlowDirection.RightToLeft, Anchor = AnchorStyles.Right, Margin = new Padding(0, Theme.S(10), 0, 0) };
         FitButton AddButton(string text, ButtonKind kind)
@@ -326,7 +363,7 @@ public partial class Form1
             target.NameZh = nameZh.Text.Trim();
             target.NameEn = nameEn.Text.Trim();
             target.Category = categoryName;
-            target.Price = price.Value;
+            target.Price = menuPrice;
             SaveMenu();
             RenderMenu();
             RenderCart();

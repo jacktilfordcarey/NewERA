@@ -16,6 +16,8 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 - Discount (10/15/20% or any percentage) that applies to food only, not drinks
 - Service charge (10/15/20% or any percentage) added to the bill after the discount, food and drinks
 - Per-order price editing: tap an item's price in the current order to type a different price for that order only; the menu price is never changed
+- Menu item prices use the same touchscreen number pad as order price edits
+- Optional compact receipt printing on printer 1 for large orders; printer 2 keeps its normal size
 - End-of-day receipt (日结): the day's restaurant orders and takeaways, discounts, service charges and unpaid tables, printed on printer 1
 - Menu item, category, and price management
 - Local order and menu storage
@@ -24,11 +26,13 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 
 ## Tables
 
-Tap the table button on the order panel to open the table picker. Free tables are white; a table with an unpaid bill is red and shows the amount owed. Tapping a busy table lets you add another order to it or mark it **paid**, which frees it. Takeaway orders never make a table busy.
+Tap the table button on the order panel to open the table picker. Free tables are white; a table with an unpaid bill is red and shows the amount owed. Tapping a busy table lets you add another order, print one compact customer receipt combining all unpaid orders on that table, or mark it **paid**, which frees it. The customer receipt prints on printer 1. Takeaway orders never make a table busy.
 
 ## Editing a price on an order
 
 In the current order, tap an item's price to type a different price for that order only. An edited price shows in amber with the menu price beside it, and **Use menu price** puts it back. The menu itself is never changed, the discount and service charge use the price you typed, and the next order starts from the menu price again. Tapping the same dish again adds a fresh line at the menu price. Items with no menu price yet show "No price · tap to set".
+
+Menu item prices can be edited with the same touchscreen number pad from the item editor. Clear the discount or service charge independently with its **Clear** button. For a large order, tap **Printer 1** in the order header to toggle compact receipt text; printer 2 remains unchanged. The compact-print choice resets after the order is placed or cleared.
 
 ## Discount and service charge
 

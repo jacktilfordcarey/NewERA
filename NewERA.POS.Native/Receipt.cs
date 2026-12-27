@@ -16,6 +16,7 @@ internal sealed class Receipt
 
     private readonly List<Row> rows = [];
     private int next;
+    private bool compact;
 
     /// <summary>The company name and VAT number at the top of every receipt.</summary>
     private void AddLetterhead()
@@ -60,6 +61,45 @@ internal sealed class Receipt
             foreach (var noteLine in $"Note / 备注: {order.Note}".Split('\n'))
                 receipt.Add(noteLine.TrimEnd('\r'));
         }
+        receipt.Add("Thank you / 谢谢", align: StringAlignment.Center);
+        return receipt;
+    }
+
+    public static Receipt ForOpenTable(int table, IReadOnlyList<SavedOrder> orders)
+    {
+        var receipt = new Receipt();
+        receipt.AddLetterhead();
+        receipt.Add("Customer receipt / 顾客小票", Title, align: StringAlignment.Center);
+        receipt.Add($"Table / 桌号: {table}", Title);
+        receipt.Add(DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
+        receipt.Rule();
+
+        foreach (var order in orders)
+        {
+            receipt.Add($"Order / 订单 #{order.Id}", Item);
+            foreach (var line in order.Lines)
+            {
+                receipt.Add(string.Join(" / ", new[] { line.Item.NameZh, line.Item.NameEn }.Where(n => !string.IsNullOrWhiteSpace(n))), Item);
+                receipt.Add($"{line.Quantity} x £{line.UnitPrice:0.00}", Item, $"£{line.UnitPrice * line.Quantity:0.00}");
+            }
+            if (!string.IsNullOrWhiteSpace(order.Note))
+            {
+                foreach (var noteLine in $"Note / 备注: {order.Note}".Split('\n'))
+                    receipt.Add(noteLine.TrimEnd('\r'));
+            }
+        }
+
+        var subtotal = orders.Sum(order => order.Subtotal);
+        var discount = orders.Sum(order => order.Discount);
+        var serviceCharge = orders.Sum(order => order.ServiceCharge);
+        var total = orders.Sum(order => order.Total);
+        receipt.Rule();
+        receipt.Add("Subtotal / 小计", right: $"£{subtotal:0.00}");
+        if (discount > 0)
+            receipt.Add("Discount / 优惠 (food)", right: $"-£{discount:0.00}");
+        if (serviceCharge > 0)
+            receipt.Add("Service / 服务费", right: $"+£{serviceCharge:0.00}");
+        receipt.Add("TOTAL / 合计", Title, $"£{total:0.00}");
         receipt.Add("Thank you / 谢谢", align: StringAlignment.Center);
         return receipt;
     }
@@ -109,8 +149,9 @@ internal sealed class Receipt
         return receipt;
     }
 
-    public void Print(string printer, string documentName)
+    public void Print(string printer, string documentName, bool compact = false)
     {
+        this.compact = compact;
         using var document = new PrintDocument { DocumentName = documentName };
         document.PrinterSettings.PrinterName = printer;
         document.BeginPrint += (_, _) => next = 0;
@@ -138,9 +179,13 @@ internal sealed class Receipt
         for (; next < rows.Count; next++)
         {
             var row = rows[next];
-            var rightWidth = row.Right.Length == 0 ? 0 : g.MeasureString(row.Right, row.Font).Width + 2;
+            using var compactFont = compact
+                ? new Font(row.Font.FontFamily, row.Font.Size * 0.8F, row.Font.Style, row.Font.Unit)
+                : null;
+            var font = compactFont ?? row.Font;
+            var rightWidth = row.Right.Length == 0 ? 0 : g.MeasureString(row.Right, font).Width + 2;
             var textWidth = (int)Math.Max(1, width - rightWidth);
-            var rowHeight = row.Rule ? 8 : g.MeasureString(row.Text, row.Font, textWidth).Height + 3;
+            var rowHeight = row.Rule ? 8 : g.MeasureString(row.Text, font, textWidth).Height + 3;
             if (y + rowHeight > height && y > 4)
             {
                 e.HasMorePages = true;
@@ -154,9 +199,9 @@ internal sealed class Receipt
             else
             {
                 using var format = new StringFormat { Alignment = row.Align };
-                g.DrawString(row.Text, row.Font, Brushes.Black, new RectangleF(x, y, textWidth, rowHeight), format);
+                g.DrawString(row.Text, font, Brushes.Black, new RectangleF(x, y, textWidth, rowHeight), format);
                 if (row.Right.Length > 0)
-                    g.DrawString(row.Right, row.Font, Brushes.Black, x + width - rightWidth, y);
+                    g.DrawString(row.Right, font, Brushes.Black, x + width - rightWidth, y);
             }
             y += rowHeight;
         }
