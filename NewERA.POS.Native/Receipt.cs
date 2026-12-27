@@ -65,6 +65,39 @@ internal sealed class Receipt
         return receipt;
     }
 
+    public static Receipt? ForFoodOrder(SavedOrder order)
+    {
+        var foodLines = order.Lines.Where(line => !Categories.IsDrink(line.Item.Category)).ToList();
+        if (foodLines.Count == 0) return null;
+
+        var receipt = new Receipt();
+        receipt.AddLetterhead();
+        receipt.Add($"Food order / 菜品订单 #{order.Id}", Title);
+        receipt.Add(order.CreatedAt.ToString("yyyy-MM-dd HH:mm"));
+        if (order.OrderType == "Takeaway")
+        {
+            if (!string.IsNullOrWhiteSpace(order.CustomerName)) receipt.Add($"Name / 姓名: {order.CustomerName}");
+            if (!string.IsNullOrWhiteSpace(order.PhoneNumber)) receipt.Add($"Phone / 电话: {order.PhoneNumber}");
+        }
+        else if (order.TableNumber.HasValue)
+        {
+            receipt.Add($"Table / 桌号: {order.TableNumber}", Title);
+        }
+        receipt.Rule();
+
+        foreach (var line in foodLines)
+        {
+            var name = string.Join(" / ", new[] { line.Item.NameZh, line.Item.NameEn }.Where(n => !string.IsNullOrWhiteSpace(n)));
+            receipt.Add($"{line.Quantity} x {name}", Item);
+        }
+        if (!string.IsNullOrWhiteSpace(order.Note))
+        {
+            foreach (var noteLine in $"Note / 备注: {order.Note}".Split('\n'))
+                receipt.Add(noteLine.TrimEnd('\r'));
+        }
+        return receipt;
+    }
+
     public static Receipt ForOpenTable(int table, IReadOnlyList<SavedOrder> orders)
     {
         var receipt = new Receipt();

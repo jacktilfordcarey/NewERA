@@ -754,20 +754,31 @@ public partial class Form1 : Form
         }
     }
 
-    /// <summary>Prints to every selected printer; one failing does not stop the other.</summary>
-    private List<string> PrintToAll(Receipt receipt, string documentName, bool compactPrinter1)
+    /// <summary>Printer 1 gets the full receipt; printer 2 gets a food-only order slip.</summary>
+    private List<string> PrintToAll(SavedOrder order, string documentName, bool compactPrinter1)
     {
         var failures = new List<string>();
-        foreach (var printer in new[] { receiptPrinter, secondPrinter }.Where(name => name.Length > 0))
+        if (receiptPrinter.Length > 0)
         {
             try
             {
-                var compact = compactPrinter1 && string.Equals(printer, receiptPrinter, StringComparison.OrdinalIgnoreCase);
-                receipt.Print(printer, documentName, compact);
+                Receipt.ForOrder(order).Print(receiptPrinter, documentName, compactPrinter1);
             }
             catch (Exception ex)
             {
-                failures.Add($"{printer}: {ex.Message}");
+                failures.Add($"{receiptPrinter}: {ex.Message}");
+            }
+        }
+
+        if (secondPrinter.Length > 0 && Receipt.ForFoodOrder(order) is { } foodReceipt)
+        {
+            try
+            {
+                foodReceipt.Print(secondPrinter, documentName + " Food", compact: false);
+            }
+            catch (Exception ex)
+            {
+                failures.Add($"{secondPrinter}: {ex.Message}");
             }
         }
         return failures;
@@ -820,7 +831,7 @@ public partial class Form1 : Form
         }
         if (order.Unpaid) openOrders.Add(order);
 
-        var failures = PrintToAll(Receipt.ForOrder(order), $"NewERA POS Receipt {order.Id}", compactPrinter1Receipt);
+        var failures = PrintToAll(order, $"NewERA POS Receipt {order.Id}", compactPrinter1Receipt);
         if (failures.Count == 0)
             status.Text = T($"已发送小票 #{order.Id}", $"Receipt #{order.Id} sent");
         else
