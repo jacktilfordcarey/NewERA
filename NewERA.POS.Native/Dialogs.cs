@@ -133,10 +133,13 @@ public partial class Form1
     private void ShowCartPriceDialog(CartLine line)
     {
         using var dialog = CreateDialog(T("修改本单价格", "Edit price for this order"));
-        dialog.ClientSize = FitToScreen(540, 400);
+        dialog.ClientSize = FitToScreen(520, 640);
+        dialog.KeyPreview = true;
         var changed = false;
 
-        var price = new TextBox { Text = line.UnitPrice.ToString("0.00"), TextAlign = HorizontalAlignment.Center };
+        // The amount is only a display: it is filled from the number pad (or a keyboard), so tapping
+        // it never pops up the Windows on-screen keyboard over the dialog.
+        var price = new TextBox { Text = line.UnitPrice.ToString("0.00"), TextAlign = HorizontalAlignment.Center, ReadOnly = true, TabStop = false, ForeColor = Theme.Muted };
         var name = new FitLabel { Text = ItemName(line.Item), TextSize = 20, Bold = true, Align = StringAlignment.Center };
         var note = new FitLabel
         {
@@ -158,8 +161,6 @@ public partial class Form1
             if (!decimal.TryParse(price.Text, styles, System.Globalization.CultureInfo.CurrentCulture, out var typed) || typed < 0 || typed > MaximumPrice)
             {
                 MessageBox.Show(dialog, "请输入有效的价格。\nEnter a valid price.", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                price.SelectAll();
-                price.Focus();
                 return;
             }
             typed = Math.Round(typed, 2, MidpointRounding.AwayFromZero);
@@ -175,20 +176,68 @@ public partial class Form1
             dialog.Close();
         };
 
+        // The first key replaces the old price; after that keys add to what is shown. The old price is
+        // grey until then, as a hint that typing starts afresh.
+        var separator = System.Globalization.CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
+        var untouched = true;
+        void Press(string key)
+        {
+            var text = untouched && key != "←" ? "" : price.Text;
+            untouched = false;
+            price.ForeColor = Theme.Ink;
+            if (key == "←")
+            {
+                text = text.Length > 0 ? text[..^1] : text;
+            }
+            else if (key == separator)
+            {
+                if (!text.Contains(separator)) text = (text.Length == 0 ? "0" : text) + separator;
+            }
+            else
+            {
+                var candidate = text == "0" ? key : text + key;
+                var point = candidate.IndexOf(separator, StringComparison.Ordinal);
+                var pence = point < 0 ? 0 : candidate.Length - point - 1;
+                var withinLimit = decimal.TryParse(candidate, System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.CurrentCulture, out var amount) && amount <= MaximumPrice;
+                if (pence <= 2 && withinLimit) text = candidate;
+            }
+            price.Text = text.Length == 0 ? "0" : text;
+        }
+
+        var pad = NewGrid();
+        pad.ColumnCount = 3;
+        for (var column = 0; column < 3; column++) pad.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F / 3));
+        for (var row = 0; row < 4; row++) pad.RowStyles.Add(new RowStyle(SizeType.Percent, 25));
+        string[] keys = ["7", "8", "9", "4", "5", "6", "1", "2", "3", separator, "0", "←"];
+        for (var index = 0; index < keys.Length; index++)
+        {
+            var key = keys[index];
+            // A full stop is tiny at the same size as the digits, so it is drawn larger.
+            var button = new FitButton(key, key == "←" ? ButtonKind.Danger : ButtonKind.Plain) { TextSize = key == separator ? 44 : 28, TabStop = false };
+            button.Click += (_, _) => Press(key);
+            pad.Controls.Add(button, index % 3, index / 3);
+        }
+
+        // A physical keyboard works as well.
+        dialog.KeyPress += (_, e) =>
+        {
+            if (char.IsAsciiDigit(e.KeyChar)) Press(e.KeyChar.ToString());
+            else if (e.KeyChar is '.' or ',') Press(separator);
+            else if (e.KeyChar == '\b') Press("←");
+            else return;
+            e.Handled = true;
+        };
+
         var layout = NewGrid();
         layout.Padding = new Padding(Theme.S(14));
-        AddRow(layout, name, 56);
-        AddRow(layout, note, 64);
-        AddRow(layout, new InputBox(price, 28), 70);
-        AddRow(layout, save, 64);
-        AddRow(layout, line.PriceOverride != null ? Columns((reset, 0), (cancel, 0)) : Columns((cancel, 0)), 56);
+        AddRow(layout, name, 44);
+        AddRow(layout, note, 50);
+        AddRow(layout, new InputBox(price, 30), 66);
+        AddRow(layout, pad, 0);
+        AddRow(layout, line.PriceOverride != null ? Columns((reset, 0), (cancel, 0), (save, 0)) : Columns((cancel, 0), (save, 0)), 64);
         dialog.Controls.Add(layout);
-        dialog.Shown += (_, _) =>
-        {
-            // Typing replaces the old price straight away.
-            price.SelectAll();
-            price.Focus();
-        };
+        // Enter confirms, because the default button has the focus.
+        dialog.Shown += (_, _) => save.Select();
         dialog.ShowDialog(this);
         if (changed) RenderCart();
     }
