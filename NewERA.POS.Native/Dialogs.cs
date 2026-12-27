@@ -294,7 +294,7 @@ public partial class Form1
         categorySelect.Items.AddRange(menu.Categories.ToArray());
         categorySelect.Text = item?.Category ?? activeCategory ?? menu.Categories.FirstOrDefault() ?? "";
         var menuPrice = item?.Price ?? 0m;
-        var price = new FitButton($"£{menuPrice:0.00}") { TextSize = 20 };
+        var price = new FitButton($"£{menuPrice:0.00}") { TextSize = 28, MinimumSize = new Size(0, Theme.S(72)) };
         price.Click += (_, _) =>
         {
             var itemName = string.Join(" / ", new[] { nameZh.Text, nameEn.Text }.Where(name => !string.IsNullOrWhiteSpace(name)));
