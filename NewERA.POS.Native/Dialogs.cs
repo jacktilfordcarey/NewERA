@@ -21,29 +21,176 @@ public partial class Form1
         return new Size(Math.Min(Theme.S(width), screen.Width - 40), Math.Min(Theme.S(height), screen.Height - 80));
     }
 
+    private enum BusyTableChoice { Cancel, AddOrder, Paid }
+
+    private const decimal MaximumPrice = 100000m;
+
     private void ShowTableDialog()
     {
         using var dialog = CreateDialog(T("选择桌号", "Select table"));
-        dialog.ClientSize = FitToScreen(560, 520);
+        dialog.ClientSize = FitToScreen(560, 600);
+
         var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 5, RowCount = 5, Padding = new Padding(Theme.S(10)) };
         for (var i = 0; i < 5; i++)
         {
             grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
             grid.RowStyles.Add(new RowStyle(SizeType.Percent, 20));
         }
+
+        // Selected is teal, busy is red with what is owed, free is plain.
+        void Style(FitButton button, int number)
+        {
+            var open = OpenOrders(number);
+            button.Kind = number == selectedTable ? ButtonKind.Selected : open.Count > 0 ? ButtonKind.Danger : ButtonKind.Plain;
+            button.Subtitle = open.Count > 0 ? $"£{open.Sum(o => o.Total):0.00}" : "";
+        }
+
         for (var table = 1; table <= TableCount; table++)
         {
             var number = table;
-            var button = new FitButton(number.ToString(), number == selectedTable ? ButtonKind.Selected : ButtonKind.Plain) { TextSize = 26 };
+            var button = new FitButton(number.ToString()) { TextSize = 26, SubtitleSize = 13 };
+            Style(button, number);
             button.Click += (_, _) =>
             {
-                SelectTable(number);
-                dialog.Close();
+                if (OpenOrders(number).Count == 0)
+                {
+                    SelectTable(number);
+                    dialog.Close();
+                    return;
+                }
+                switch (AskBusyTable(dialog, number))
+                {
+                    case BusyTableChoice.AddOrder:
+                        SelectTable(number);
+                        dialog.Close();
+                        break;
+                    case BusyTableChoice.Paid:
+                        Style(button, number);
+                        break;
+                }
             };
             grid.Controls.Add(button, (number - 1) % 5, (number - 1) / 5);
         }
-        dialog.Controls.Add(grid);
+
+        var legend = new FitLabel
+        {
+            Text = T("红色 = 占用中（点击可加单或结账）", "Red = busy (tap to add an order or mark paid)"),
+            TextSize = 14,
+            ForeColor = Theme.Muted,
+            Align = StringAlignment.Center
+        };
+        var layout = NewGrid();
+        AddRow(layout, grid, 0);
+        AddRow(layout, legend, 40);
+        dialog.Controls.Add(layout);
         dialog.ShowDialog(this);
+    }
+
+    /// <summary>Asks what to do with a table that still has an unpaid bill. Paying frees the table.</summary>
+    private BusyTableChoice AskBusyTable(IWin32Window owner, int table)
+    {
+        var open = OpenOrders(table);
+        var total = open.Sum(o => o.Total);
+        using var dialog = CreateDialog(T($"桌号 {table}", $"Table {table}"));
+        dialog.ClientSize = FitToScreen(520, 340);
+        var choice = BusyTableChoice.Cancel;
+
+        var summary = new FitLabel
+        {
+            Text = T($"桌号 {table} 占用中\n{open.Count} 单　未结 £{total:0.00}", $"Table {table} is busy\n" + (open.Count == 1 ? "1 order" : $"{open.Count} orders") + $"  ·  £{total:0.00} unpaid"),
+            TextSize = 20,
+            Bold = true,
+            Align = StringAlignment.Center
+        };
+        var add = new FitButton(T("加单", "Add an order to this table"), ButtonKind.Selected);
+        var pay = new FitButton(T($"已结账　£{total:0.00}", $"Mark paid  £{total:0.00}"), ButtonKind.Success);
+        var cancel = new FitButton(T("取消", "Cancel")) { DialogResult = DialogResult.Cancel };
+        dialog.CancelButton = cancel;
+        add.Click += (_, _) =>
+        {
+            choice = BusyTableChoice.AddOrder;
+            dialog.Close();
+        };
+        pay.Click += (_, _) =>
+        {
+            if (!MarkTablePaid(dialog, table)) return;
+            choice = BusyTableChoice.Paid;
+            dialog.Close();
+        };
+
+        var layout = NewGrid();
+        layout.Padding = new Padding(Theme.S(14));
+        AddRow(layout, summary, 90);
+        AddRow(layout, add, 62);
+        AddRow(layout, pay, 62);
+        AddRow(layout, cancel, 52);
+        dialog.Controls.Add(layout);
+        dialog.ShowDialog(owner);
+        return choice;
+    }
+
+    /// <summary>Sets the price of one line of the current order. The menu price is never changed.</summary>
+    private void ShowCartPriceDialog(CartLine line)
+    {
+        using var dialog = CreateDialog(T("修改本单价格", "Edit price for this order"));
+        dialog.ClientSize = FitToScreen(540, 400);
+        var changed = false;
+
+        var price = new TextBox { Text = line.UnitPrice.ToString("0.00"), TextAlign = HorizontalAlignment.Center };
+        var name = new FitLabel { Text = ItemName(line.Item), TextSize = 20, Bold = true, Align = StringAlignment.Center };
+        var note = new FitLabel
+        {
+            Text = T($"菜单价 £{line.Item.Price:0.00}\n只改本单，不会更改菜单", $"Menu price £{line.Item.Price:0.00}\nThis order only. The menu is not changed."),
+            TextSize = 14,
+            ForeColor = Theme.Muted,
+            Align = StringAlignment.Center
+        };
+        var save = new FitButton(T("确定", "OK"), ButtonKind.Selected);
+        var reset = new FitButton(T("恢复菜单价", "Use menu price"));
+        var cancel = new FitButton(T("取消", "Cancel")) { DialogResult = DialogResult.Cancel };
+        dialog.AcceptButton = save;
+        dialog.CancelButton = cancel;
+
+        // Read as typed. A box that tidies up what it cannot understand would hide a mistake.
+        save.Click += (_, _) =>
+        {
+            var styles = System.Globalization.NumberStyles.Currency;
+            if (!decimal.TryParse(price.Text, styles, System.Globalization.CultureInfo.CurrentCulture, out var typed) || typed < 0 || typed > MaximumPrice)
+            {
+                MessageBox.Show(dialog, "请输入有效的价格。\nEnter a valid price.", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                price.SelectAll();
+                price.Focus();
+                return;
+            }
+            typed = Math.Round(typed, 2, MidpointRounding.AwayFromZero);
+            // Typing the menu price back in is the same as having no override.
+            line.PriceOverride = typed == line.Item.Price ? null : typed;
+            changed = true;
+            dialog.Close();
+        };
+        reset.Click += (_, _) =>
+        {
+            line.PriceOverride = null;
+            changed = true;
+            dialog.Close();
+        };
+
+        var layout = NewGrid();
+        layout.Padding = new Padding(Theme.S(14));
+        AddRow(layout, name, 56);
+        AddRow(layout, note, 64);
+        AddRow(layout, new InputBox(price, 28), 70);
+        AddRow(layout, save, 64);
+        AddRow(layout, line.PriceOverride != null ? Columns((reset, 0), (cancel, 0)) : Columns((cancel, 0)), 56);
+        dialog.Controls.Add(layout);
+        dialog.Shown += (_, _) =>
+        {
+            // Typing replaces the old price straight away.
+            price.SelectAll();
+            price.Focus();
+        };
+        dialog.ShowDialog(this);
+        if (changed) RenderCart();
     }
 
     /// <summary>Adds a new menu item, or edits <paramref name="item"/> when one is given.</summary>

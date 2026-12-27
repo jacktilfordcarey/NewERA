@@ -7,6 +7,8 @@ public partial class Form1 : Form
 {
     private const int TableCount = 25;
     private const int SearchLimit = 100;
+    // A table bill left unpaid for longer than this is no longer shown as busy.
+    private const int OpenBillDays = 14;
 
     private static readonly Color[] CategoryStripes =
     [
@@ -19,8 +21,10 @@ public partial class Form1 : Form
     ];
 
     private readonly string menuPath = Path.Combine(AppContext.BaseDirectory, "menu.json");
-    private readonly string ordersDirectory = Path.Combine(AppContext.BaseDirectory, "orders");
     private readonly string printersPath = Path.Combine(AppContext.BaseDirectory, "printers.json");
+    private readonly OrderStore orders = new(Path.Combine(AppContext.BaseDirectory, "orders"));
+    // Table bills that have not been paid yet; their tables show as busy.
+    private readonly List<SavedOrder> openOrders = [];
     private MenuData menu = new();
     private readonly List<CartLine> cart = [];
     private string? activeCategory;
@@ -36,6 +40,7 @@ public partial class Form1 : Form
     private readonly FitButton englishButton = new("EN", ButtonKind.Header);
     private readonly FitButton addButton = new("", ButtonKind.Header);
     private readonly FitButton manageButton = new("", ButtonKind.Header);
+    private readonly FitButton endOfDayButton = new("", ButtonKind.Header);
     private readonly FitButton printerButton = new("", ButtonKind.Header) { TextSize = 14, SubtitleSize = 12 };
     private readonly FitButton secondPrinterButton = new("", ButtonKind.Header) { TextSize = 14, SubtitleSize = 12 };
 
@@ -64,11 +69,9 @@ public partial class Form1 : Form
         Margin = Padding.Empty
     };
     private readonly FitLabel subtotalLabel = new() { TextSize = 16 };
-    private readonly FitLabel discountLabel = new() { TextSize = 16, Align = StringAlignment.Far };
-    private readonly NumericUpDown discount = new() { DecimalPlaces = 1, Minimum = 0, Maximum = 100 };
-    private readonly FitLabel discountCaption = new() { TextSize = 16 };
-    private readonly (decimal Percent, FitButton Button)[] quickDiscounts =
-        [(10, new("10%")), (15, new("15%")), (20, new("20%"))];
+    private readonly FitLabel drinksNote = new() { TextSize = 13, ForeColor = Theme.Muted, Align = StringAlignment.Far };
+    private readonly PercentRow discount = new();
+    private readonly PercentRow service = new();
     private readonly FitLabel totalCaption = new() { TextSize = 20, Bold = true };
     private readonly FitLabel totalLabel = new() { TextSize = 38, Bold = true, Align = StringAlignment.Far, ForeColor = Theme.Primary };
     private readonly TextBox note = new();
@@ -77,7 +80,7 @@ public partial class Form1 : Form
 
     public Form1()
     {
-        Directory.CreateDirectory(ordersDirectory);
+        LoadOpenOrders();
         LoadMenu();
         BuildInterface();
         ApplyLanguage();
@@ -160,7 +163,7 @@ public partial class Form1 : Form
         WindowState = FormWindowState.Maximized;
 
         var brand = new FitLabel { Text = "NEWERA POS", TextSize = 24, Bold = true, ForeColor = Color.White };
-        var header = Columns((brand, 0), (chineseButton, 72), (englishButton, 72), (addButton, 140), (manageButton, 160), (printerButton, 210), (secondPrinterButton, 210));
+        var header = Columns((brand, 0), (chineseButton, 72), (englishButton, 72), (addButton, 130), (manageButton, 150), (endOfDayButton, 130), (printerButton, 190), (secondPrinterButton, 190));
         header.Dock = DockStyle.Top;
         header.Height = Theme.S(68);
         header.BackColor = Theme.Header;
@@ -197,12 +200,9 @@ public partial class Form1 : Form
 
         AddRow(right, Columns((cartTitle, 0), (clearButton, 110)), 40);
         AddRow(right, cartGrid, 0);
-        AddRow(right, Columns((subtotalLabel, 0), (discountLabel, 0)), 30);
-        AddRow(right, Columns(
-            [(discountCaption, 64),
-            .. quickDiscounts.Select(quick => ((Control)quick.Button, 0)),
-            (new InputBox(discount), 108),
-            (new FitLabel { Text = "%", TextSize = 18, Bold = true }, 30)]), 46);
+        AddRow(right, Columns((subtotalLabel, 0), (drinksNote, 0)), 28);
+        AddRow(right, Columns(discount.Cells()), 46);
+        AddRow(right, Columns(service.Cells()), 46);
         AddRow(right, Columns((totalCaption, 140), (totalLabel, 0)), 52);
         AddRow(right, new InputBox(note), 40);
         AddRow(right, placeButton, 60);
@@ -216,6 +216,7 @@ public partial class Form1 : Form
         englishButton.Click += (_, _) => SetLanguage(true);
         addButton.Click += (_, _) => ShowItemDialog(null);
         manageButton.Click += (_, _) => ShowManageMenuDialog();
+        endOfDayButton.Click += (_, _) => PrintEndOfDay();
         printerButton.Click += (_, _) => ChoosePrinter();
         secondPrinterButton.Click += (_, _) => ChooseSecondPrinter();
         foodButton.Click += (_, _) => SetDrinkMode(false);
@@ -236,9 +237,8 @@ public partial class Form1 : Form
         {
             if (cartGrid.Width != cartWidth) RenderCart();
         };
-        discount.TextChanged += (_, _) => UpdateTotal(); // Also fires while typing.
-        foreach (var (percent, button) in quickDiscounts)
-            button.Click += (_, _) => discount.Value = DiscountPercent == percent ? 0 : percent;
+        discount.Changed += UpdateTotal;
+        service.Changed += UpdateTotal;
         placeButton.Click += (_, _) => PlaceOrder();
     }
 
@@ -256,6 +256,7 @@ public partial class Form1 : Form
     {
         addButton.Text = T("添加菜品", "Add item");
         manageButton.Text = T("管理菜单", "Manage menu");
+        endOfDayButton.Text = T("日结", "End of day");
         printerButton.Text = T("打印机 1", "Printer 1");
         secondPrinterButton.Text = T("打印机 2", "Printer 2");
         ShowPrinterNames();
@@ -265,11 +266,10 @@ public partial class Form1 : Form
         backButton.Text = T("← 返回", "← Back");
         dineInButton.Text = T("堂食", "Dine in");
         takeawayButton.Text = T("外卖", "Takeaway");
-        tableButton.Text = T($"桌号 {selectedTable}　·　点击更换", $"Table {selectedTable}  ·  Change");
+        RefreshTableButton();
         customerName.PlaceholderText = T("顾客姓名", "Customer name");
         phoneNumber.PlaceholderText = T("电话（选填）", "Phone (optional)");
         clearButton.Text = T("清除订单", "Clear");
-        discountCaption.Text = T("优惠", "Disc.");
         totalCaption.Text = T("合计", "TOTAL");
         note.PlaceholderText = T("订单备注", "Order note");
         placeButton.Text = T("下单并打印", "Place & Print");
@@ -423,7 +423,8 @@ public partial class Form1 : Form
 
     private void AddToCart(MenuItem item)
     {
-        var line = cart.FirstOrDefault(x => x.Item.Code == item.Code && x.Item.NameEn == item.NameEn);
+        // A line with a hand-typed price is left alone, so tapping the dish again adds one at the menu price.
+        var line = cart.FirstOrDefault(x => x.PriceOverride == null && x.Item.Code == item.Code && x.Item.NameEn == item.NameEn);
         if (line == null) cart.Add(line = new CartLine { Item = item, Quantity = 1 });
         else line.Quantity++;
         RenderCart();
@@ -481,15 +482,30 @@ public partial class Form1 : Form
         var unitHeight = Theme.S(20);
         var height = Math.Max(Theme.S(56), nameHeight + unitHeight + Theme.S(14));
 
-        var row = new Panel { Size = new Size(width, height), Margin = Padding.Empty };
+        // The line under the name shows the price and invites a tap; it turns amber when the price
+        // was typed in for this order or has not been set yet.
+        var edited = line.PriceOverride != null;
+        var unpriced = line.UnitPrice == 0;
+        var unitText = edited
+            ? T($"£{line.UnitPrice:0.00} · 菜单价 £{line.Item.Price:0.00}", $"£{line.UnitPrice:0.00} · menu £{line.Item.Price:0.00}")
+            : unpriced
+                ? T("未定价 · 点击输入价格", "No price · tap to set")
+                : T($"£{line.UnitPrice:0.00} · 点击改价", $"£{line.UnitPrice:0.00} · tap to edit");
+        var unitColor = edited || unpriced ? Theme.Warning : Theme.Muted;
+        var unitFont = Theme.FitFont(unitText, new Size(nameWidth, unitHeight), 13, false);
+
+        var row = new Panel { Size = new Size(width, height), Margin = Padding.Empty, Cursor = Cursors.Hand };
         row.Paint += (_, e) =>
         {
             var top = (height - nameHeight - unitHeight) / 2;
             Theme.DrawText(e.Graphics, name, font, Theme.Ink, new Rectangle(0, top, nameWidth, nameHeight), StringAlignment.Near);
-            Theme.DrawText(e.Graphics, $"£{line.Item.Price:0.00}", Theme.Font(13), Theme.Muted, new Rectangle(0, top + nameHeight, nameWidth, unitHeight), StringAlignment.Near);
+            Theme.DrawText(e.Graphics, unitText, unitFont, unitColor, new Rectangle(0, top + nameHeight, nameWidth, unitHeight), StringAlignment.Near);
             using var pen = new Pen(Theme.Border);
             e.Graphics.DrawLine(pen, 0, height - 1, width, height - 1);
         };
+        // Deferred: saving a new price rebuilds the cart, which disposes the row that raised this event.
+        void EditPrice() => BeginInvoke(() => ShowCartPriceDialog(line));
+        row.Click += (_, _) => EditPrice();
 
         var x = width - controlsWidth;
         Control Place(Control control, int controlWidth, int gap = 0)
@@ -505,41 +521,82 @@ public partial class Form1 : Form
         Place(new FitButton("−") { TextSize = 20 }, button).Click += (_, _) => ChangeQuantity(line, -1);
         Place(new FitLabel { Text = line.Quantity.ToString(), Bold = true, TextSize = 17, Align = StringAlignment.Center }, quantityWidth);
         Place(new FitButton("+") { TextSize = 20 }, button).Click += (_, _) => ChangeQuantity(line, 1);
-        Place(new FitLabel { Text = $"£{line.Item.Price * line.Quantity:0.00}", Bold = true, Align = StringAlignment.Far }, priceWidth, Theme.S(12));
+        var lineTotal = Place(new FitLabel { Text = $"£{line.UnitPrice * line.Quantity:0.00}", Bold = true, Align = StringAlignment.Far, ForeColor = edited ? Theme.Warning : Theme.Ink, Cursor = Cursors.Hand }, priceWidth, Theme.S(12));
+        lineTotal.Click += (_, _) => EditPrice();
         Place(new FitButton("×", ButtonKind.Danger) { TextSize = 20 }, button).Click += (_, _) => ChangeQuantity(line, -line.Quantity);
         return row;
     }
 
+    private Bill CurrentBill() => Bill.For(cart, discount.Percent, service.Percent);
+
     private void UpdateTotal()
     {
-        var subtotal = cart.Sum(x => x.Item.Price * x.Quantity);
+        var bill = CurrentBill();
         var count = cart.Sum(x => x.Quantity);
         cartTitle.Text = T($"当前订单 · {count} 件", $"Order · {count} " + (count == 1 ? "item" : "items"));
-        subtotalLabel.Text = T($"小计 £{subtotal:0.00}", $"Subtotal £{subtotal:0.00}");
-        var off = DiscountAmount(subtotal);
-        discountLabel.Text = off > 0 ? T($"优惠 -£{off:0.00}", $"Discount -£{off:0.00}") : "";
-        totalLabel.Text = $"£{subtotal - off:0.00}";
-        foreach (var (percent, button) in quickDiscounts)
-            button.Kind = DiscountPercent == percent ? ButtonKind.Selected : ButtonKind.Plain;
+        subtotalLabel.Text = T($"小计 £{bill.Subtotal:0.00}", $"Subtotal £{bill.Subtotal:0.00}");
+        // Each amount sits beside the control that sets it.
+        discount.Caption.Text = T("优惠", "Discount") + (bill.Discount > 0 ? $"\n-£{bill.Discount:0.00}" : "");
+        service.Caption.Text = T("服务费", "Service") + (bill.ServiceCharge > 0 ? $"\n+£{bill.ServiceCharge:0.00}" : "");
+        // Explains why the discount looks smaller than the percentage of the whole bill.
+        drinksNote.Text = discount.Percent > 0 && bill.Drinks > 0
+            ? T($"饮品不参与优惠 £{bill.Drinks:0.00}", $"Drinks not discounted £{bill.Drinks:0.00}")
+            : "";
+        totalLabel.Text = $"£{bill.Total:0.00}";
     }
-
-    // Read from the text, because reading Value while someone is typing would reformat the box.
-    private decimal DiscountPercent =>
-        decimal.TryParse(discount.Text, out var percent) ? Math.Clamp(Math.Round(percent, 1), 0, 100) : 0;
-
-    private decimal DiscountAmount(decimal subtotal) =>
-        Math.Round(subtotal * DiscountPercent / 100, 2, MidpointRounding.AwayFromZero);
 
     private void ClearOrder()
     {
         cart.Clear();
-        discount.Value = 0;
+        discount.Reset();
+        service.Reset();
         note.Clear();
         customerName.Clear();
         phoneNumber.Clear();
         selectedTable = 1;
-        tableButton.Text = T("桌号 1　·　点击更换", "Table 1  ·  Change");
+        RefreshTableButton();
         RenderCart();
+    }
+
+    private void LoadOpenOrders() =>
+        openOrders.AddRange(orders.Load(DateTime.Now.AddDays(-OpenBillDays)).Orders.Where(o => o.Unpaid));
+
+    private List<SavedOrder> OpenOrders(int table) => openOrders.Where(o => o.TableNumber == table).ToList();
+
+    /// <summary>Shows the selected table on the order panel, in red while it still has an unpaid bill.</summary>
+    private void RefreshTableButton()
+    {
+        var busy = OpenOrders(selectedTable).Count > 0;
+        tableButton.Kind = busy ? ButtonKind.Danger : ButtonKind.Plain;
+        tableButton.Text = busy
+            ? T($"桌号 {selectedTable}（占用）　·　点击更换", $"Table {selectedTable} (busy)  ·  Change")
+            : T($"桌号 {selectedTable}　·　点击更换", $"Table {selectedTable}  ·  Change");
+    }
+
+    /// <summary>Marks every open bill on the table as paid, which frees the table.</summary>
+    private bool MarkTablePaid(IWin32Window owner, int table)
+    {
+        var paidAt = DateTime.Now;
+        foreach (var order in OpenOrders(table))
+        {
+            order.Unpaid = false;
+            order.PaidAt = paidAt;
+            try
+            {
+                orders.Save(order);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                order.Unpaid = true;
+                order.PaidAt = null;
+                MessageBox.Show(owner, $"无法保存订单 #{order.Id}，该桌仍为占用。\nOrder #{order.Id} could not be saved, so the table is still busy.\n\n{ex.Message}", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                RefreshTableButton();
+                return false;
+            }
+            openOrders.Remove(order);
+        }
+        RefreshTableButton();
+        return true;
     }
 
     private string? PickPrinter(string current)
@@ -688,24 +745,36 @@ public partial class Form1 : Form
         // Checked before saving so that pressing the button again cannot save a duplicate order.
         if (!EnsurePrinter()) return;
 
-        var subtotal = cart.Sum(x => x.Item.Price * x.Quantity);
+        var bill = CurrentBill();
         var order = new SavedOrder
         {
-            Id = NextOrderId(),
+            Id = orders.NextId(),
             CreatedAt = DateTime.Now,
             OrderType = takeaway ? "Takeaway" : "Restaurant",
             CustomerName = takeaway ? customerName.Text.Trim() : "",
             PhoneNumber = takeaway ? phoneNumber.Text.Trim() : "",
             TableNumber = takeaway ? null : selectedTable,
-            Subtotal = subtotal,
-            DiscountPercent = DiscountPercent,
-            Discount = DiscountAmount(subtotal),
-            Total = subtotal - DiscountAmount(subtotal),
+            Subtotal = bill.Subtotal,
+            DiscountPercent = discount.Percent,
+            Discount = bill.Discount,
+            ServicePercent = service.Percent,
+            ServiceCharge = bill.ServiceCharge,
+            Total = bill.Total,
+            // A table stays busy until its bill is marked as paid.
+            Unpaid = !takeaway,
             Note = note.Text,
-            Lines = cart.Select(x => new CartLine { Item = x.Item, Quantity = x.Quantity }).ToList()
+            Lines = cart.Select(x => new CartLine { Item = x.Item, Quantity = x.Quantity, PriceOverride = x.PriceOverride }).ToList()
         };
-        var orderPath = Path.Combine(ordersDirectory, $"order-{order.Id:D6}.json");
-        File.WriteAllText(orderPath, JsonSerializer.Serialize(order, new JsonSerializerOptions { WriteIndented = true }));
+        try
+        {
+            orders.Save(order);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show(this, $"订单无法保存，未下单。\nThe order could not be saved, so it was not placed.\n\n{ex.Message}", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return;
+        }
+        if (order.Unpaid) openOrders.Add(order);
 
         var failures = PrintToAll(Receipt.ForOrder(order), $"NewERA POS Receipt {order.Id}");
         if (failures.Count == 0)
@@ -715,14 +784,32 @@ public partial class Form1 : Form
         ClearOrder();
     }
 
-    private int NextOrderId()
+    /// <summary>Totals the day's orders and takeaways and prints them on printer 1.</summary>
+    private void PrintEndOfDay()
     {
-        var max = 0;
-        foreach (var file in Directory.GetFiles(ordersDirectory, "order-*.json"))
+        var today = DateTime.Now.Date;
+        var loaded = orders.Load(today);
+        var report = EndOfDay.For(today, loaded.Orders.Where(o => o.CreatedAt.Date == today).ToList(), openOrders, loaded.Unreadable.Count);
+
+        var summary = T(
+            $"堂食：{report.DineInCount} 单　£{report.DineInTotal:0.00}\n外卖：{report.TakeawayCount} 单　£{report.TakeawayTotal:0.00}\n\n合计：{report.Count} 单　£{report.Total:0.00}",
+            $"Restaurant: {Receipt.Orders(report.DineInCount)}  £{report.DineInTotal:0.00}\nTakeaway: {Receipt.Orders(report.TakeawayCount)}  £{report.TakeawayTotal:0.00}\n\nTotal: {Receipt.Orders(report.Count)}  £{report.Total:0.00}");
+        if (report.UnpaidCount > 0)
+            summary += "\n\n" + T($"未结账桌台 {report.UnpaidTables}：£{report.UnpaidTotal:0.00}", $"Not yet paid, tables {report.UnpaidTables}: £{report.UnpaidTotal:0.00}");
+        if (report.Unreadable > 0)
+            summary += "\n\n" + T($"警告：{report.Unreadable} 个订单文件无法读取，未计入。", $"Warning: {report.Unreadable} order file(s) could not be read and are not included.");
+
+        if (MessageBox.Show(this, summary + "\n\n" + T("打印日结小票？", "Print the end-of-day receipt?"), T($"日结 {today:yyyy-MM-dd}", $"End of day {today:yyyy-MM-dd}"), MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK)
+            return;
+        if (!EnsurePrinter()) return;
+        try
         {
-            var name = Path.GetFileNameWithoutExtension(file).Replace("order-", "");
-            if (int.TryParse(name, out var id)) max = Math.Max(max, id);
+            Receipt.ForEndOfDay(report).Print(receiptPrinter, $"NewERA POS End of day {today:yyyy-MM-dd}");
+            status.Text = T("已发送日结小票", "End-of-day receipt sent");
         }
-        return max + 1;
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, $"无法打印到 {receiptPrinter}\n{ex.Message}", "打印失败 / Print Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 }

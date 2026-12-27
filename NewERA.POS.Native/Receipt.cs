@@ -35,13 +35,15 @@ internal sealed class Receipt
         foreach (var line in order.Lines)
         {
             receipt.Add(string.Join(" / ", new[] { line.Item.NameZh, line.Item.NameEn }.Where(n => !string.IsNullOrWhiteSpace(n))), Item);
-            receipt.Add($"{line.Quantity} x £{line.Item.Price:0.00}", Item, $"£{line.Item.Price * line.Quantity:0.00}");
+            receipt.Add($"{line.Quantity} x £{line.UnitPrice:0.00}", Item, $"£{line.UnitPrice * line.Quantity:0.00}");
         }
 
         receipt.Rule();
         receipt.Add("Subtotal / 小计", right: $"£{order.Subtotal:0.00}");
         if (order.Discount > 0)
-            receipt.Add($"Discount / 优惠 {order.DiscountPercent:0.#}%", right: $"-£{order.Discount:0.00}");
+            receipt.Add($"Discount / 优惠 {order.DiscountPercent:0.#}% (food)", right: $"-£{order.Discount:0.00}");
+        if (order.ServiceCharge > 0)
+            receipt.Add($"Service / 服务费 {order.ServicePercent:0.#}%", right: $"+£{order.ServiceCharge:0.00}");
         receipt.Add("TOTAL / 合计", Title, $"£{order.Total:0.00}");
         if (!string.IsNullOrWhiteSpace(order.Note))
         {
@@ -51,6 +53,42 @@ internal sealed class Receipt
         receipt.Add("Thank you / 谢谢", align: StringAlignment.Center);
         return receipt;
     }
+
+    public static Receipt ForEndOfDay(EndOfDay day)
+    {
+        var receipt = new Receipt();
+        receipt.Add("NEWERA POS", Title, align: StringAlignment.Center);
+        receipt.Add("End of day / 日结", Title, align: StringAlignment.Center);
+        receipt.Add(day.Date.ToString("yyyy-MM-dd"), Item, align: StringAlignment.Center);
+        receipt.Add("Printed / 打印: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
+        receipt.Rule();
+
+        receipt.Add("Restaurant / 堂食", Item);
+        receipt.Add($"{Orders(day.DineInCount)} / 单", right: $"£{day.DineInTotal:0.00}");
+        receipt.Add("Takeaway / 外卖", Item);
+        receipt.Add($"{Orders(day.TakeawayCount)} / 单", right: $"£{day.TakeawayTotal:0.00}");
+        receipt.Rule();
+
+        receipt.Add($"TOTAL / 合计 ({day.Count})", Title, $"£{day.Total:0.00}");
+        // Both are already counted in the total above; they are listed for the record.
+        receipt.Add("Discounts given / 已减优惠", right: $"£{day.Discounts:0.00}");
+        receipt.Add("Service charge incl. / 含服务费", right: $"£{day.ServiceCharges:0.00}");
+
+        if (day.UnpaidCount > 0)
+        {
+            receipt.Rule();
+            receipt.Add("Unpaid / 未结账", Item, $"£{day.UnpaidTotal:0.00}");
+            receipt.Add($"Tables / 桌号: {day.UnpaidTables}");
+        }
+        if (day.Unreadable > 0)
+        {
+            receipt.Rule();
+            receipt.Add($"WARNING: {day.Unreadable} order file(s) could not be read and are NOT in these totals.", Item);
+        }
+        return receipt;
+    }
+
+    internal static string Orders(int count) => count == 1 ? "1 order" : $"{count} orders";
 
     public static Receipt TestPage(string printer)
     {

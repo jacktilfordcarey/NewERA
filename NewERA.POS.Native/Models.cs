@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace NewERA.POS.Native;
 
 public sealed class MenuItem
@@ -19,6 +21,16 @@ public sealed class CartLine
 {
     public MenuItem Item { get; set; } = new();
     public int Quantity { get; set; } = 1;
+
+    /// <summary>
+    /// A price typed in for this order only. Null means the menu price. The menu item itself is
+    /// never changed, so the next order starts from the menu price again.
+    /// </summary>
+    public decimal? PriceOverride { get; set; }
+
+    /// <summary>The price charged for one: the override if there is one, otherwise the menu price.</summary>
+    [JsonIgnore]
+    public decimal UnitPrice => PriceOverride ?? Item.Price;
 }
 
 public sealed class SavedOrder
@@ -32,9 +44,44 @@ public sealed class SavedOrder
     public decimal Subtotal { get; set; }
     public decimal DiscountPercent { get; set; }
     public decimal Discount { get; set; }
+    public decimal ServicePercent { get; set; }
+    public decimal ServiceCharge { get; set; }
     public decimal Total { get; set; }
     public string Note { get; set; } = "";
     public List<CartLine> Lines { get; set; } = [];
+
+    /// <summary>
+    /// True while a table's bill has not been paid. Takeaways, and orders saved before this
+    /// field existed, read as false, so they never mark a table busy.
+    /// </summary>
+    public bool Unpaid { get; set; }
+    public DateTime? PaidAt { get; set; }
+}
+
+/// <summary>
+/// The amounts for an order. The discount applies to food only; the service charge is then added
+/// to everything that is left to pay (food and drinks, after the discount).
+/// </summary>
+internal readonly record struct Bill(decimal Subtotal, decimal Food, decimal Discount, decimal ServiceCharge)
+{
+    public decimal Drinks => Subtotal - Food;
+    public decimal Total => Subtotal - Discount + ServiceCharge;
+
+    public static Bill For(IEnumerable<CartLine> lines, decimal discountPercent, decimal servicePercent)
+    {
+        decimal subtotal = 0, food = 0;
+        foreach (var line in lines)
+        {
+            var amount = line.UnitPrice * line.Quantity;
+            subtotal += amount;
+            if (!Categories.IsDrink(line.Item.Category)) food += amount;
+        }
+        var discount = Percent(food, discountPercent);
+        return new Bill(subtotal, food, discount, Percent(subtotal - discount, servicePercent));
+    }
+
+    private static decimal Percent(decimal amount, decimal percent) =>
+        Math.Round(amount * percent / 100, 2, MidpointRounding.AwayFromZero);
 }
 
 internal static class Categories

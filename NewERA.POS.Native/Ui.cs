@@ -213,6 +213,52 @@ internal sealed class FitLabel : Control
         Theme.DrawText(e.Graphics, Text, Theme.FitFont(Text, ClientSize, TextSize, Bold), ForeColor, ClientRectangle, Align);
 }
 
+/// <summary>
+/// Quick percent buttons plus a manual entry box. The discount and the service charge both use it,
+/// so they always behave the same way.
+/// </summary>
+internal sealed class PercentRow
+{
+    private static readonly decimal[] Presets = [10, 15, 20];
+
+    private readonly NumericUpDown input = new() { DecimalPlaces = 1, Minimum = 0, Maximum = 100 };
+    private readonly (decimal Percent, FitButton Button)[] quick;
+
+    public FitLabel Caption { get; } = new() { TextSize = 16 };
+
+    /// <summary>Raised whenever the percentage changes, including while it is being typed.</summary>
+    public event Action? Changed;
+
+    public PercentRow()
+    {
+        quick = Presets.Select(percent => (percent, new FitButton($"{percent}%"))).ToArray();
+        input.TextChanged += (_, _) =>
+        {
+            foreach (var (percent, button) in quick)
+                button.Kind = Percent == percent ? ButtonKind.Selected : ButtonKind.Plain;
+            Changed?.Invoke();
+        };
+        // Tapping the selected percentage again switches it off.
+        foreach (var (percent, button) in quick)
+            button.Click += (_, _) => input.Value = Percent == percent ? 0 : percent;
+    }
+
+    // Read from the text, because reading Value while someone is typing would reformat the box.
+    public decimal Percent =>
+        decimal.TryParse(input.Text, out var percent) ? Math.Clamp(Math.Round(percent, 1), 0, 100) : 0;
+
+    public void Reset() => input.Value = 0;
+
+    /// <summary>The cells of the row, left to right, for <c>Form1.Columns</c>.</summary>
+    public (Control Control, int Width)[] Cells() =>
+    [
+        (Caption, 104),
+        .. quick.Select(item => ((Control)item.Button, 0)),
+        (new InputBox(input), 108),
+        (new FitLabel { Text = "%", TextSize = 18, Bold = true }, 30)
+    ];
+}
+
 /// <summary>A bordered frame that keeps a text or number field vertically centred.</summary>
 internal sealed class InputBox : Panel
 {
