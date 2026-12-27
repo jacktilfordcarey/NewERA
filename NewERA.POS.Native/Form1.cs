@@ -774,7 +774,7 @@ public partial class Form1 : Form
         {
             try
             {
-                foodReceipt.Print(secondPrinter, documentName + " Food", compact: false);
+                foodReceipt.Print(secondPrinter, documentName + " Food", compact: false, copies: 2);
             }
             catch (Exception ex)
             {

@@ -17,8 +17,8 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 - Service charge (10/15/20% or any percentage) added to the bill after the discount, food and drinks
 - Per-order price editing: tap an item's price in the current order to type a different price for that order only; the menu price is never changed
 - Menu item prices use the same touchscreen number pad as order price edits
-- Optional compact receipt printing on printer 1 for large orders; printer 2 keeps its normal size
-- Printer 2 prints a food-only order slip with no item prices or bill totals; drink-only orders are skipped
+- Optional compact receipt printing on printer 1 for large orders at 70% font scale
+- Printer 2 prints two copies of a food-only order slip with no item prices or bill totals; drink-only orders are skipped
 - End-of-day receipt (日结): the day's restaurant orders and takeaways, discounts, service charges and unpaid tables, printed on printer 1
 - Menu item, category, and price management
 - Local order and menu storage
@@ -27,7 +27,7 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 
 ## Tables
 
-Tap the table button on the order panel to open the table picker. Free tables are white; a table with an unpaid bill is red and shows the amount owed. Tapping a busy table lets you add another order, print one compact customer receipt combining all unpaid orders on that table, or mark it **paid**, which frees it. The customer receipt prints on printer 1. Takeaway orders never make a table busy.
+Tap the table button on the order panel to open the table picker. Free tables are white; a table with an unpaid bill is red and shows the amount owed. Tapping a busy table lets you add another order, print one compact customer receipt combining all unpaid orders on that table, or mark it **paid**, which frees it. The customer receipt prints on printer 1 at 70% font scale. Takeaway orders never make a table busy.
 
 ## Editing a price on an order
 

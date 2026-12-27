@@ -182,14 +182,21 @@ internal sealed class Receipt
         return receipt;
     }
 
-    public void Print(string printer, string documentName, bool compact = false)
+    public void Print(string printer, string documentName, bool compact = false, int copies = 1)
     {
+        if (copies < 1) throw new ArgumentOutOfRangeException(nameof(copies));
         this.compact = compact;
-        using var document = new PrintDocument { DocumentName = documentName };
-        document.PrinterSettings.PrinterName = printer;
-        document.BeginPrint += (_, _) => next = 0;
-        document.PrintPage += PrintPage;
-        document.Print();
+        for (var copy = 1; copy <= copies; copy++)
+        {
+            using var document = new PrintDocument
+            {
+                DocumentName = copies == 1 ? documentName : $"{documentName} {copy}"
+            };
+            document.PrinterSettings.PrinterName = printer;
+            document.BeginPrint += (_, _) => next = 0;
+            document.PrintPage += PrintPage;
+            document.Print();
+        }
     }
 
     private void Add(string text, Font? font = null, string right = "", StringAlignment align = StringAlignment.Near) =>
@@ -213,7 +220,7 @@ internal sealed class Receipt
         {
             var row = rows[next];
             using var compactFont = compact
-                ? new Font(row.Font.FontFamily, row.Font.Size * 0.8F, row.Font.Style, row.Font.Unit)
+                ? new Font(row.Font.FontFamily, row.Font.Size * 0.6F, row.Font.Style, row.Font.Unit)
                 : null;
             var font = compactFont ?? row.Font;
             var rightWidth = row.Right.Length == 0 ? 0 : g.MeasureString(row.Right, font).Width + 2;
