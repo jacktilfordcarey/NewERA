@@ -34,6 +34,8 @@ In the current order, tap an item's price to type a different price for that ord
 
 The discount is taken off the **food** total only. The service charge is then worked out on everything left to pay (food and drinks, after the discount). Food and drinks are told apart by menu category, so check that each item sits in the right category.
 
+Discount and service-charge amounts are rounded to the nearest £0.10; exact 5p ties round up.
+
 ## End of day
 
 The **End of day** button counts the orders placed today, shows a summary to confirm, and then prints it on printer 1. Orders placed after midnight count towards the next day.

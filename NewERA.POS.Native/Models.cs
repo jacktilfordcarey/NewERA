@@ -81,7 +81,7 @@ internal readonly record struct Bill(decimal Subtotal, decimal Food, decimal Dis
     }
 
     private static decimal Percent(decimal amount, decimal percent) =>
-        Math.Round(amount * percent / 100, 2, MidpointRounding.AwayFromZero);
+        Math.Round(amount * percent / 10m, MidpointRounding.AwayFromZero) / 10m;
 }
 
 internal static class Categories
