@@ -11,13 +11,23 @@ internal sealed class Receipt
     private static readonly Font Item = new("Microsoft YaHei", 15, FontStyle.Bold);
     private static readonly Font Title = new("Microsoft YaHei", 17, FontStyle.Bold);
 
+    private const string CompanyName = "NEWERA Brighton Ltd";
+    private const string VatNumber = "246648184";
+
     private readonly List<Row> rows = [];
     private int next;
+
+    /// <summary>The company name and VAT number at the top of every receipt.</summary>
+    private void AddLetterhead()
+    {
+        Add(CompanyName, Title, align: StringAlignment.Center);
+        Add($"VAT No. / 增值税号: {VatNumber}", align: StringAlignment.Center);
+    }
 
     public static Receipt ForOrder(SavedOrder order)
     {
         var receipt = new Receipt();
-        receipt.Add("NEWERA POS", Title, align: StringAlignment.Center);
+        receipt.AddLetterhead();
         receipt.Add($"Order / 订单 #{order.Id}", Title);
         receipt.Add(order.CreatedAt.ToString("yyyy-MM-dd HH:mm"));
         receipt.Add(order.OrderType == "Takeaway" ? "外卖 / Takeaway" : "堂食 / Restaurant");
@@ -57,7 +67,7 @@ internal sealed class Receipt
     public static Receipt ForEndOfDay(EndOfDay day)
     {
         var receipt = new Receipt();
-        receipt.Add("NEWERA POS", Title, align: StringAlignment.Center);
+        receipt.AddLetterhead();
         receipt.Add("End of day / 日结", Title, align: StringAlignment.Center);
         receipt.Add(day.Date.ToString("yyyy-MM-dd"), Item, align: StringAlignment.Center);
         receipt.Add("Printed / 打印: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm"));

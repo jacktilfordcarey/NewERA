@@ -1,1924 +1,1924 @@
 {
   "Categories": [
-    "午餐套餐",
-    "鱼",
-    "猪肉",
-    "牛羊",
-    "鸡鸭",
-    "干锅",
-    "家常",
-    "凉菜",
-    "海鲜",
-    "青菜",
-    "甜品",
-    "主食",
-    "家常小炒",
-    "汤",
-    "牛",
-    "日式豆腐",
-    "火锅",
+    "\u5348\u9910\u5957\u9910",
+    "\u9C7C",
+    "\u732A\u8089",
+    "\u725B\u7F8A",
+    "\u9E21\u9E2D",
+    "\u5E72\u9505",
+    "\u5BB6\u5E38",
+    "\u51C9\u83DC",
+    "\u6D77\u9C9C",
+    "\u9752\u83DC",
+    "\u751C\u54C1",
+    "\u4E3B\u98DF",
+    "\u5BB6\u5E38\u5C0F\u7092",
+    "\u6C64",
+    "\u725B",
+    "\u65E5\u5F0F\u8C46\u8150",
+    "\u706B\u9505",
     "White Wines",
-    "头盘",
-    "鸡",
-    "炒面 (Fried Noodles",
-    "新菜",
-    "套餐",
-    "加 (Add-ons",
-    "免 (Exclusions",
-    "鲜鱿",
-    "汤（大）",
-    "瓶装啤酒",
-    "香槟/气泡酒",
-    "红葡萄酒",
-    "桃红葡萄酒",
-    "软饮料",
-    "烈酒",
-    "茶/咖啡",
-    "白葡萄酒",
-    "调饮"
+    "\u5934\u76D8",
+    "\u9E21",
+    "\u7092\u9762 (Fried Noodles",
+    "\u65B0\u83DC",
+    "\u5957\u9910",
+    "\u52A0 (Add-ons",
+    "\u514D (Exclusions",
+    "\u9C9C\u9C7F",
+    "\u6C64\uFF08\u5927\uFF09",
+    "\u74F6\u88C5\u5564\u9152",
+    "\u9999\u69DF/\u6C14\u6CE1\u9152",
+    "\u7EA2\u8461\u8404\u9152",
+    "\u6843\u7EA2\u8461\u8404\u9152",
+    "\u8F6F\u996E\u6599",
+    "\u70C8\u9152",
+    "\u8336/\u5496\u5561",
+    "\u767D\u8461\u8404\u9152",
+    "\u8C03\u996E"
   ],
   "Items": [
     {
       "Code": "9",
       "NameEn": "Spicy Braised and Fried Hairtail",
-      "NameZh": "麻辣香炸炖带鱼",
-      "Category": "鱼",
+      "NameZh": "\u9EBB\u8FA3\u9999\u70B8\u7096\u5E26\u9C7C",
+      "Category": "\u9C7C",
       "Price": 16.9
     },
     {
       "Code": "2",
       "NameEn": "Squirrel-Shaped Fish",
-      "NameZh": "松鼠鱼",
-      "Category": "鱼",
+      "NameZh": "\u677E\u9F20\u9C7C",
+      "Category": "\u9C7C",
       "Price": 28.9
     },
     {
       "Code": "11",
       "NameEn": "Fish Slices with Chopped Chili",
-      "NameZh": "剁椒鱼片",
-      "Category": "鱼",
+      "NameZh": "\u5241\u6912\u9C7C\u7247",
+      "Category": "\u9C7C",
       "Price": 16.9
     },
     {
       "Code": "3",
       "NameEn": "Sweet and Sour Fish",
-      "NameZh": "糖醋鱼块",
-      "Category": "鱼",
+      "NameZh": "\u7CD6\u918B\u9C7C\u5757",
+      "Category": "\u9C7C",
       "Price": 16.9
     },
     {
       "Code": "4",
       "NameEn": "Twice-Cooked Fish Slices",
-      "NameZh": "回锅鱼片",
-      "Category": "鱼",
+      "NameZh": "\u56DE\u9505\u9C7C\u7247",
+      "Category": "\u9C7C",
       "Price": 16.9
     },
     {
       "Code": "5",
       "NameEn": "Steamed Sea Bass",
-      "NameZh": "清蒸鲈鱼",
-      "Category": "鱼",
+      "NameZh": "\u6E05\u84B8\u9C88\u9C7C",
+      "Category": "\u9C7C",
       "Price": 26.9
     },
     {
       "Code": "6",
       "NameEn": "Chongqing Grilled Fish",
-      "NameZh": "重庆烤鱼",
-      "Category": "鱼",
+      "NameZh": "\u91CD\u5E86\u70E4\u9C7C",
+      "Category": "\u9C7C",
       "Price": 32.9
     },
     {
       "Code": "7",
       "NameEn": "Braised hairtail",
-      "NameZh": "红烧带鱼",
-      "Category": "鱼",
+      "NameZh": "\u7EA2\u70E7\u5E26\u9C7C",
+      "Category": "\u9C7C",
       "Price": 14.9
     },
     {
       "Code": "8",
       "NameEn": "Pickled Cabbage Fish",
-      "NameZh": "酸菜鱼",
-      "Category": "鱼",
+      "NameZh": "\u9178\u83DC\u9C7C",
+      "Category": "\u9C7C",
       "Price": 19.9
     },
     {
       "Code": "6a",
-      "NameEn": "重庆烤fish +菜",
-      "NameZh": "重庆烤鱼+菜",
-      "Category": "鱼",
+      "NameEn": "\u91CD\u5E86\u70E4fish \u002B\u83DC",
+      "NameZh": "\u91CD\u5E86\u70E4\u9C7C\u002B\u83DC",
+      "Category": "\u9C7C",
       "Price": 0
     },
     {
       "Code": "7a",
       "NameEn": "Pan-Fried Hairtail",
-      "NameZh": "干煎带鱼",
-      "Category": "鱼",
+      "NameZh": "\u5E72\u714E\u5E26\u9C7C",
+      "Category": "\u9C7C",
       "Price": 0
     },
     {
       "Code": "x10",
       "NameEn": "Poached Fish in Chili Oil",
-      "NameZh": "水煮鱼",
-      "Category": "鱼",
+      "NameZh": "\u6C34\u716E\u9C7C",
+      "Category": "\u9C7C",
       "Price": 18.9
     },
     {
       "Code": "11a",
       "NameEn": "Cabbage Lettuce with Fermented Black Bean and Dace",
-      "NameZh": "豆豉鲮鱼油麦菜",
-      "Category": "鱼",
+      "NameZh": "\u8C46\u8C49\u9CAE\u9C7C\u6CB9\u9EA6\u83DC",
+      "Category": "\u9C7C",
       "Price": 0
     },
     {
       "Code": "n01",
       "NameEn": "Cabbage Lettuce with Fermented Black Bean and Dace",
-      "NameZh": "豆豉鲮鱼油麦菜",
-      "Category": "鱼",
+      "NameZh": "\u8C46\u8C49\u9CAE\u9C7C\u6CB9\u9EA6\u83DC",
+      "Category": "\u9C7C",
       "Price": 0
     },
     {
       "Code": "x44",
       "NameEn": "Crispy sand-style spare ribs",
-      "NameZh": "风沙排骨",
-      "Category": "猪肉",
+      "NameZh": "\u98CE\u6C99\u6392\u9AA8",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "x28",
       "NameEn": "Shredded Pork with Garlic Sauce",
-      "NameZh": "鱼香肉丝",
-      "Category": "猪肉",
+      "NameZh": "\u9C7C\u9999\u8089\u4E1D",
+      "Category": "\u732A\u8089",
       "Price": 13.9
     },
     {
       "Code": "x29",
       "NameEn": "Braised Pork with Potatoes",
-      "NameZh": "红烧肉土豆",
-      "Category": "猪肉",
+      "NameZh": "\u7EA2\u70E7\u8089\u571F\u8C46",
+      "Category": "\u732A\u8089",
       "Price": 13.9
     },
     {
       "Code": "x37",
-      "NameEn": "五花肉冻tofu 白菜",
-      "NameZh": "五花肉冻豆腐白菜",
-      "Category": "猪肉",
+      "NameEn": "\u4E94\u82B1\u8089\u51BBtofu \u767D\u83DC",
+      "NameZh": "\u4E94\u82B1\u8089\u51BB\u8C46\u8150\u767D\u83DC",
+      "Category": "\u732A\u8089",
       "Price": 14.9
     },
     {
       "Code": "10",
       "NameEn": "Shredded Pork with Garlic Sauce",
-      "NameZh": "鱼香肉丝",
-      "Category": "猪肉",
+      "NameZh": "\u9C7C\u9999\u8089\u4E1D",
+      "Category": "\u732A\u8089",
       "Price": 13.9
     },
     {
       "Code": "14",
       "NameEn": "Hunan Stir-Fried Pork",
-      "NameZh": "湖南小炒肉",
-      "Category": "猪肉",
+      "NameZh": "\u6E56\u5357\u5C0F\u7092\u8089",
+      "Category": "\u732A\u8089",
       "Price": 14.9
     },
     {
       "Code": "15",
       "NameEn": "Sweet and Sour Crispy Pork",
-      "NameZh": "锅包肉",
-      "Category": "猪肉",
+      "NameZh": "\u9505\u5305\u8089",
+      "Category": "\u732A\u8089",
       "Price": 18.9
     },
     {
       "Code": "16",
       "NameEn": "Stir-Fried Pork Tenderloin",
-      "NameZh": "溜肉段",
-      "Category": "猪肉",
+      "NameZh": "\u6E9C\u8089\u6BB5",
+      "Category": "\u732A\u8089",
       "Price": 13.9
     },
     {
       "Code": "17",
       "NameEn": "Beijing sauce shredded pork",
-      "NameZh": "京酱肉丝",
-      "Category": "猪肉",
+      "NameZh": "\u4EAC\u9171\u8089\u4E1D",
+      "Category": "\u732A\u8089",
       "Price": 14.9
     },
     {
       "Code": "18",
       "NameEn": "Coriander-fried shredded tripe",
-      "NameZh": "芫爆肚丝",
-      "Category": "猪肉",
+      "NameZh": "\u82AB\u7206\u809A\u4E1D",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "19",
-      "NameEn": "溜pork intestine",
-      "NameZh": "溜肥肠",
-      "Category": "猪肉",
+      "NameEn": "\u6E9Cpork intestine",
+      "NameZh": "\u6E9C\u80A5\u80A0",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "20",
-      "NameEn": "溜pork liver",
-      "NameZh": "溜肝尖",
-      "Category": "猪肉",
+      "NameEn": "\u6E9Cpork liver",
+      "NameZh": "\u6E9C\u809D\u5C16",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "21",
-      "NameEn": "干煸pork intestine",
-      "NameZh": "干煸肥肠",
-      "Category": "猪肉",
+      "NameEn": "\u5E72\u7178pork intestine",
+      "NameZh": "\u5E72\u7178\u80A5\u80A0",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "22",
       "NameEn": "Maoxuewang Spicy Hot Pot",
-      "NameZh": "毛血旺",
-      "Category": "猪肉",
+      "NameZh": "\u6BDB\u8840\u65FA",
+      "Category": "\u732A\u8089",
       "Price": 18.9
     },
     {
       "Code": "22b",
       "NameEn": "Braised Spare Ribs",
-      "NameZh": "红烧排骨",
-      "Category": "猪肉",
+      "NameZh": "\u7EA2\u70E7\u6392\u9AA8",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "23c",
-      "NameEn": "Pickled cabbage 汆pork belly",
-      "NameZh": "酸菜汆白肉",
-      "Category": "猪肉",
+      "NameEn": "Pickled cabbage \u6C46pork belly",
+      "NameZh": "\u9178\u83DC\u6C46\u767D\u8089",
+      "Category": "\u732A\u8089",
       "Price": 15.9
     },
     {
       "Code": "23d",
-      "NameEn": "Pickled cabbage 炖spare ribs",
-      "NameZh": "酸菜炖排骨",
-      "Category": "猪肉",
+      "NameEn": "Pickled cabbage \u7096spare ribs",
+      "NameZh": "\u9178\u83DC\u7096\u6392\u9AA8",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "9c",
-      "NameEn": "青椒stir-fried shredded pork",
-      "NameZh": "青椒炒肉丝",
-      "Category": "猪肉",
+      "NameEn": "\u9752\u6912stir-fried shredded pork",
+      "NameZh": "\u9752\u6912\u7092\u8089\u4E1D",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "19h",
-      "NameEn": "Cumin spare ribs +bitter melon",
-      "NameZh": "孜然排骨+苦瓜",
-      "Category": "猪肉",
+      "NameEn": "Cumin spare ribs \u002Bbitter melon",
+      "NameZh": "\u5B5C\u7136\u6392\u9AA8\u002B\u82E6\u74DC",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "19w",
       "NameEn": "Cumin spare ribs",
-      "NameZh": "孜然排骨",
-      "Category": "猪肉",
+      "NameZh": "\u5B5C\u7136\u6392\u9AA8",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "19u",
-      "NameEn": "Pickled cabbage stir-fried 肉",
-      "NameZh": "酸菜炒肉",
-      "Category": "猪肉",
+      "NameEn": "Pickled cabbage stir-fried \u8089",
+      "NameZh": "\u9178\u83DC\u7092\u8089",
+      "Category": "\u732A\u8089",
       "Price": 13.9
     },
     {
       "Code": "19p",
-      "NameEn": "肉stir-fried 干tofu",
-      "NameZh": "肉炒干豆腐",
-      "Category": "猪肉",
+      "NameEn": "\u8089stir-fried \u5E72tofu",
+      "NameZh": "\u8089\u7092\u5E72\u8C46\u8150",
+      "Category": "\u732A\u8089",
       "Price": 13.9
     },
     {
       "Code": "x51",
       "NameEn": "Braised pork trotter",
-      "NameZh": "红烧猪蹄",
-      "Category": "猪肉",
+      "NameZh": "\u7EA2\u70E7\u732A\u8E44",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "x52",
       "NameEn": "Spicy pork trotter",
-      "NameZh": "麻辣猪蹄",
-      "Category": "猪肉",
+      "NameZh": "\u9EBB\u8FA3\u732A\u8E44",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "x46",
       "NameEn": "Spicy spare ribs",
-      "NameZh": "香辣排骨",
-      "Category": "猪肉",
-      "Price": 0
+      "NameZh": "\u9999\u8FA3\u6392\u9AA8",
+      "Category": "\u732A\u8089",
+      "Price": 15.90
     },
     {
       "Code": "x47",
-      "NameEn": "Spare ribs 烧potato",
-      "NameZh": "排骨烧土豆",
-      "Category": "猪肉",
+      "NameEn": "Spare ribs \u70E7potato",
+      "NameZh": "\u6392\u9AA8\u70E7\u571F\u8C46",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "x32",
-      "NameEn": "Spicy 肘子",
-      "NameZh": "香辣肘子",
-      "Category": "猪肉",
+      "NameEn": "Spicy \u8098\u5B50",
+      "NameZh": "\u9999\u8FA3\u8098\u5B50",
+      "Category": "\u732A\u8089",
       "Price": 18.9
     },
     {
       "Code": "x39",
-      "NameEn": "Guobaorou Sweet and Sour Pork段",
-      "NameZh": "锅包肉段",
-      "Category": "猪肉",
+      "NameEn": "Guobaorou Sweet and Sour Pork\u6BB5",
+      "NameZh": "\u9505\u5305\u8089\u6BB5",
+      "Category": "\u732A\u8089",
       "Price": 14.9
     },
     {
       "Code": "23m",
       "NameEn": "Twice-cooked pork head meat",
-      "NameZh": "回锅猪头肉",
-      "Category": "猪肉",
+      "NameZh": "\u56DE\u9505\u732A\u5934\u8089",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "x48",
-      "NameEn": "Spare ribs 烧green beans",
-      "NameZh": "排骨烧四季豆",
-      "Category": "猪肉",
+      "NameEn": "Spare ribs \u70E7green beans",
+      "NameZh": "\u6392\u9AA8\u70E7\u56DB\u5B63\u8C46",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "np01",
-      "NameEn": "Braised meatballs 子",
-      "NameZh": "红烧肉丸子",
-      "Category": "猪肉",
+      "NameEn": "Braised meatballs \u5B50",
+      "NameZh": "\u7EA2\u70E7\u8089\u4E38\u5B50",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "x30",
       "NameEn": "Sweet and sour pork",
-      "NameZh": "香波古老肉",
-      "Category": "猪肉",
+      "NameZh": "\u9999\u6CE2\u53E4\u8001\u8089",
+      "Category": "\u732A\u8089",
       "Price": 12.9
     },
     {
       "Code": "x23",
       "NameEn": "Twice-Cooked Pork",
-      "NameZh": "回锅肉",
-      "Category": "猪肉",
+      "NameZh": "\u56DE\u9505\u8089",
+      "Category": "\u732A\u8089",
       "Price": 13.9
     },
     {
       "Code": "x33",
-      "NameEn": "Braised 肘子",
-      "NameZh": "红烧肘子",
-      "Category": "猪肉",
+      "NameEn": "Braised \u8098\u5B50",
+      "NameZh": "\u7EA2\u70E7\u8098\u5B50",
+      "Category": "\u732A\u8089",
       "Price": 18.9
     },
     {
       "Code": "np02",
-      "NameEn": "Salt and pepper meatballs 子",
-      "NameZh": "椒盐肉丸子",
-      "Category": "猪肉",
+      "NameEn": "Salt and pepper meatballs \u5B50",
+      "NameZh": "\u6912\u76D0\u8089\u4E38\u5B50",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "x25a",
       "NameEn": "Braised braised pork meatballs",
-      "NameZh": "红烧狮子头",
-      "Category": "猪肉",
+      "NameZh": "\u7EA2\u70E7\u72EE\u5B50\u5934",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "x48a",
       "NameEn": "Sweet and Sour Spare Ribs",
-      "NameZh": "糖醋排骨",
-      "Category": "猪肉",
+      "NameZh": "\u7CD6\u918B\u6392\u9AA8",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "n02",
       "NameEn": "Braised braised pork meatballs",
-      "NameZh": "红烧狮子头",
-      "Category": "猪肉",
+      "NameZh": "\u7EA2\u70E7\u72EE\u5B50\u5934",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "n03",
-      "NameEn": "Salt and pepper pork 丸",
-      "NameZh": "椒盐猪肉丸",
-      "Category": "猪肉",
+      "NameEn": "Salt and pepper pork \u4E38",
+      "NameZh": "\u6912\u76D0\u732A\u8089\u4E38",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "n04",
       "NameEn": "Small meatball",
       "NameZh": "small meatball",
-      "Category": "猪肉",
+      "Category": "\u732A\u8089",
       "Price": 0
     },
     {
       "Code": "x57",
       "NameEn": "Braised Beef with Potatoes",
-      "NameZh": "土豆烧牛腩",
-      "Category": "牛羊",
+      "NameZh": "\u571F\u8C46\u70E7\u725B\u8169",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "24",
       "NameEn": "Sizzling plate beef fillet",
-      "NameZh": "铁板牛柳",
-      "Category": "牛羊",
+      "NameZh": "\u94C1\u677F\u725B\u67F3",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "25",
       "NameEn": "Enoki mushroom sliced beef",
-      "NameZh": "金针菇肥牛",
-      "Category": "牛羊",
+      "NameZh": "\u91D1\u9488\u83C7\u80A5\u725B",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "26",
       "NameEn": "Enoki mushroom sliced lamb",
-      "NameZh": "金针菇肥羊",
-      "Category": "牛羊",
+      "NameZh": "\u91D1\u9488\u83C7\u80A5\u7F8A",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "27",
-      "NameEn": "塞外small 嫩羊",
-      "NameZh": "塞外小嫩羊",
-      "Category": "牛羊",
+      "NameEn": "\u585E\u5916small \u5AE9\u7F8A",
+      "NameZh": "\u585E\u5916\u5C0F\u5AE9\u7F8A",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "23a",
-      "NameEn": "水boiled beef",
-      "NameZh": "水煮牛肉",
-      "Category": "牛羊",
+      "NameEn": "\u6C34boiled beef",
+      "NameZh": "\u6C34\u716E\u725B\u8089",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "27b",
-      "NameEn": "Crispy sand-style 羊排",
-      "NameZh": "风沙羊排",
-      "Category": "牛羊",
+      "NameEn": "Crispy sand-style \u7F8A\u6392",
+      "NameZh": "\u98CE\u6C99\u7F8A\u6392",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "23b",
       "NameEn": "Braised beef tendon",
-      "NameZh": "红烧牛蹄筋",
-      "Category": "牛羊",
+      "NameZh": "\u7EA2\u70E7\u725B\u8E44\u7B4B",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "23E",
       "NameEn": "Spicy beef tendon",
-      "NameZh": "香辣牛蹄筋",
-      "Category": "牛羊",
+      "NameZh": "\u9999\u8FA3\u725B\u8E44\u7B4B",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "x61",
       "NameEn": "Cumin beef",
-      "NameZh": "孜然牛肉",
-      "Category": "牛羊",
+      "NameZh": "\u5B5C\u7136\u725B\u8089",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "x60",
-      "NameEn": "蒜香beef",
-      "NameZh": "蒜香牛肉",
-      "Category": "牛羊",
+      "NameEn": "\u849C\u9999beef",
+      "NameZh": "\u849C\u9999\u725B\u8089",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "x58",
       "NameEn": "Sichuan tofu beef brisket",
-      "NameZh": "川味豆腐牛腩",
-      "Category": "牛羊",
+      "NameZh": "\u5DDD\u5473\u8C46\u8150\u725B\u8169",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "27c",
       "NameEn": "Spicy lamb spine",
-      "NameZh": "麻辣羊蝎子",
-      "Category": "牛羊",
+      "NameZh": "\u9EBB\u8FA3\u7F8A\u874E\u5B50",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "61k",
-      "NameEn": "Tomato 炖beef brisket",
-      "NameZh": "番茄炖牛腩",
-      "Category": "牛羊",
+      "NameEn": "Tomato \u7096beef brisket",
+      "NameZh": "\u756A\u8304\u7096\u725B\u8169",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "23y",
-      "NameEn": "酸soup sliced beef",
-      "NameZh": "酸汤肥牛",
-      "Category": "牛羊",
+      "NameEn": "\u9178soup sliced beef",
+      "NameZh": "\u9178\u6C64\u80A5\u725B",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "27d",
       "NameEn": "Braised lamb spine",
-      "NameZh": "红烧羊蝎子",
-      "Category": "牛羊",
+      "NameZh": "\u7EA2\u70E7\u7F8A\u874E\u5B50",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "9-1",
-      "NameEn": "葱爆lamb",
-      "NameZh": "葱爆羊肉",
-      "Category": "牛羊",
+      "NameEn": "\u8471\u7206lamb",
+      "NameZh": "\u8471\u7206\u7F8A\u8089",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "27e",
       "NameEn": "Cumin lamb spine",
-      "NameZh": "孜然羊蝎子",
-      "Category": "牛羊",
+      "NameZh": "\u5B5C\u7136\u7F8A\u874E\u5B50",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "9-2",
       "NameEn": "Cumin lamb",
-      "NameZh": "孜然羊肉",
-      "Category": "牛羊",
+      "NameZh": "\u5B5C\u7136\u7F8A\u8089",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "9-3",
       "NameEn": "Spicy small stir-fried lamb",
-      "NameZh": "香辣小炒羊肉",
-      "Category": "牛羊",
+      "NameZh": "\u9999\u8FA3\u5C0F\u7092\u7F8A\u8089",
+      "Category": "\u725B\u7F8A",
       "Price": 0
     },
     {
       "Code": "28",
       "NameEn": "Three-Cup Chicken",
-      "NameZh": "三杯鸡",
-      "Category": "鸡鸭",
+      "NameZh": "\u4E09\u676F\u9E21",
+      "Category": "\u9E21\u9E2D",
       "Price": 0
     },
     {
       "Code": "29",
       "NameEn": "Kung Pao Chicken",
-      "NameZh": "宫保鸡丁",
-      "Category": "鸡鸭",
+      "NameZh": "\u5BAB\u4FDD\u9E21\u4E01",
+      "Category": "\u9E21\u9E2D",
       "Price": 0
     },
     {
       "Code": "30",
       "NameEn": "Braising sauce duck tongue",
-      "NameZh": "烧汁鸭舌",
-      "Category": "鸡鸭",
+      "NameZh": "\u70E7\u6C41\u9E2D\u820C",
+      "Category": "\u9E21\u9E2D",
       "Price": 0
     },
     {
       "Code": "31",
       "NameEn": "Dry-Fried Spicy Chicken",
-      "NameZh": "辣子鸡",
-      "Category": "鸡鸭",
+      "NameZh": "\u8FA3\u5B50\u9E21",
+      "Category": "\u9E21\u9E2D",
       "Price": 0
     },
     {
       "Code": "32",
-      "NameEn": "Sichuan small 煎鸡",
-      "NameZh": "四川小煎鸡",
-      "Category": "鸡鸭",
+      "NameEn": "Sichuan small \u714E\u9E21",
+      "NameZh": "\u56DB\u5DDD\u5C0F\u714E\u9E21",
+      "Category": "\u9E21\u9E2D",
       "Price": 0
     },
     {
       "Code": "33",
       "NameEn": "Pickled wild chili stir-fried chicken gizzard",
-      "NameZh": "野山椒炒鸡胗",
-      "Category": "鸡鸭",
+      "NameZh": "\u91CE\u5C71\u6912\u7092\u9E21\u80D7",
+      "Category": "\u9E21\u9E2D",
       "Price": 0
     },
     {
       "Code": "28a",
       "NameEn": "Chicken stir-fried broccoli",
-      "NameZh": "鸡肉炒西兰花",
-      "Category": "鸡鸭",
+      "NameZh": "\u9E21\u8089\u7092\u897F\u5170\u82B1",
+      "Category": "\u9E21\u9E2D",
       "Price": 0
     },
     {
-      "Code": "中餐",
-      "NameEn": "香波sweet and sour chicken",
-      "NameZh": "香波古老鸡",
-      "Category": "鸡鸭",
+      "Code": "\u4E2D\u9910",
+      "NameEn": "\u9999\u6CE2sweet and sour chicken",
+      "NameZh": "\u9999\u6CE2\u53E4\u8001\u9E21",
+      "Category": "\u9E21\u9E2D",
       "Price": 0
     },
     {
       "Code": "9-10",
-      "NameEn": "Farmhouse small stir-fried 鸡",
-      "NameZh": "农家小炒鸡",
-      "Category": "鸡鸭",
+      "NameEn": "Farmhouse small stir-fried \u9E21",
+      "NameZh": "\u519C\u5BB6\u5C0F\u7092\u9E21",
+      "Category": "\u9E21\u9E2D",
       "Price": 0
     },
     {
       "Code": "9-11",
       "NameEn": "Dry pot spicy duck tongue",
-      "NameZh": "干锅麻辣鸭舌",
-      "Category": "鸡鸭",
+      "NameZh": "\u5E72\u9505\u9EBB\u8FA3\u9E2D\u820C",
+      "Category": "\u9E21\u9E2D",
       "Price": 0
     },
     {
       "Code": "xm",
       "NameEn": "Sichuan Spicy Hot Pot",
-      "NameZh": "麻辣香锅",
-      "Category": "干锅",
+      "NameZh": "\u9EBB\u8FA3\u9999\u9505",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
       "Code": "35",
-      "NameEn": "Dry pot potato 片",
-      "NameZh": "干锅土豆片",
-      "Category": "干锅",
+      "NameEn": "Dry pot potato \u7247",
+      "NameZh": "\u5E72\u9505\u571F\u8C46\u7247",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
       "Code": "36",
       "NameEn": "Dry pot pork intestine",
-      "NameZh": "干锅肥肠",
-      "Category": "干锅",
+      "NameZh": "\u5E72\u9505\u80A5\u80A0",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
       "Code": "37",
-      "NameEn": "Dry pot 菜花",
-      "NameZh": "干锅菜花",
-      "Category": "干锅",
+      "NameEn": "Dry pot \u83DC\u82B1",
+      "NameZh": "\u5E72\u9505\u83DC\u82B1",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
       "Code": "34a",
-      "NameEn": "Dry pot 包菜",
-      "NameZh": "干锅包菜",
-      "Category": "干锅",
+      "NameEn": "Dry pot \u5305\u83DC",
+      "NameZh": "\u5E72\u9505\u5305\u83DC",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
       "Code": "x81",
       "NameEn": "Dry pot king prawns",
-      "NameZh": "干锅大虾",
-      "Category": "干锅",
+      "NameZh": "\u5E72\u9505\u5927\u867E",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
       "Code": "x82",
-      "NameEn": "Dry pot 藕片",
-      "NameZh": "干锅藕片",
-      "Category": "干锅",
+      "NameEn": "Dry pot \u85D5\u7247",
+      "NameZh": "\u5E72\u9505\u85D5\u7247",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
-      "Code": "免肉",
-      "NameEn": "Dry pot 藕片",
-      "NameZh": "干锅藕片",
-      "Category": "干锅",
+      "Code": "\u514D\u8089",
+      "NameEn": "Dry pot \u85D5\u7247",
+      "NameZh": "\u5E72\u9505\u85D5\u7247",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
       "Code": "169",
       "NameEn": "Dry pot beef offal",
-      "NameZh": "干锅牛杂",
-      "Category": "干锅",
+      "NameZh": "\u5E72\u9505\u725B\u6742",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
       "Code": "170",
       "NameEn": "Dry pot lamb spine",
-      "NameZh": "干锅羊蝎子",
-      "Category": "干锅",
+      "NameZh": "\u5E72\u9505\u7F8A\u874E\u5B50",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
       "Code": "171",
       "NameEn": "Dry pot spicy duck tongue",
-      "NameZh": "干锅麻辣鸭舌",
-      "Category": "干锅",
+      "NameZh": "\u5E72\u9505\u9EBB\u8FA3\u9E2D\u820C",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
       "Code": "172",
-      "NameEn": "Dry pot hand-torn 鸡",
-      "NameZh": "干锅手撕鸡",
-      "Category": "干锅",
+      "NameEn": "Dry pot hand-torn \u9E21",
+      "NameZh": "\u5E72\u9505\u624B\u6495\u9E21",
+      "Category": "\u5E72\u9505",
       "Price": 0
     },
     {
       "Code": "38",
-      "NameEn": "地three delicacies",
-      "NameZh": "地三鲜",
-      "Category": "家常",
+      "NameEn": "\u5730three delicacies",
+      "NameZh": "\u5730\u4E09\u9C9C",
+      "Category": "\u5BB6\u5E38",
       "Price": 0
     },
     {
       "Code": "40",
-      "NameEn": "干煸green beans",
-      "NameZh": "干煸四季豆",
-      "Category": "家常",
+      "NameEn": "\u5E72\u7178green beans",
+      "NameZh": "\u5E72\u7178\u56DB\u5B63\u8C46",
+      "Category": "\u5BB6\u5E38",
       "Price": 0
     },
     {
       "Code": "41",
-      "NameEn": "Bitter melon 煎蛋",
-      "NameZh": "苦瓜煎蛋",
-      "Category": "家常",
+      "NameEn": "Bitter melon \u714E\u86CB",
+      "NameZh": "\u82E6\u74DC\u714E\u86CB",
+      "Category": "\u5BB6\u5E38",
       "Price": 0
     },
     {
       "Code": "42",
       "NameEn": "Stir-fried bitter melon",
-      "NameZh": "清炒苦瓜",
-      "Category": "家常",
+      "NameZh": "\u6E05\u7092\u82E6\u74DC",
+      "Category": "\u5BB6\u5E38",
       "Price": 0
     },
     {
       "Code": "43",
       "NameEn": "Mapo Tofu",
-      "NameZh": "麻婆豆腐",
-      "Category": "家常",
+      "NameZh": "\u9EBB\u5A46\u8C46\u8150",
+      "Category": "\u5BB6\u5E38",
       "Price": 13.9
     },
     {
-      "Code": "免肉",
-      "NameEn": "Stir-fried 干tofu",
-      "NameZh": "炒干豆腐",
-      "Category": "家常",
+      "Code": "\u514D\u8089",
+      "NameEn": "Stir-fried \u5E72tofu",
+      "NameZh": "\u7092\u5E72\u8C46\u8150",
+      "Category": "\u5BB6\u5E38",
       "Price": 0
     },
     {
       "Code": "47",
-      "NameEn": "Stir-fried hand-torn 莲白",
-      "NameZh": "炒手撕莲白",
-      "Category": "家常",
+      "NameEn": "Stir-fried hand-torn \u83B2\u767D",
+      "NameZh": "\u7092\u624B\u6495\u83B2\u767D",
+      "Category": "\u5BB6\u5E38",
       "Price": 11.9
     },
     {
       "Code": "43a",
       "NameEn": "Minced pork tofu",
-      "NameZh": "肉末豆腐",
-      "Category": "家常",
+      "NameZh": "\u8089\u672B\u8C46\u8150",
+      "Category": "\u5BB6\u5E38",
       "Price": 13.9
     },
     {
       "Code": "39",
-      "NameEn": "烧aubergine",
-      "NameZh": "烧茄子",
-      "Category": "家常",
+      "NameEn": "\u70E7aubergine",
+      "NameZh": "\u70E7\u8304\u5B50",
+      "Category": "\u5BB6\u5E38",
       "Price": 0
     },
     {
       "Code": "x31",
-      "NameEn": "肉stir-fried 干tofu",
-      "NameZh": "肉炒干豆腐",
-      "Category": "家常",
+      "NameEn": "\u8089stir-fried \u5E72tofu",
+      "NameZh": "\u8089\u7092\u5E72\u8C46\u8150",
+      "Category": "\u5BB6\u5E38",
       "Price": 13.9
     },
     {
       "Code": "x98a",
-      "NameEn": "Braised 茄条",
-      "NameZh": "酱扒茄条",
-      "Category": "家常",
+      "NameEn": "Braised \u8304\u6761",
+      "NameZh": "\u9171\u6252\u8304\u6761",
+      "Category": "\u5BB6\u5E38",
       "Price": 0
     },
     {
       "Code": "x100",
-      "NameEn": "老干妈green beans",
-      "NameZh": "老干妈四季豆",
-      "Category": "家常",
+      "NameEn": "\u8001\u5E72\u5988green beans",
+      "NameZh": "\u8001\u5E72\u5988\u56DB\u5B63\u8C46",
+      "Category": "\u5BB6\u5E38",
       "Price": 0
     },
     {
       "Code": "58",
       "NameEn": "Poached Chicken in Spicy Sauce",
-      "NameZh": "口水鸡",
-      "Category": "凉菜",
+      "NameZh": "\u53E3\u6C34\u9E21",
+      "Category": "\u51C9\u83DC",
       "Price": 12.9
     },
     {
       "Code": "59",
-      "NameEn": "芥姜肺片",
-      "NameZh": "芥姜肺片",
-      "Category": "凉菜",
+      "NameEn": "\u82A5\u59DC\u80BA\u7247",
+      "NameZh": "\u82A5\u59DC\u80BA\u7247",
+      "Category": "\u51C9\u83DC",
       "Price": 12.9
     },
     {
       "Code": "60",
       "NameEn": "Shredded Five-Spice Beef",
-      "NameZh": "手撕五香牛肉",
-      "Category": "凉菜",
+      "NameZh": "\u624B\u6495\u4E94\u9999\u725B\u8089",
+      "Category": "\u51C9\u83DC",
       "Price": 12.9
     },
     {
       "Code": "61",
       "NameEn": "Refreshing Beef Salad",
-      "NameZh": "爽口牛肉",
-      "Category": "凉菜",
+      "NameZh": "\u723D\u53E3\u725B\u8089",
+      "Category": "\u51C9\u83DC",
       "Price": 12.9
     },
     {
       "Code": "63",
-      "NameEn": "Scallion oil 干tofu 丝",
-      "NameZh": "葱油干豆腐丝",
-      "Category": "凉菜",
+      "NameEn": "Scallion oil \u5E72tofu \u4E1D",
+      "NameZh": "\u8471\u6CB9\u5E72\u8C46\u8150\u4E1D",
+      "Category": "\u51C9\u83DC",
       "Price": 11.9
     },
     {
       "Code": "64",
       "NameEn": "Garlic pork belly",
-      "NameZh": "蒜泥白肉",
-      "Category": "凉菜",
+      "NameZh": "\u849C\u6CE5\u767D\u8089",
+      "Category": "\u51C9\u83DC",
       "Price": 12.9
     },
     {
       "Code": "67",
-      "NameEn": "Cucumber 拌tofu skin",
-      "NameZh": "黄瓜拌腐竹",
-      "Category": "凉菜",
+      "NameEn": "Cucumber \u62CCtofu skin",
+      "NameZh": "\u9EC4\u74DC\u62CC\u8150\u7AF9",
+      "Category": "\u51C9\u83DC",
       "Price": 9.9
     },
     {
       "Code": "58a",
       "NameEn": "Scallion salad tofu",
-      "NameZh": "葱拌豆腐",
-      "Category": "凉菜",
+      "NameZh": "\u8471\u62CC\u8C46\u8150",
+      "Category": "\u51C9\u83DC",
       "Price": 0
     },
     {
       "Code": "58b",
       "NameEn": "Smashed Cucumber",
-      "NameZh": "拍黄瓜",
-      "Category": "凉菜",
+      "NameZh": "\u62CD\u9EC4\u74DC",
+      "Category": "\u51C9\u83DC",
       "Price": 0
     },
     {
       "Code": "62a",
-      "NameEn": "House-style pig ear 丝",
-      "NameZh": "风味猪耳丝",
-      "Category": "凉菜",
+      "NameEn": "House-style pig ear \u4E1D",
+      "NameZh": "\u98CE\u5473\u732A\u8033\u4E1D",
+      "Category": "\u51C9\u83DC",
       "Price": 0
     },
     {
       "Code": "62c",
       "NameEn": "Chili oil pig ear",
-      "NameZh": "红油猪耳",
-      "Category": "凉菜",
+      "NameZh": "\u7EA2\u6CB9\u732A\u8033",
+      "Category": "\u51C9\u83DC",
       "Price": 12.9
     },
     {
       "Code": "62f",
       "NameEn": "Chili oil shredded tripe",
-      "NameZh": "红油肚丝",
-      "Category": "凉菜",
+      "NameZh": "\u7EA2\u6CB9\u809A\u4E1D",
+      "Category": "\u51C9\u83DC",
       "Price": 12.9
     },
     {
       "Code": "63a",
-      "NameEn": "Fried peanut 米",
-      "NameZh": "炸花生米",
-      "Category": "凉菜",
+      "NameEn": "Fried peanut \u7C73",
+      "NameZh": "\u70B8\u82B1\u751F\u7C73",
+      "Category": "\u51C9\u83DC",
       "Price": 0
     },
     {
       "Code": "x137",
       "NameEn": "Century egg tofu",
-      "NameZh": "皮蛋豆腐",
-      "Category": "凉菜",
+      "NameZh": "\u76AE\u86CB\u8C46\u8150",
+      "Category": "\u51C9\u83DC",
       "Price": 13.9
     },
     {
       "Code": "x133",
-      "NameEn": "Cucumber 拌mung bean sheet jelly",
-      "NameZh": "黄瓜拌粉皮",
-      "Category": "凉菜",
+      "NameEn": "Cucumber \u62CCmung bean sheet jelly",
+      "NameZh": "\u9EC4\u74DC\u62CC\u7C89\u76AE",
+      "Category": "\u51C9\u83DC",
       "Price": 12.9
     },
     {
       "Code": "62d",
       "NameEn": "Cold salad pork head meat",
-      "NameZh": "凉拌猪头肉",
-      "Category": "凉菜",
+      "NameZh": "\u51C9\u62CC\u732A\u5934\u8089",
+      "Category": "\u51C9\u83DC",
       "Price": 0
     },
     {
       "Code": "x132",
-      "NameEn": "炝拌potato 丝",
-      "NameZh": "炝拌土豆丝",
-      "Category": "凉菜",
+      "NameEn": "\u709D\u62CCpotato \u4E1D",
+      "NameZh": "\u709D\u62CC\u571F\u8C46\u4E1D",
+      "Category": "\u51C9\u83DC",
       "Price": 10.9
     },
     {
       "Code": "x134",
-      "NameEn": "Enoki mushroom 拌shredded tripe",
-      "NameZh": "金针菇拌肚丝",
-      "Category": "凉菜",
+      "NameEn": "Enoki mushroom \u62CCshredded tripe",
+      "NameZh": "\u91D1\u9488\u83C7\u62CC\u809A\u4E1D",
+      "Category": "\u51C9\u83DC",
       "Price": 12.9
     },
     {
       "Code": "70",
       "NameEn": "Scallion tofu prawn",
-      "NameZh": "香葱豆腐虾仁",
-      "Category": "海鲜",
+      "NameZh": "\u9999\u8471\u8C46\u8150\u867E\u4EC1",
+      "Category": "\u6D77\u9C9C",
       "Price": 16.9
     },
     {
       "Code": "71",
       "NameEn": "Spicy crab",
-      "NameZh": "香辣蟹",
-      "Category": "海鲜",
+      "NameZh": "\u9999\u8FA3\u87F9",
+      "Category": "\u6D77\u9C9C",
       "Price": 24.9
     },
     {
       "Code": "72",
       "NameEn": "Ginger and scallion crab",
-      "NameZh": "姜葱蟹",
-      "Category": "海鲜",
+      "NameZh": "\u59DC\u8471\u87F9",
+      "Category": "\u6D77\u9C9C",
       "Price": 24.9
     },
     {
       "Code": "68a",
       "NameEn": "Broccoli stir-fried king prawns",
-      "NameZh": "西兰花炒大虾",
-      "Category": "海鲜",
+      "NameZh": "\u897F\u5170\u82B1\u7092\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
       "Price": 18.9
     },
     {
       "Code": "78X",
       "NameEn": "Chives egg prawn",
-      "NameZh": "韭菜鸡蛋虾仁",
-      "Category": "海鲜",
+      "NameZh": "\u97ED\u83DC\u9E21\u86CB\u867E\u4EC1",
+      "Category": "\u6D77\u9C9C",
       "Price": 16.9
     },
     {
       "Code": "x12",
       "NameEn": "Spicy Seafood Pot",
-      "NameZh": "麻辣海鲜煲",
-      "Category": "海鲜",
+      "NameZh": "\u9EBB\u8FA3\u6D77\u9C9C\u7172",
+      "Category": "\u6D77\u9C9C",
       "Price": 18.9
     },
     {
       "Code": "x13",
       "NameEn": "Spicy King Prawns",
-      "NameZh": "香辣大虾",
-      "Category": "海鲜",
+      "NameZh": "\u9999\u8FA3\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
       "Price": 18.9
     },
     {
       "Code": "x14",
       "NameEn": "Salt and Pepper King Prawns",
-      "NameZh": "椒盐大虾",
-      "Category": "海鲜",
+      "NameZh": "\u6912\u76D0\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
       "Price": 18.9
     },
     {
       "Code": "x21",
       "NameEn": "Mu Xu Prawns",
-      "NameZh": "木须虾仁",
-      "Category": "海鲜",
+      "NameZh": "\u6728\u987B\u867E\u4EC1",
+      "Category": "\u6D77\u9C9C",
       "Price": 16.9
     },
     {
       "Code": "x17",
       "NameEn": "Salt and Pepper Squid",
-      "NameZh": "椒盐鱿鱼",
-      "Category": "海鲜",
+      "NameZh": "\u6912\u76D0\u9C7F\u9C7C",
+      "Category": "\u6D77\u9C9C",
       "Price": 14.9
     },
     {
       "Code": "x15",
       "NameEn": "King Prawns in Salted Egg Yolk",
-      "NameZh": "咸蛋黄焗大虾",
-      "Category": "海鲜",
+      "NameZh": "\u54B8\u86CB\u9EC4\u7117\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
       "Price": 18.9
     },
     {
       "Code": "x94",
       "NameEn": "Wood ear mushroom stir-fried Chinese cabbage",
-      "NameZh": "木耳炒大白菜",
-      "Category": "青菜",
+      "NameZh": "\u6728\u8033\u7092\u5927\u767D\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 0
     },
     {
       "Code": "76a",
       "NameEn": "Garlic water spinach",
-      "NameZh": "蒜蓉空心菜",
-      "Category": "青菜",
+      "NameZh": "\u849C\u84C9\u7A7A\u5FC3\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 13.9
     },
     {
       "Code": "76c",
       "NameEn": "Garlic Broccoli",
-      "NameZh": "蒜蓉西兰花",
-      "Category": "青菜",
+      "NameZh": "\u849C\u84C9\u897F\u5170\u82B1",
+      "Category": "\u9752\u83DC",
       "Price": 10.9
     },
     {
       "Code": "76d",
-      "NameEn": "Garlic small 白菜",
-      "NameZh": "蒜蓉小白菜",
-      "Category": "青菜",
+      "NameEn": "Garlic small \u767D\u83DC",
+      "NameZh": "\u849C\u84C9\u5C0F\u767D\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 12.9
     },
     {
       "Code": "76ca",
       "NameEn": "Fermented bean curd water spinach",
-      "NameZh": "腐乳空心菜",
-      "Category": "青菜",
+      "NameZh": "\u8150\u4E73\u7A7A\u5FC3\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 13.9
     },
     {
       "Code": "76da",
       "NameEn": "Stir-fried water spinach",
-      "NameZh": "清炒空心菜",
-      "Category": "青菜",
+      "NameZh": "\u6E05\u7092\u7A7A\u5FC3\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 13.9
     },
     {
       "Code": "76dd",
-      "NameEn": "Stir-fried small 白菜",
-      "NameZh": "清炒小白菜",
-      "Category": "青菜",
+      "NameEn": "Stir-fried small \u767D\u83DC",
+      "NameZh": "\u6E05\u7092\u5C0F\u767D\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 0
     },
     {
       "Code": "76k",
       "NameEn": "Cabbage Lettuce with Oyster Sauce",
-      "NameZh": "蚝油油麦菜",
-      "Category": "青菜",
+      "NameZh": "\u869D\u6CB9\u6CB9\u9EA6\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 0
     },
     {
       "Code": "x93",
       "NameEn": "Garlic Chinese cabbage",
-      "NameZh": "蒜蓉大白菜",
-      "Category": "青菜",
+      "NameZh": "\u849C\u84C9\u5927\u767D\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 0
     },
     {
       "Code": "7601",
       "NameEn": "Stir-Fried Spinach",
-      "NameZh": "清炒菠菜",
-      "Category": "青菜",
+      "NameZh": "\u6E05\u7092\u83E0\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 0
     },
     {
-      "Code": "免肉",
-      "NameEn": "Chives stir-fried 干tofu",
-      "NameZh": "韭菜炒干豆腐",
-      "Category": "青菜",
+      "Code": "\u514D\u8089",
+      "NameEn": "Chives stir-fried \u5E72tofu",
+      "NameZh": "\u97ED\u83DC\u7092\u5E72\u8C46\u8150",
+      "Category": "\u9752\u83DC",
       "Price": 0
     },
     {
       "Code": "x101",
-      "NameEn": "Oyster sauce small 白菜",
-      "NameZh": "蚝油小白菜",
-      "Category": "青菜",
+      "NameEn": "Oyster sauce small \u767D\u83DC",
+      "NameZh": "\u869D\u6CB9\u5C0F\u767D\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 12.9
     },
     {
       "Code": "x104",
-      "NameEn": "Crab 肉broccoli",
-      "NameZh": "蟹肉西兰花",
-      "Category": "青菜",
+      "NameEn": "Crab \u8089broccoli",
+      "NameZh": "\u87F9\u8089\u897F\u5170\u82B1",
+      "Category": "\u9752\u83DC",
       "Price": 10.9
     },
     {
       "Code": "76j",
       "NameEn": "broccoli",
       "NameZh": "broccoli",
-      "Category": "青菜",
+      "Category": "\u9752\u83DC",
       "Price": 0
     },
     {
       "Code": "9-5",
-      "NameEn": "Blanched 油麦",
-      "NameZh": "白灼油麦",
-      "Category": "青菜",
+      "NameEn": "Blanched \u6CB9\u9EA6",
+      "NameZh": "\u767D\u707C\u6CB9\u9EA6",
+      "Category": "\u9752\u83DC",
       "Price": 0
     },
     {
       "Code": "9-6",
-      "NameEn": "Blanched small 白菜",
-      "NameZh": "白灼小白菜",
-      "Category": "青菜",
+      "NameEn": "Blanched small \u767D\u83DC",
+      "NameZh": "\u767D\u707C\u5C0F\u767D\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 12.9
     },
     {
       "Code": "9-7",
       "NameEn": "Blanched Chinese cabbage",
-      "NameZh": "白灼大白菜",
-      "Category": "青菜",
+      "NameZh": "\u767D\u707C\u5927\u767D\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 0
     },
     {
       "Code": "78b",
       "NameEn": "Two-Flavor Ice Cream",
-      "NameZh": "双色冰淇淋",
-      "Category": "甜品",
+      "NameZh": "\u53CC\u8272\u51B0\u6DC7\u6DCB",
+      "Category": "\u751C\u54C1",
       "Price": 0
     },
     {
       "Code": "77",
       "NameEn": "Sweet corn pudding",
-      "NameZh": "玉米酪",
-      "Category": "甜品",
+      "NameZh": "\u7389\u7C73\u916A",
+      "Category": "\u751C\u54C1",
       "Price": 13.9
     },
     {
       "Code": "78",
       "NameEn": "Candied sweet potato",
-      "NameZh": "拔丝地瓜",
-      "Category": "甜品",
+      "NameZh": "\u62D4\u4E1D\u5730\u74DC",
+      "Category": "\u751C\u54C1",
       "Price": 13.9
     },
     {
       "Code": "79",
       "NameEn": "Candied taro",
-      "NameZh": "拔丝芋头",
-      "Category": "甜品",
+      "NameZh": "\u62D4\u4E1D\u828B\u5934",
+      "Category": "\u751C\u54C1",
       "Price": 0
     },
     {
       "Code": "78a",
       "NameEn": "Glutinous Rice Balls with Fermented Rice",
-      "NameZh": "无馅酒酿汤圆",
-      "Category": "甜品",
+      "NameZh": "\u65E0\u9985\u9152\u917F\u6C64\u5706",
+      "Category": "\u751C\u54C1",
       "Price": 0
     },
     {
       "Code": "78c",
       "NameEn": "Three-Flavor Ice Cream",
-      "NameZh": "三色冰淇淋",
-      "Category": "甜品",
+      "NameZh": "\u4E09\u8272\u51B0\u6DC7\u6DCB",
+      "Category": "\u751C\u54C1",
       "Price": 0
     },
     {
       "Code": "78e",
       "NameEn": "Banana Boat",
-      "NameZh": "香蕉船",
-      "Category": "甜品",
+      "NameZh": "\u9999\u8549\u8239",
+      "Category": "\u751C\u54C1",
       "Price": 0
     },
     {
       "Code": "78g",
       "NameEn": "Fried Banana",
-      "NameZh": "炸香蕉",
-      "Category": "甜品",
+      "NameZh": "\u70B8\u9999\u8549",
+      "Category": "\u751C\u54C1",
       "Price": 0
     },
     {
       "Code": "78o",
       "NameEn": "lychee",
       "NameZh": "lychee",
-      "Category": "甜品",
+      "Category": "\u751C\u54C1",
       "Price": 0
     },
     {
       "Code": "78h",
       "NameEn": "Fried Pineapple",
-      "NameZh": "炸菠萝",
-      "Category": "甜品",
+      "NameZh": "\u70B8\u83E0\u841D",
+      "Category": "\u751C\u54C1",
       "Price": 0
     },
     {
       "Code": "142",
       "NameEn": "Pumpkin with Salted Egg Yolk",
-      "NameZh": "咸蛋黄南瓜",
-      "Category": "甜品",
+      "NameZh": "\u54B8\u86CB\u9EC4\u5357\u74DC",
+      "Category": "\u751C\u54C1",
       "Price": 16.9
     },
     {
       "Code": "Z001",
       "NameEn": "Rice Dumpling",
-      "NameZh": "粽子",
-      "Category": "主食",
+      "NameZh": "\u7CBD\u5B50",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "1gd",
       "NameEn": "Chicken Dough-Drop Soup",
-      "NameZh": "龙搭汤",
-      "Category": "主食",
+      "NameZh": "\u9F99\u642D\u6C64",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
-      "Code": "番茄鸡蛋肉",
+      "Code": "\u756A\u8304\u9E21\u86CB\u8089",
       "NameEn": "Noodles with gravy noodles",
-      "NameZh": "打卤面",
-      "Category": "主食",
+      "NameZh": "\u6253\u5364\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 11.9
     },
     {
       "Code": "83",
-      "NameEn": "Pork 白菜dumplings",
-      "NameZh": "猪肉白菜饺",
-      "Category": "主食",
+      "NameEn": "Pork \u767D\u83DCdumplings",
+      "NameZh": "\u732A\u8089\u767D\u83DC\u997A",
+      "Category": "\u4E3B\u98DF",
       "Price": 11.9
     },
     {
       "Code": "82",
-      "NameEn": "Three delicacies 水dumplings",
-      "NameZh": "三鲜水饺",
-      "Category": "主食",
+      "NameEn": "Three delicacies \u6C34dumplings",
+      "NameZh": "\u4E09\u9C9C\u6C34\u997A",
+      "Category": "\u4E3B\u98DF",
       "Price": 11.9
     },
     {
       "Code": "84",
       "NameEn": "Vegetarian dumplings",
-      "NameZh": "素饺",
-      "Category": "主食",
+      "NameZh": "\u7D20\u997A",
+      "Category": "\u4E3B\u98DF",
       "Price": 10.9
     },
     {
       "Code": "86",
       "NameEn": "Egg pancake",
-      "NameZh": "蛋饼",
-      "Category": "主食",
+      "NameZh": "\u86CB\u997C",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "87",
       "NameEn": "Steamed Rice",
-      "NameZh": "白饭",
-      "Category": "主食",
+      "NameZh": "\u767D\u996D",
+      "Category": "\u4E3B\u98DF",
       "Price": 3.5
     },
     {
       "Code": "88",
       "NameEn": "Soy sauce rice",
-      "NameZh": "酱油饭",
-      "Category": "主食",
+      "NameZh": "\u9171\u6CB9\u996D",
+      "Category": "\u4E3B\u98DF",
       "Price": 7.8
     },
     {
       "Code": "89",
       "NameEn": "Zhajiang Noodles",
-      "NameZh": "炸酱面",
-      "Category": "主食",
+      "NameZh": "\u70B8\u9171\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 11.9
     },
     {
       "Code": "91",
       "NameEn": "Roast duck noodle soup",
-      "NameZh": "烧鸭汤面",
-      "Category": "主食",
+      "NameZh": "\u70E7\u9E2D\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 12.9
     },
     {
       "Code": "92",
       "NameEn": "Beef brisket noodle soup",
-      "NameZh": "牛腩汤面",
-      "Category": "主食",
+      "NameZh": "\u725B\u8169\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 11.9
     },
     {
       "Code": "80a",
       "NameEn": "Tomato egg dough drop soup",
-      "NameZh": "番茄鸡蛋疙瘩汤",
-      "Category": "主食",
+      "NameZh": "\u756A\u8304\u9E21\u86CB\u7599\u7629\u6C64",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
-      "Code": "肉卤",
+      "Code": "\u8089\u5364",
       "NameEn": "Noodles with gravy noodles",
-      "NameZh": "打卤面",
-      "Category": "主食",
+      "NameZh": "\u6253\u5364\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 11.9
     },
     {
-      "Code": "赠送",
-      "NameEn": "长寿noodles",
-      "NameZh": "长寿面",
-      "Category": "主食",
+      "Code": "\u8D60\u9001",
+      "NameEn": "\u957F\u5BFFnoodles",
+      "NameZh": "\u957F\u5BFF\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "80e",
-      "NameEn": "黑sesame soup 圆",
-      "NameZh": "黑芝麻汤圆",
-      "Category": "主食",
+      "NameEn": "\u9ED1sesame soup \u5706",
+      "NameZh": "\u9ED1\u829D\u9EBB\u6C64\u5706",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "80f",
-      "NameEn": "Peanut soup 圆",
-      "NameZh": "花生汤圆",
-      "Category": "主食",
+      "NameEn": "Peanut soup \u5706",
+      "NameZh": "\u82B1\u751F\u6C64\u5706",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "80g",
-      "NameEn": "Red bean paste soup 圆",
-      "NameZh": "红豆沙汤圆",
-      "Category": "主食",
+      "NameEn": "Red bean paste soup \u5706",
+      "NameZh": "\u7EA2\u8C46\u6C99\u6C64\u5706",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "80h",
       "NameEn": "Steamed Buns",
-      "NameZh": "馒头",
-      "Category": "主食",
+      "NameZh": "\u9992\u5934",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
-      "Code": "京酱肉丝",
+      "Code": "\u4EAC\u9171\u8089\u4E1D",
       "NameEn": "Tofu skin",
-      "NameZh": "豆皮",
-      "Category": "主食",
+      "NameZh": "\u8C46\u76AE",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "80",
       "NameEn": "Dan Dan Noodles",
-      "NameZh": "担担面",
-      "Category": "主食",
+      "NameZh": "\u62C5\u62C5\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 11.9
     },
     {
       "Code": "90",
       "NameEn": "Spare ribs noodles",
-      "NameZh": "排骨面",
-      "Category": "主食",
+      "NameZh": "\u6392\u9AA8\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 11.9
     },
     {
-      "Code": "12个",
+      "Code": "12\u4E2A",
       "NameEn": "Wonton Soup",
-      "NameZh": "云吞汤",
-      "Category": "主食",
+      "NameZh": "\u4E91\u541E\u6C64",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "h1k",
       "NameEn": "Century Egg and Pork Congee",
-      "NameZh": "皮蛋瘦肉粥",
-      "Category": "主食",
+      "NameZh": "\u76AE\u86CB\u7626\u8089\u7CA5",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "z002",
-      "NameEn": "枣糕",
-      "NameZh": "枣糕",
-      "Category": "主食",
+      "NameEn": "\u67A3\u7CD5",
+      "NameZh": "\u67A3\u7CD5",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "x148",
       "NameEn": "Pickled mustard greens shredded pork noodle soup",
-      "NameZh": "雪菜肉丝汤面",
-      "Category": "主食",
+      "NameZh": "\u96EA\u83DC\u8089\u4E1D\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 11.9
     },
     {
       "Code": "85",
       "NameEn": "Yangzhou Fried Rice",
-      "NameZh": "扬州炒饭",
-      "Category": "主食",
+      "NameZh": "\u626C\u5DDE\u7092\u996D",
+      "Category": "\u4E3B\u98DF",
       "Price": 8.8
     },
     {
       "Code": "x150",
       "NameEn": "Mixed vegetables noodle soup",
-      "NameZh": "什菜汤面",
-      "Category": "主食",
+      "NameZh": "\u4EC0\u83DC\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 10.9
     },
     {
       "Code": "x149",
       "NameEn": "Seafood noodle soup",
-      "NameZh": "海鲜汤面",
-      "Category": "主食",
+      "NameZh": "\u6D77\u9C9C\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 14.9
     },
     {
       "Code": "92ab",
       "NameEn": "Sizzling plate seafood udon",
-      "NameZh": "铁板海鲜乌冬",
-      "Category": "主食",
+      "NameZh": "\u94C1\u677F\u6D77\u9C9C\u4E4C\u51AC",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "S01",
-      "NameEn": "Mu Xu 肉",
-      "NameZh": "木须肉",
-      "Category": "家常小炒",
+      "NameEn": "Mu Xu \u8089",
+      "NameZh": "\u6728\u987B\u8089",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "x98",
-      "NameEn": "Braised 茄条",
-      "NameZh": "酱扒茄条",
-      "Category": "家常小炒",
+      "NameEn": "Braised \u8304\u6761",
+      "NameZh": "\u9171\u6252\u8304\u6761",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "S03",
       "NameEn": "Stir-Fried Shredded Potato",
-      "NameZh": "炒土豆丝",
-      "Category": "家常小炒",
+      "NameZh": "\u7092\u571F\u8C46\u4E1D",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "S04",
       "NameEn": "Hot and Sour Shredded Potato",
-      "NameZh": "酸辣土豆丝",
-      "Category": "家常小炒",
+      "NameZh": "\u9178\u8FA3\u571F\u8C46\u4E1D",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "S06",
       "NameEn": "Stir-Fried Tomato and Egg",
-      "NameZh": "番茄炒鸡蛋",
-      "Category": "家常小炒",
+      "NameZh": "\u756A\u8304\u7092\u9E21\u86CB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "S07",
-      "NameEn": "Pork pickled cabbage stir-fried 粉",
-      "NameZh": "猪肉酸菜炒粉",
-      "Category": "家常小炒",
+      "NameEn": "Pork pickled cabbage stir-fried \u7C89",
+      "NameZh": "\u732A\u8089\u9178\u83DC\u7092\u7C89",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 13.9
     },
     {
       "Code": "S08",
-      "NameEn": "Pickled cabbage 汆pork belly",
-      "NameZh": "酸菜汆白肉",
-      "Category": "家常小炒",
+      "NameEn": "Pickled cabbage \u6C46pork belly",
+      "NameZh": "\u9178\u83DC\u6C46\u767D\u8089",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 15.9
     },
     {
       "Code": "S09",
-      "NameEn": "三丝酸辣soup",
-      "NameZh": "三丝酸辣汤",
-      "Category": "家常小炒",
+      "NameEn": "\u4E09\u4E1D\u9178\u8FA3soup",
+      "NameZh": "\u4E09\u4E1D\u9178\u8FA3\u6C64",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 9.9
     },
     {
       "Code": "S11",
       "NameEn": "Ants Climbing a Tree",
-      "NameZh": "蚂蚁上树",
-      "Category": "家常小炒",
+      "NameZh": "\u8682\u8681\u4E0A\u6811",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "S12",
-      "NameEn": "Fish 香aubergine",
-      "NameZh": "鱼香茄子",
-      "Category": "家常小炒",
+      "NameEn": "Fish \u9999aubergine",
+      "NameZh": "\u9C7C\u9999\u8304\u5B50",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "S14",
-      "NameEn": "Spicy 烫",
-      "NameZh": "麻辣烫",
-      "Category": "家常小炒",
+      "NameEn": "Spicy \u70EB",
+      "NameZh": "\u9EBB\u8FA3\u70EB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 13.9
     },
     {
       "Code": "S22",
-      "NameEn": "Bitter melon stir-fried 蛋",
-      "NameZh": "苦瓜炒蛋",
-      "Category": "家常小炒",
+      "NameEn": "Bitter melon stir-fried \u86CB",
+      "NameZh": "\u82E6\u74DC\u7092\u86CB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "S16",
       "NameEn": "Northeast Mixed Stew",
-      "NameZh": "东北乱炖",
-      "Category": "家常小炒",
+      "NameZh": "\u4E1C\u5317\u4E71\u7096",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "S17",
-      "NameEn": "Chives stir-fried 蛋",
-      "NameZh": "韭菜炒蛋",
-      "Category": "家常小炒",
+      "NameEn": "Chives stir-fried \u86CB",
+      "NameZh": "\u97ED\u83DC\u7092\u86CB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "S012",
-      "NameEn": "Pickled cabbage 炖spare ribs",
-      "NameZh": "酸菜炖排骨",
-      "Category": "家常小炒",
+      "NameEn": "Pickled cabbage \u7096spare ribs",
+      "NameZh": "\u9178\u83DC\u7096\u6392\u9AA8",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "S23",
-      "NameEn": "花仁脆皮tofu",
-      "NameZh": "花仁脆皮豆腐",
-      "Category": "家常小炒",
+      "NameEn": "\u82B1\u4EC1\u8106\u76AEtofu",
+      "NameZh": "\u82B1\u4EC1\u8106\u76AE\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "S41",
       "NameEn": "Curry beef brisket",
-      "NameZh": "咖喱牛腩",
-      "Category": "家常小炒",
+      "NameZh": "\u5496\u55B1\u725B\u8169",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "SS2K",
       "NameEn": "Minced pork tofu",
-      "NameZh": "肉末豆腐",
-      "Category": "家常小炒",
+      "NameZh": "\u8089\u672B\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 13.9
     },
     {
       "Code": "X111",
       "NameEn": "Braised tofu",
-      "NameZh": "红烧豆腐",
-      "Category": "家常小炒",
+      "NameZh": "\u7EA2\u70E7\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 12.9
     },
     {
       "Code": "X112",
       "NameEn": "Home-style tofu",
-      "NameZh": "家常豆腐",
-      "Category": "家常小炒",
+      "NameZh": "\u5BB6\u5E38\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 12.9
     },
     {
       "Code": "X115",
-      "NameEn": "彩塘滑tofu",
-      "NameZh": "彩塘滑豆腐",
-      "Category": "家常小炒",
+      "NameEn": "\u5F69\u5858\u6ED1tofu",
+      "NameZh": "\u5F69\u5858\u6ED1\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "X92",
-      "NameEn": "醋溜Chinese cabbage",
-      "NameZh": "醋溜大白菜",
-      "Category": "家常小炒",
+      "NameEn": "\u918B\u6E9CChinese cabbage",
+      "NameZh": "\u918B\u6E9C\u5927\u767D\u83DC",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "N05",
-      "NameEn": "Aubergine stir-fried 粉",
-      "NameZh": "茄子炒粉",
-      "Category": "家常小炒",
+      "NameEn": "Aubergine stir-fried \u7C89",
+      "NameZh": "\u8304\u5B50\u7092\u7C89",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "X91",
-      "NameEn": "尖椒stir-fried 干tofu",
-      "NameZh": "尖椒炒干豆腐",
-      "Category": "家常小炒",
+      "NameEn": "\u5C16\u6912stir-fried \u5E72tofu",
+      "NameZh": "\u5C16\u6912\u7092\u5E72\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "X84",
-      "NameEn": "醋溜potato 丝",
-      "NameZh": "醋溜土豆丝",
-      "Category": "家常小炒",
+      "NameEn": "\u918B\u6E9Cpotato \u4E1D",
+      "NameZh": "\u918B\u6E9C\u571F\u8C46\u4E1D",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "9-8",
-      "NameEn": "Aubergine 煲",
-      "NameZh": "茄子煲",
-      "Category": "家常小炒",
+      "NameEn": "Aubergine \u7172",
+      "NameZh": "\u8304\u5B50\u7172",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 14.9
     },
     {
       "Code": "9-9",
-      "NameEn": "Minced pork 冬瓜",
-      "NameZh": "肉末冬瓜",
-      "Category": "家常小炒",
+      "NameEn": "Minced pork \u51AC\u74DC",
+      "NameZh": "\u8089\u672B\u51AC\u74DC",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "A2",
-      "NameEn": "Crab 米soup",
-      "NameZh": "蟹米汤",
-      "Category": "汤",
+      "NameEn": "Crab \u7C73soup",
+      "NameZh": "\u87F9\u7C73\u6C64",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
       "Code": "A3",
       "NameEn": "Hot and Sour Soup",
-      "NameZh": "酸辣汤",
-      "Category": "汤",
+      "NameZh": "\u9178\u8FA3\u6C64",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
       "Code": "A4",
-      "NameEn": "Vegetarian 酸辣soup",
-      "NameZh": "素酸辣汤",
-      "Category": "汤",
+      "NameEn": "Vegetarian \u9178\u8FA3soup",
+      "NameZh": "\u7D20\u9178\u8FA3\u6C64",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
       "Code": "A5",
       "NameEn": "Wonton Soup",
-      "NameZh": "云吞汤",
-      "Category": "汤",
+      "NameZh": "\u4E91\u541E\u6C64",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
       "Code": "A6",
-      "NameEn": "鸡noodles soup",
-      "NameZh": "鸡面汤",
-      "Category": "汤",
+      "NameEn": "\u9E21noodles soup",
+      "NameZh": "\u9E21\u9762\u6C64",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
       "Code": "A7",
       "NameEn": "Mixed seafood tofu soup",
-      "NameZh": "什才豆腐汤",
-      "Category": "汤",
+      "NameZh": "\u4EC0\u624D\u8C46\u8150\u6C64",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
       "Code": "A1",
-      "NameEn": "Chicken 米湯",
-      "NameZh": "雞米湯",
-      "Category": "汤",
+      "NameEn": "Chicken \u7C73\u6E6F",
+      "NameZh": "\u96DE\u7C73\u6E6F",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
       "Code": "a1a",
-      "NameEn": "Mogu-style 鸡soup",
-      "NameZh": "毛古鸡汤",
-      "Category": "汤",
+      "NameEn": "Mogu-style \u9E21soup",
+      "NameZh": "\u6BDB\u53E4\u9E21\u6C64",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
       "Code": "x117",
       "NameEn": "Lamb radish soup",
-      "NameZh": "羊肉萝卜汤",
-      "Category": "汤",
+      "NameZh": "\u7F8A\u8089\u841D\u535C\u6C64",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
-      "Code": "屏幕底部",
-      "NameEn": "分类按钮",
-      "NameZh": "分类按钮",
-      "Category": "汤",
+      "Code": "\u5C4F\u5E55\u5E95\u90E8",
+      "NameEn": "\u5206\u7C7B\u6309\u94AE",
+      "NameZh": "\u5206\u7C7B\u6309\u94AE",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
-      "Code": "大",
-      "NameEn": "中午套餐、fish 、pork 、牛羊、鸡鸭、dry pot 、home-style 、凉菜、seafood 、青菜、甜品、主食、home-style small stir-fried 、soup 、头盘、鸡、牛、char siu 烧、鸭、king prawns 、mixed seafood 、tofu 、咕噜、rice 、fried noodles 、、、选择、自选、砂锅、Japanese-style tofu 、其它、新菜、setmeal、套餐、火锅、fresh 鱿、soup",
-      "NameZh": "中午套餐、鱼、猪肉、牛羊、鸡鸭、干锅、家常、凉菜、海鲜、青菜、甜品、主食、家常小炒、汤、头盘、鸡、牛、叉烧、鸭、大虾、什才、豆腐、咕噜、饭、炒面、加、免、选择、自选、砂锅、日式豆腐、其它、新菜、setmeal、套餐、火锅、鲜鱿、汤",
-      "Category": "汤",
+      "Code": "\u5927",
+      "NameEn": "\u4E2D\u5348\u5957\u9910\u3001fish \u3001pork \u3001\u725B\u7F8A\u3001\u9E21\u9E2D\u3001dry pot \u3001home-style \u3001\u51C9\u83DC\u3001seafood \u3001\u9752\u83DC\u3001\u751C\u54C1\u3001\u4E3B\u98DF\u3001home-style small stir-fried \u3001soup \u3001\u5934\u76D8\u3001\u9E21\u3001\u725B\u3001char siu \u70E7\u3001\u9E2D\u3001king prawns \u3001mixed seafood \u3001tofu \u3001\u5495\u565C\u3001rice \u3001fried noodles \u3001\u3001\u3001\u9009\u62E9\u3001\u81EA\u9009\u3001\u7802\u9505\u3001Japanese-style tofu \u3001\u5176\u5B83\u3001\u65B0\u83DC\u3001setmeal\u3001\u5957\u9910\u3001\u706B\u9505\u3001fresh \u9C7F\u3001soup",
+      "NameZh": "\u4E2D\u5348\u5957\u9910\u3001\u9C7C\u3001\u732A\u8089\u3001\u725B\u7F8A\u3001\u9E21\u9E2D\u3001\u5E72\u9505\u3001\u5BB6\u5E38\u3001\u51C9\u83DC\u3001\u6D77\u9C9C\u3001\u9752\u83DC\u3001\u751C\u54C1\u3001\u4E3B\u98DF\u3001\u5BB6\u5E38\u5C0F\u7092\u3001\u6C64\u3001\u5934\u76D8\u3001\u9E21\u3001\u725B\u3001\u53C9\u70E7\u3001\u9E2D\u3001\u5927\u867E\u3001\u4EC0\u624D\u3001\u8C46\u8150\u3001\u5495\u565C\u3001\u996D\u3001\u7092\u9762\u3001\u52A0\u3001\u514D\u3001\u9009\u62E9\u3001\u81EA\u9009\u3001\u7802\u9505\u3001\u65E5\u5F0F\u8C46\u8150\u3001\u5176\u5B83\u3001\u65B0\u83DC\u3001setmeal\u3001\u5957\u9910\u3001\u706B\u9505\u3001\u9C9C\u9C7F\u3001\u6C64",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
       "Code": "s11",
       "NameEn": "Ants Climbing a Tree",
-      "NameZh": "蚂蚁上树",
-      "Category": "家常小炒",
+      "NameZh": "\u8682\u8681\u4E0A\u6811",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "s12",
-      "NameEn": "Fish 香aubergine",
-      "NameZh": "鱼香茄子",
-      "Category": "家常小炒",
+      "NameEn": "Fish \u9999aubergine",
+      "NameZh": "\u9C7C\u9999\u8304\u5B50",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "s14",
-      "NameEn": "Spicy 烫",
-      "NameZh": "麻辣烫",
-      "Category": "家常小炒",
+      "NameEn": "Spicy \u70EB",
+      "NameZh": "\u9EBB\u8FA3\u70EB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 13.9
     },
     {
       "Code": "s22",
-      "NameEn": "Bitter melon stir-fried 蛋",
-      "NameZh": "苦瓜炒蛋",
-      "Category": "家常小炒",
+      "NameEn": "Bitter melon stir-fried \u86CB",
+      "NameZh": "\u82E6\u74DC\u7092\u86CB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "s16",
       "NameEn": "Northeast Mixed Stew",
-      "NameZh": "东北乱炖",
-      "Category": "家常小炒",
+      "NameZh": "\u4E1C\u5317\u4E71\u7096",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "s17",
-      "NameEn": "Chives stir-fried 蛋",
-      "NameZh": "韭菜炒蛋",
-      "Category": "家常小炒",
+      "NameEn": "Chives stir-fried \u86CB",
+      "NameZh": "\u97ED\u83DC\u7092\u86CB",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "s012",
-      "NameEn": "Pickled cabbage 炖spare ribs",
-      "NameZh": "酸菜炖排骨",
-      "Category": "家常小炒",
+      "NameEn": "Pickled cabbage \u7096spare ribs",
+      "NameZh": "\u9178\u83DC\u7096\u6392\u9AA8",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "s23",
-      "NameEn": "花仁脆皮tofu",
-      "NameZh": "花仁脆皮豆腐",
-      "Category": "家常小炒",
+      "NameEn": "\u82B1\u4EC1\u8106\u76AEtofu",
+      "NameZh": "\u82B1\u4EC1\u8106\u76AE\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "s41",
       "NameEn": "Curry beef brisket",
-      "NameZh": "咖喱牛腩",
-      "Category": "家常小炒",
+      "NameZh": "\u5496\u55B1\u725B\u8169",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "ss2k",
       "NameEn": "Minced pork tofu",
-      "NameZh": "肉末豆腐",
-      "Category": "家常小炒",
+      "NameZh": "\u8089\u672B\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 13.9
     },
     {
       "Code": "x92",
-      "NameEn": "醋溜Chinese cabbage",
-      "NameZh": "醋溜大白菜",
-      "Category": "家常小炒",
+      "NameEn": "\u918B\u6E9CChinese cabbage",
+      "NameZh": "\u918B\u6E9C\u5927\u767D\u83DC",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "n05",
-      "NameEn": "Aubergine stir-fried 粉",
-      "NameZh": "茄子炒粉",
-      "Category": "家常小炒",
+      "NameEn": "Aubergine stir-fried \u7C89",
+      "NameZh": "\u8304\u5B50\u7092\u7C89",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "x91",
-      "NameEn": "尖椒stir-fried 干tofu",
-      "NameZh": "尖椒炒干豆腐",
-      "Category": "家常小炒",
+      "NameEn": "\u5C16\u6912stir-fried \u5E72tofu",
+      "NameZh": "\u5C16\u6912\u7092\u5E72\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 0
     },
     {
       "Code": "a19l",
-      "NameEn": "Mixed vegetables 牛",
-      "NameZh": "什菜牛",
-      "Category": "牛",
+      "NameEn": "Mixed vegetables \u725B",
+      "NameZh": "\u4EC0\u83DC\u725B",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "A19G",
-      "NameEn": "Cashew 牛",
-      "NameZh": "腰果牛",
-      "Category": "牛",
+      "NameEn": "Cashew \u725B",
+      "NameZh": "\u8170\u679C\u725B",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "A19F",
       "NameEn": "Kung Pao Beef",
-      "NameZh": "宫保牛",
-      "Category": "牛",
+      "NameZh": "\u5BAB\u4FDD\u725B",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "A19E",
       "NameEn": "Beef with Oyster Sauce",
-      "NameZh": "蚝油牛",
-      "Category": "牛",
+      "NameZh": "\u869D\u6CB9\u725B",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "A19D",
-      "NameEn": "Sichuan 牛",
-      "NameZh": "四川牛",
-      "Category": "牛",
+      "NameEn": "Sichuan \u725B",
+      "NameZh": "\u56DB\u5DDD\u725B",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "A19C",
-      "NameEn": "Bamboo shoot and mushroom 牛",
-      "NameZh": "双冬牛",
-      "Category": "牛",
+      "NameEn": "Bamboo shoot and mushroom \u725B",
+      "NameZh": "\u53CC\u51AC\u725B",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "A19A",
-      "NameEn": "Ginger and scallion 牛",
-      "NameZh": "姜冲牛",
-      "Category": "牛",
+      "NameEn": "Ginger and scallion \u725B",
+      "NameZh": "\u59DC\u51B2\u725B",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "A27",
       "NameEn": "Stir-Fried Shredded Dry Beef",
-      "NameZh": "干牛丝",
-      "Category": "牛",
+      "NameZh": "\u5E72\u725B\u4E1D",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "A19B",
       "NameEn": "Beef with Black Bean and Green Pepper",
-      "NameZh": "豉椒牛",
-      "Category": "牛",
+      "NameZh": "\u8C49\u6912\u725B",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "a19s",
-      "NameEn": "Mixed vegetables 牛",
-      "NameZh": "什菜牛",
-      "Category": "牛",
+      "NameEn": "Mixed vegetables \u725B",
+      "NameZh": "\u4EC0\u83DC\u725B",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "A19H",
       "NameEn": "Curried Beef",
-      "NameZh": "咖喱牛",
-      "Category": "牛",
+      "NameZh": "\u5496\u55B1\u725B",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "165",
-      "NameEn": "Crab 黄tofu thick soup",
-      "NameZh": "蟹黄豆腐羹",
-      "Category": "日式豆腐",
+      "NameEn": "Crab \u9EC4tofu thick soup",
+      "NameZh": "\u87F9\u9EC4\u8C46\u8150\u7FB9",
+      "Category": "\u65E5\u5F0F\u8C46\u8150",
       "Price": 17.9
     },
     {
       "Code": "166",
-      "NameEn": "Sichuan silken tofu pudding 牛",
-      "NameZh": "川味豆花牛",
-      "Category": "日式豆腐",
+      "NameEn": "Sichuan silken tofu pudding \u725B",
+      "NameZh": "\u5DDD\u5473\u8C46\u82B1\u725B",
+      "Category": "\u65E5\u5F0F\u8C46\u8150",
       "Price": 0
     },
     {
       "Code": "167",
       "NameEn": "Sichuan silken tofu pudding fish",
-      "NameZh": "川味豆花鱼",
-      "Category": "日式豆腐",
+      "NameZh": "\u5DDD\u5473\u8C46\u82B1\u9C7C",
+      "Category": "\u65E5\u5F0F\u8C46\u8150",
       "Price": 18.9
     },
     {
       "Code": "",
-      "NameEn": "Soup 圆",
-      "NameZh": "汤圆",
-      "Category": "火锅",
+      "NameEn": "Soup \u5706",
+      "NameZh": "\u6C64\u5706",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "川崎",
-      "NameZh": "川崎",
-      "Category": "火锅",
+      "NameEn": "\u5DDD\u5D0E",
+      "NameZh": "\u5DDD\u5D0E",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "中国白酒",
-      "NameZh": "中国白酒",
-      "Category": "火锅",
+      "NameEn": "\u4E2D\u56FD\u767D\u9152",
+      "NameZh": "\u4E2D\u56FD\u767D\u9152",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "自制饮料",
-      "NameZh": "自制饮料",
-      "Category": "火锅",
+      "NameEn": "\u81EA\u5236\u996E\u6599",
+      "NameZh": "\u81EA\u5236\u996E\u6599",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Hot Pot",
-      "NameZh": "火锅",
-      "Category": "火锅",
+      "NameZh": "\u706B\u9505",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Options",
       "NameZh": "Options",
-      "Category": "火锅",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Tea/Coffee",
       "NameZh": "Tea/Coffee",
-      "Category": "火锅",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Spirits",
       "NameZh": "Spirits",
-      "Category": "火锅",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "/Sparklin",
       "NameZh": "hampagne/Sparklin",
-      "Category": "火锅",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
@@ -1945,2444 +1945,2444 @@
     {
       "Code": "59",
       "NameEn": "Sliced Beef and Ox Offal",
-      "NameZh": "夫妻肺片",
-      "Category": "凉菜",
+      "NameZh": "\u592B\u59BB\u80BA\u7247",
+      "Category": "\u51C9\u83DC",
       "Price": 12.9
     },
     {
       "Code": "X12",
       "NameEn": "Spicy Seafood Pot",
-      "NameZh": "麻辣海鲜煲",
-      "Category": "海鲜",
+      "NameZh": "\u9EBB\u8FA3\u6D77\u9C9C\u7172",
+      "Category": "\u6D77\u9C9C",
       "Price": 18.9
     },
     {
       "Code": "X13",
       "NameEn": "Spicy King Prawns",
-      "NameZh": "香辣大虾",
-      "Category": "海鲜",
+      "NameZh": "\u9999\u8FA3\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
       "Price": 18.9
     },
     {
       "Code": "X14",
       "NameEn": "Salt and Pepper King Prawns",
-      "NameZh": "椒盐大虾",
-      "Category": "海鲜",
+      "NameZh": "\u6912\u76D0\u5927\u867E",
+      "Category": "\u6D77\u9C9C",
       "Price": 18.9
     },
     {
       "Code": "X21",
       "NameEn": "Mu Xu Prawns",
-      "NameZh": "木须虾仁",
-      "Category": "海鲜",
+      "NameZh": "\u6728\u987B\u867E\u4EC1",
+      "Category": "\u6D77\u9C9C",
       "Price": 16.9
     },
     {
       "Code": "X17",
       "NameEn": "Salt and Pepper Squid",
-      "NameZh": "椒盐鱿鱼",
-      "Category": "海鲜",
+      "NameZh": "\u6912\u76D0\u9C7F\u9C7C",
+      "Category": "\u6D77\u9C9C",
       "Price": 14.9
     },
     {
       "Code": "9_6",
-      "NameEn": "Blanched small 白菜",
-      "NameZh": "白灼小白菜",
-      "Category": "青菜",
+      "NameEn": "Blanched small \u767D\u83DC",
+      "NameZh": "\u767D\u707C\u5C0F\u767D\u83DC",
+      "Category": "\u9752\u83DC",
       "Price": 12.9
     },
     {
       "Code": "1gd",
       "NameEn": "Dough drop soup",
-      "NameZh": "疙瘩汤",
-      "Category": "主食",
+      "NameZh": "\u7599\u7629\u6C64",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
-      "Code": "番茄鸡蛋卤",
+      "Code": "\u756A\u8304\u9E21\u86CB\u5364",
       "NameEn": "Noodles with gravy noodles",
-      "NameZh": "打卤面",
-      "Category": "主食",
+      "NameZh": "\u6253\u5364\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 11.9
     },
     {
       "Code": "86",
-      "NameEn": "蛋rice",
-      "NameZh": "蛋饭",
-      "Category": "主食",
+      "NameEn": "\u86CBrice",
+      "NameZh": "\u86CB\u996D",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "z002",
-      "NameEn": "枣棕",
-      "NameZh": "枣棕",
-      "Category": "主食",
+      "NameEn": "\u67A3\u68D5",
+      "NameZh": "\u67A3\u68D5",
+      "Category": "\u4E3B\u98DF",
       "Price": 0
     },
     {
       "Code": "X148",
       "NameEn": "Pickled mustard greens shredded pork noodle soup",
-      "NameZh": "雪菜肉丝汤面",
-      "Category": "主食",
+      "NameZh": "\u96EA\u83DC\u8089\u4E1D\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 11.9
     },
     {
       "Code": "X150",
       "NameEn": "Mixed vegetables noodle soup",
-      "NameZh": "什菜汤面",
-      "Category": "主食",
+      "NameZh": "\u4EC0\u83DC\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 10.9
     },
     {
       "Code": "X149",
       "NameEn": "Seafood noodle soup",
-      "NameZh": "海鲜汤面",
-      "Category": "主食",
+      "NameZh": "\u6D77\u9C9C\u6C64\u9762",
+      "Category": "\u4E3B\u98DF",
       "Price": 14.9
     },
     {
       "Code": "s82k",
       "NameEn": "Minced pork tofu",
-      "NameZh": "肉末豆腐",
-      "Category": "家常小炒",
+      "NameZh": "\u8089\u672B\u8C46\u8150",
+      "Category": "\u5BB6\u5E38\u5C0F\u7092",
       "Price": 13.9
     },
     {
       "Code": "x117c",
       "NameEn": "Lamb radish soup",
-      "NameZh": "羊肉萝卜汤",
-      "Category": "汤",
+      "NameZh": "\u7F8A\u8089\u841D\u535C\u6C64",
+      "Category": "\u6C64",
       "Price": 0
     },
     {
       "Code": "A8",
       "NameEn": "Vegetarian Spring Rolls",
-      "NameZh": "素春卷",
-      "Category": "头盘",
+      "NameZh": "\u7D20\u6625\u5377",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "A9",
-      "NameEn": "Prawns 多士",
-      "NameZh": "虾多士",
-      "Category": "头盘",
+      "NameEn": "Prawns \u591A\u58EB",
+      "NameZh": "\u867E\u591A\u58EB",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "A10a",
-      "NameEn": "Braising sauce 骨",
-      "NameZh": "烧汁骨",
-      "Category": "头盘",
+      "NameEn": "Braising sauce \u9AA8",
+      "NameZh": "\u70E7\u6C41\u9AA8",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "A10b",
       "NameEn": "Crispy spare ribs",
-      "NameZh": "干骨",
-      "Category": "头盘",
+      "NameZh": "\u5E72\u9AA8",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
-      "Code": "小",
-      "NameEn": "Salt and pepper 骨",
-      "NameZh": "椒盐骨",
-      "Category": "头盘",
+      "Code": "\u5C0F",
+      "NameEn": "Salt and pepper \u9AA8",
+      "NameZh": "\u6912\u76D0\u9AA8",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "A11",
       "NameEn": "Chicken skewers",
-      "NameZh": "串鸡",
-      "Category": "头盘",
+      "NameZh": "\u4E32\u9E21",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
-      "Code": "小",
+      "Code": "\u5C0F",
       "NameEn": "Salt and Pepper Squid",
-      "NameZh": "椒盐鱿鱼",
-      "Category": "头盘",
+      "NameZh": "\u6912\u76D0\u9C7F\u9C7C",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
-      "Code": "小",
+      "Code": "\u5C0F",
       "NameEn": "Salt and pepper prawns",
-      "NameZh": "椒盐虾",
-      "Category": "头盘",
+      "NameZh": "\u6912\u76D0\u867E",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "A14",
       "NameEn": "Salt and Pepper Tofu",
-      "NameZh": "椒盐豆腐",
-      "Category": "头盘",
+      "NameZh": "\u6912\u76D0\u8C46\u8150",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
-      "Code": "6个",
-      "NameEn": "Pork 鍋貼",
-      "NameZh": "猪肉鍋貼",
-      "Category": "头盘",
+      "Code": "6\u4E2A",
+      "NameEn": "Pork \u934B\u8CBC",
+      "NameZh": "\u732A\u8089\u934B\u8CBC",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
-      "Code": "6个",
-      "NameEn": "斋鍋貼",
-      "NameZh": "斋鍋貼",
-      "Category": "头盘",
+      "Code": "6\u4E2A",
+      "NameEn": "\u658B\u934B\u8CBC",
+      "NameZh": "\u658B\u934B\u8CBC",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "A16a",
       "NameEn": "Fragrant duck 1/4",
-      "NameZh": "香鸭1/4",
-      "Category": "头盘",
+      "NameZh": "\u9999\u9E2D1/4",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "A16b",
       "NameEn": "Fragrant duck 1/2",
-      "NameZh": "香鸭1/2",
-      "Category": "头盘",
+      "NameZh": "\u9999\u9E2D1/2",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "A17",
       "NameEn": "Prawn Crackers",
-      "NameZh": "虾片",
-      "Category": "头盘",
+      "NameZh": "\u867E\u7247",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "A17a",
       "NameEn": "Special dark sauce",
-      "NameZh": "古汁",
-      "Category": "头盘",
+      "NameZh": "\u53E4\u6C41",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "a16c",
       "NameEn": "Duck skin",
-      "NameZh": "鸭皮",
-      "Category": "头盘",
+      "NameZh": "\u9E2D\u76AE",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "a17b",
-      "NameEn": "Curry 汁",
-      "NameZh": "咖喱汁",
-      "Category": "头盘",
+      "NameEn": "Curry \u6C41",
+      "NameZh": "\u5496\u55B1\u6C41",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "6",
       "NameEn": "Three delicacies potstickers",
-      "NameZh": "三鲜锅贴",
-      "Category": "头盘",
+      "NameZh": "\u4E09\u9C9C\u9505\u8D34",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "a17k",
-      "NameEn": "Satay 汁",
-      "NameZh": "沙爹汁",
-      "Category": "头盘",
+      "NameEn": "Satay \u6C41",
+      "NameZh": "\u6C99\u7239\u6C41",
+      "Category": "\u5934\u76D8",
       "Price": 0
     },
     {
       "Code": "A18G",
       "NameEn": "Chicken with Cashew Nuts",
-      "NameZh": "腰果鸡",
-      "Category": "鸡",
+      "NameZh": "\u8170\u679C\u9E21",
+      "Category": "\u9E21",
       "Price": 0
     },
     {
       "Code": "A18F",
-      "NameEn": "宫保鸡",
-      "NameZh": "宫保鸡",
-      "Category": "鸡",
+      "NameEn": "\u5BAB\u4FDD\u9E21",
+      "NameZh": "\u5BAB\u4FDD\u9E21",
+      "Category": "\u9E21",
       "Price": 0
     },
     {
       "Code": "A18E",
-      "NameEn": "Oyster sauce 鸡",
-      "NameZh": "蚝油鸡",
-      "Category": "鸡",
+      "NameEn": "Oyster sauce \u9E21",
+      "NameZh": "\u869D\u6CB9\u9E21",
+      "Category": "\u9E21",
       "Price": 0
     },
     {
       "Code": "A18D",
-      "NameEn": "Sichuan 鸡",
-      "NameZh": "四川鸡",
-      "Category": "鸡",
+      "NameEn": "Sichuan \u9E21",
+      "NameZh": "\u56DB\u5DDD\u9E21",
+      "Category": "\u9E21",
       "Price": 0
     },
     {
       "Code": "A18C",
-      "NameEn": "Bamboo shoot and mushroom 鸡",
-      "NameZh": "双冬鸡",
-      "Category": "鸡",
+      "NameEn": "Bamboo shoot and mushroom \u9E21",
+      "NameZh": "\u53CC\u51AC\u9E21",
+      "Category": "\u9E21",
       "Price": 0
     },
     {
       "Code": "A18A",
-      "NameEn": "Ginger and scallion 鸡",
-      "NameZh": "姜冲鸡",
-      "Category": "鸡",
+      "NameEn": "Ginger and scallion \u9E21",
+      "NameZh": "\u59DC\u51B2\u9E21",
+      "Category": "\u9E21",
       "Price": 0
     },
     {
       "Code": "A18B",
-      "NameEn": "豉椒鸡",
-      "NameZh": "豉椒鸡",
-      "Category": "鸡",
+      "NameEn": "\u8C49\u6912\u9E21",
+      "NameZh": "\u8C49\u6912\u9E21",
+      "Category": "\u9E21",
       "Price": 0
     },
     {
       "Code": "A18I",
-      "NameEn": "Mixed vegetables 鸡",
-      "NameZh": "什菜鸡",
-      "Category": "鸡",
+      "NameEn": "Mixed vegetables \u9E21",
+      "NameZh": "\u4EC0\u83DC\u9E21",
+      "Category": "\u9E21",
       "Price": 0
     },
     {
       "Code": "A18H",
-      "NameEn": "Curry 鸡",
-      "NameZh": "咖喱鸡",
-      "Category": "鸡",
+      "NameEn": "Curry \u9E21",
+      "NameZh": "\u5496\u55B1\u9E21",
+      "Category": "\u9E21",
       "Price": 0
     },
     {
       "Code": "a19I",
-      "NameEn": "Mixed vegetables 牛",
-      "NameZh": "什菜牛",
-      "Category": "牛",
+      "NameEn": "Mixed vegetables \u725B",
+      "NameZh": "\u4EC0\u83DC\u725B",
+      "Category": "\u725B",
       "Price": 0
     },
     {
       "Code": "A44",
       "NameEn": "Plain Noodles",
-      "NameZh": "净面",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u51C0\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "A45",
       "NameEn": "Beef Noodles",
-      "NameZh": "牛面",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u725B\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "A46",
       "NameEn": "Chicken Noodles",
-      "NameZh": "鸡面",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u9E21\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "A47",
       "NameEn": "Char Siu Noodles",
-      "NameZh": "叉面",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u53C9\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "A48",
       "NameEn": "Duck Noodles",
-      "NameZh": "鸭面",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u9E2D\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "A49",
       "NameEn": "King prawns noodles",
-      "NameZh": "大虾面",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u5927\u867E\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "A50",
       "NameEn": "Mixed seafood noodles",
-      "NameZh": "什才面",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u4EC0\u624D\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "A51",
       "NameEn": "Rice vermicelli",
-      "NameZh": "星米",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u661F\u7C73",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "A52",
       "NameEn": "Vegetable Vermicelli",
-      "NameZh": "素星米",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u7D20\u661F\u7C73",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "A53",
       "NameEn": "Lamb Noodles",
-      "NameZh": "羊面",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u7F8A\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "a53a",
       "NameEn": "Lamb Noodles",
-      "NameZh": "羊面",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u7F8A\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "a53g",
       "NameEn": "Mogu-style noodles",
-      "NameZh": "毛古面",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u6BDB\u53E4\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "a51q",
       "NameEn": "Beef Vermicelli",
-      "NameZh": "牛米",
-      "Category": "炒面 (Fried Noodles",
+      "NameZh": "\u725B\u7C73",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "a51t",
-      "NameEn": "特curry",
-      "NameZh": "特咖喱",
-      "Category": "炒面 (Fried Noodles",
+      "NameEn": "\u7279curry",
+      "NameZh": "\u7279\u5496\u55B1",
+      "Category": "\u7092\u9762 (Fried Noodles",
       "Price": 0
     },
     {
       "Code": "n5",
       "NameEn": "Golden salted egg yolk house-special tofu",
-      "NameZh": "金沙一品豆腐",
-      "Category": "新菜",
+      "NameZh": "\u91D1\u6C99\u4E00\u54C1\u8C46\u8150",
+      "Category": "\u65B0\u83DC",
       "Price": 0
     },
     {
       "Code": "n6",
       "NameEn": "Salted egg yolk baked pumpkin",
-      "NameZh": "咸蛋黄焗南瓜",
-      "Category": "新菜",
+      "NameZh": "\u54B8\u86CB\u9EC4\u7117\u5357\u74DC",
+      "Category": "\u65B0\u83DC",
       "Price": 16.9
     },
     {
       "Code": "k03",
-      "NameEn": "三人套餐",
-      "NameZh": "三人套餐",
-      "Category": "新菜",
+      "NameEn": "\u4E09\u4EBA\u5957\u9910",
+      "NameZh": "\u4E09\u4EBA\u5957\u9910",
+      "Category": "\u65B0\u83DC",
       "Price": 0
     },
     {
       "Code": "n8",
       "NameEn": "Poached Fish in Chili Oil",
-      "NameZh": "水煮鱼",
-      "Category": "新菜",
+      "NameZh": "\u6C34\u716E\u9C7C",
+      "Category": "\u65B0\u83DC",
       "Price": 18.9
     },
     {
       "Code": "n9",
-      "NameEn": "水boiled 牛",
-      "NameZh": "水煮牛",
-      "Category": "新菜",
+      "NameEn": "\u6C34boiled \u725B",
+      "NameZh": "\u6C34\u716E\u725B",
+      "Category": "\u65B0\u83DC",
       "Price": 0
     },
     {
       "Code": "n10",
-      "NameEn": "水boiled pork",
-      "NameZh": "水煮猪肉",
-      "Category": "新菜",
+      "NameEn": "\u6C34boiled pork",
+      "NameZh": "\u6C34\u716E\u732A\u8089",
+      "Category": "\u65B0\u83DC",
       "Price": 0
     },
     {
       "Code": "n11",
       "NameEn": "Enoki mushroom shredded pork",
-      "NameZh": "金针菇肉丝",
-      "Category": "新菜",
+      "NameZh": "\u91D1\u9488\u83C7\u8089\u4E1D",
+      "Category": "\u65B0\u83DC",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Vegetarian 餐",
-      "NameZh": "素餐",
-      "Category": "套餐",
+      "NameEn": "Vegetarian \u9910",
+      "NameZh": "\u7D20\u9910",
+      "Category": "\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Vegetarian 食",
-      "NameZh": "素食",
-      "Category": "套餐",
+      "NameEn": "Vegetarian \u98DF",
+      "NameZh": "\u7D20\u98DF",
+      "Category": "\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+green beans",
-      "NameZh": "+四季豆",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002Bgreen beans",
+      "NameZh": "\u002B\u56DB\u5B63\u8C46",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+bitter melon",
-      "NameZh": "+苦瓜",
-      "Category": "加 (Add-ons",
-      "Price": 0
-    },
-    {
-      "Code": "",
-      "NameEn": "Noodles",
-      "NameZh": "面",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002Bbitter melon",
+      "NameZh": "\u002B\u82E6\u74DC",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Noodles",
-      "NameZh": "加面",
-      "Category": "加 (Add-ons",
+      "NameZh": "\u9762",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Fried noodles 底",
-      "NameZh": "炒面底",
-      "Category": "加 (Add-ons",
+      "NameEn": "Noodles",
+      "NameZh": "\u52A0\u9762",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+small 白菜",
-      "NameZh": "+小白菜",
-      "Category": "加 (Add-ons",
+      "NameEn": "Fried noodles \u5E95",
+      "NameZh": "\u7092\u9762\u5E95",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "醋",
-      "NameZh": "加醋",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002Bsmall \u767D\u83DC",
+      "NameZh": "\u002B\u5C0F\u767D\u83DC",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+",
-      "NameZh": "+（藕）",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u918B",
+      "NameZh": "\u52A0\u918B",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+tofu skin",
-      "NameZh": "+腐竹",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002B",
+      "NameZh": "\u002B\uFF08\u85D5\uFF09",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+白radish",
-      "NameZh": "+白萝卜",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002Btofu skin",
+      "NameZh": "\u002B\u8150\u7AF9",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+血",
-      "NameZh": "+血",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002B\u767Dradish",
+      "NameZh": "\u002B\u767D\u841D\u535C",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+粉丝",
-      "NameZh": "+粉丝",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002B\u8840",
+      "NameZh": "\u002B\u8840",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "花椒",
-      "NameZh": "加花椒",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002B\u7C89\u4E1D",
+      "NameZh": "\u002B\u7C89\u4E1D",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "外卖",
-      "NameZh": "外卖",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u82B1\u6912",
+      "NameZh": "\u52A0\u82B1\u6912",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+午餐肉",
-      "NameZh": "+午餐肉",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u5916\u5356",
+      "NameZh": "\u5916\u5356",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+enoki mushroom",
-      "NameZh": "+金针菇",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002B\u5348\u9910\u8089",
+      "NameZh": "\u002B\u5348\u9910\u8089",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+wood ear mushroom",
-      "NameZh": "+木耳",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002Benoki mushroom",
+      "NameZh": "\u002B\u91D1\u9488\u83C7",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+potato 片",
-      "NameZh": "+土豆片",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002Bwood ear mushroom",
+      "NameZh": "\u002B\u6728\u8033",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+香菜",
-      "NameZh": "+香菜",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002Bpotato \u7247",
+      "NameZh": "\u002B\u571F\u8C46\u7247",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+tofu",
-      "NameZh": "+豆腐",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002B\u9999\u83DC",
+      "NameZh": "\u002B\u9999\u83DC",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "竹马",
-      "NameZh": "加竹马",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002Btofu",
+      "NameZh": "\u002B\u8C46\u8150",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "青冲仔",
-      "NameZh": "加青冲仔",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u7AF9\u9A6C",
+      "NameZh": "\u52A0\u7AF9\u9A6C",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "金笋",
-      "NameZh": "加金笋",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u9752\u51B2\u4ED4",
+      "NameZh": "\u52A0\u9752\u51B2\u4ED4",
+      "Category": "\u52A0 (Add-ons",
+      "Price": 0
+    },
+    {
+      "Code": "",
+      "NameEn": "\u91D1\u7B0B",
+      "NameZh": "\u52A0\u91D1\u7B0B",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Cashew",
-      "NameZh": "加腰果",
-      "Category": "加 (Add-ons",
+      "NameZh": "\u52A0\u8170\u679C",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "洋冲",
-      "NameZh": "加洋冲",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u6D0B\u51B2",
+      "NameZh": "\u52A0\u6D0B\u51B2",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "青椒",
-      "NameZh": "加青椒",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u9752\u6912",
+      "NameZh": "\u52A0\u9752\u6912",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Mogu-style",
-      "NameZh": "加毛古",
-      "Category": "加 (Add-ons",
+      "NameZh": "\u52A0\u6BDB\u53E4",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "青瓜",
-      "NameZh": "加青瓜",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u9752\u74DC",
+      "NameZh": "\u52A0\u9752\u74DC",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "黑椒汁",
-      "NameZh": "黑椒汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u9ED1\u6912\u6C41",
+      "NameZh": "\u9ED1\u6912\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "姜",
-      "NameZh": "加姜",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u59DC",
+      "NameZh": "\u52A0\u59DC",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "芽才",
-      "NameZh": "加芽才",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u82BD\u624D",
+      "NameZh": "\u52A0\u82BD\u624D",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Pineapple",
-      "NameZh": "加菠萝",
-      "Category": "加 (Add-ons",
+      "NameZh": "\u52A0\u83E0\u841D",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "豆",
-      "NameZh": "加豆",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u8C46",
+      "NameZh": "\u52A0\u8C46",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "牛",
-      "NameZh": "加牛",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u725B",
+      "NameZh": "\u52A0\u725B",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "大下",
-      "NameZh": "加大下",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u5927\u4E0B",
+      "NameZh": "\u52A0\u5927\u4E0B",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "鸡",
-      "NameZh": "加鸡",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u9E21",
+      "NameZh": "\u52A0\u9E21",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "鸭",
-      "NameZh": "加鸭",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u9E2D",
+      "NameZh": "\u52A0\u9E2D",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "下仔",
-      "NameZh": "加下仔",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u4E0B\u4ED4",
+      "NameZh": "\u52A0\u4E0B\u4ED4",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Char siu 烧",
-      "NameZh": "加叉烧",
-      "Category": "加 (Add-ons",
+      "NameEn": "Char siu \u70E7",
+      "NameZh": "\u52A0\u53C9\u70E7",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "宫保",
-      "NameZh": "宫保",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u5BAB\u4FDD",
+      "NameZh": "\u5BAB\u4FDD",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "咕咾汁",
-      "NameZh": "咕咾汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u5495\u54BE\u6C41",
+      "NameZh": "\u5495\u54BE\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Satay 汁",
-      "NameZh": "沙爹汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "Satay \u6C41",
+      "NameZh": "\u6C99\u7239\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "梅酱",
-      "NameZh": "梅酱",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u6885\u9171",
+      "NameZh": "\u6885\u9171",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "北京汁",
-      "NameZh": "北京汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u5317\u4EAC\u6C41",
+      "NameZh": "\u5317\u4EAC\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Oyster sauce",
-      "NameZh": "蚝油",
-      "Category": "加 (Add-ons",
+      "NameZh": "\u869D\u6CB9",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "BBQ汁",
-      "NameZh": "BBQ汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "BBQ\u6C41",
+      "NameZh": "BBQ\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "柠汁",
-      "NameZh": "柠汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u67E0\u6C41",
+      "NameZh": "\u67E0\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Sichuan 汁",
-      "NameZh": "四川汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "Sichuan \u6C41",
+      "NameZh": "\u56DB\u5DDD\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Seafood 酱",
-      "NameZh": "海鲜酱",
-      "Category": "加 (Add-ons",
+      "NameEn": "Seafood \u9171",
+      "NameZh": "\u6D77\u9C9C\u9171",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "咖汁",
-      "NameZh": "咖汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u5496\u6C41",
+      "NameZh": "\u5496\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "辣汁",
-      "NameZh": "辣汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u8FA3\u6C41",
+      "NameZh": "\u8FA3\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "中式汁",
-      "NameZh": "中式汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u4E2D\u5F0F\u6C41",
+      "NameZh": "\u4E2D\u5F0F\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "豉椒汁",
-      "NameZh": "豉椒汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u8C49\u6912\u6C41",
+      "NameZh": "\u8C49\u6912\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "橙汁",
-      "NameZh": "橙汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u6A59\u6C41",
+      "NameZh": "\u6A59\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "分汁",
-      "NameZh": "分汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u5206\u6C41",
+      "NameZh": "\u5206\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "多汁",
-      "NameZh": "多汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u591A\u6C41",
+      "NameZh": "\u591A\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "G汁",
-      "NameZh": "G汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "G\u6C41",
+      "NameZh": "G\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "豉油",
-      "NameZh": "豉油",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u8C49\u6CB9",
+      "NameZh": "\u8C49\u6CB9",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Fried rice",
-      "NameZh": "炒饭",
-      "Category": "加 (Add-ons",
+      "NameZh": "\u7092\u996D",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "淡",
-      "NameZh": "淡",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u6DE1",
+      "NameZh": "\u6DE1",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "+duck skin",
-      "NameZh": "+鸭皮",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u002Bduck skin",
+      "NameZh": "\u002B\u9E2D\u76AE",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "熟",
-      "NameZh": "熟",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u719F",
+      "NameZh": "\u719F",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "蛋",
-      "NameZh": "加蛋",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u86CB",
+      "NameZh": "\u52A0\u86CB",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "才",
-      "NameZh": "加才",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u624D",
+      "NameZh": "\u52A0\u624D",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "招牌汁",
-      "NameZh": "招牌汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u62DB\u724C\u6C41",
+      "NameZh": "\u62DB\u724C\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "蒜",
-      "NameZh": "加蒜",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u849C",
+      "NameZh": "\u52A0\u849C",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "辣",
-      "NameZh": "加辣",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u8FA3",
+      "NameZh": "\u52A0\u8FA3",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "蕃茄",
-      "NameZh": "加蕃茄",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u8543\u8304",
+      "NameZh": "\u52A0\u8543\u8304",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "条",
-      "NameZh": "条",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u6761",
+      "NameZh": "\u6761",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Steamed Rice",
-      "NameZh": "白饭",
-      "Category": "加 (Add-ons",
+      "NameZh": "\u767D\u996D",
+      "Category": "\u52A0 (Add-ons",
       "Price": 3.5
     },
     {
       "Code": "",
-      "NameEn": "蒜fried rice",
-      "NameZh": "蒜炒饭",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u849Cfried rice",
+      "NameZh": "\u849C\u7092\u996D",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "粟米",
-      "NameZh": "加粟米",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u7C9F\u7C73",
+      "NameZh": "\u52A0\u7C9F\u7C73",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "中熟",
-      "NameZh": "中熟",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u4E2D\u719F",
+      "NameZh": "\u4E2D\u719F",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "蜜汁",
-      "NameZh": "蜜汁",
-      "Category": "加 (Add-ons",
+      "NameEn": "\u871C\u6C41",
+      "NameZh": "\u871C\u6C41",
+      "Category": "\u52A0 (Add-ons",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "青椒",
-      "NameZh": "免青椒",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u9752\u6912",
+      "NameZh": "\u514D\u9752\u6912",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Less 肉",
-      "NameZh": "少肉",
-      "Category": "免 (Exclusions",
+      "NameEn": "Less \u8089",
+      "NameZh": "\u5C11\u8089",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Less 醋",
-      "NameZh": "少醋",
-      "Category": "免 (Exclusions",
+      "NameEn": "Less \u918B",
+      "NameZh": "\u5C11\u918B",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Less less 辣",
-      "NameZh": "少少辣",
-      "Category": "免 (Exclusions",
+      "NameEn": "Less less \u8FA3",
+      "NameZh": "\u5C11\u5C11\u8FA3",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "改small 份",
-      "NameZh": "改小份",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u6539small \u4EFD",
+      "NameZh": "\u6539\u5C0F\u4EFD",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Less 糖",
-      "NameZh": "少糖",
-      "Category": "免 (Exclusions",
+      "NameEn": "Less \u7CD6",
+      "NameZh": "\u5C11\u7CD6",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Pork intestine",
-      "NameZh": "免肥肠",
-      "Category": "免 (Exclusions",
+      "NameZh": "\u514D\u80A5\u80A0",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Less 油",
-      "NameZh": "少油",
-      "Category": "免 (Exclusions",
+      "NameEn": "Less \u6CB9",
+      "NameZh": "\u5C11\u6CB9",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "葱姜蒜",
-      "NameZh": "免葱姜蒜",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u8471\u59DC\u849C",
+      "NameZh": "\u514D\u8471\u59DC\u849C",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "醋",
-      "NameZh": "免醋",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u918B",
+      "NameZh": "\u514D\u918B",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "葱",
-      "NameZh": "免葱",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u8471",
+      "NameZh": "\u514D\u8471",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "香菜",
-      "NameZh": "免香菜",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u9999\u83DC",
+      "NameZh": "\u514D\u9999\u83DC",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Century egg",
-      "NameZh": "免皮蛋",
-      "Category": "免 (Exclusions",
+      "NameZh": "\u514D\u76AE\u86CB",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "麻椒",
-      "NameZh": "免麻椒",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u9EBB\u6912",
+      "NameZh": "\u514D\u9EBB\u6912",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "牙才",
-      "NameZh": "免牙才",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u7259\u624D",
+      "NameZh": "\u514D\u7259\u624D",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "竹笋",
-      "NameZh": "免竹笋",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u7AF9\u7B0B",
+      "NameZh": "\u514D\u7AF9\u7B0B",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "豆",
-      "NameZh": "免豆",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u8C46",
+      "NameZh": "\u514D\u8C46",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Pineapple",
-      "NameZh": "免菠萝",
-      "Category": "免 (Exclusions",
+      "NameZh": "\u514D\u83E0\u841D",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Mogu-style",
-      "NameZh": "免毛古",
-      "Category": "免 (Exclusions",
+      "NameZh": "\u514D\u6BDB\u53E4",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "才",
-      "NameZh": "免才",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u624D",
+      "NameZh": "\u514D\u624D",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "马蹄",
-      "NameZh": "免马蹄",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u9A6C\u8E44",
+      "NameZh": "\u514D\u9A6C\u8E44",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Less 冲",
-      "NameZh": "少冲",
-      "Category": "免 (Exclusions",
+      "NameEn": "Less \u51B2",
+      "NameZh": "\u5C11\u51B2",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "洋冲",
-      "NameZh": "免洋冲",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u6D0B\u51B2",
+      "NameZh": "\u514D\u6D0B\u51B2",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
       "NameEn": "Cashew",
-      "NameZh": "免腰果",
-      "Category": "免 (Exclusions",
+      "NameZh": "\u514D\u8170\u679C",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "金笋",
-      "NameZh": "免金笋",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u91D1\u7B0B",
+      "NameZh": "\u514D\u91D1\u7B0B",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "姜",
-      "NameZh": "免姜",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u59DC",
+      "NameZh": "\u514D\u59DC",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "猪",
-      "NameZh": "免猪",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u732A",
+      "NameZh": "\u514D\u732A",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "下仔",
-      "NameZh": "免下仔",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u4E0B\u4ED4",
+      "NameZh": "\u514D\u4E0B\u4ED4",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "下",
-      "NameZh": "免下",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u4E0B",
+      "NameZh": "\u514D\u4E0B",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "汁",
-      "NameZh": "免汁",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u6C41",
+      "NameZh": "\u514D\u6C41",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Less 汁",
-      "NameZh": "少汁",
-      "Category": "免 (Exclusions",
+      "NameEn": "Less \u6C41",
+      "NameZh": "\u5C11\u6C41",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "辣",
-      "NameZh": "免辣",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u8FA3",
+      "NameZh": "\u514D\u8FA3",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "蛋",
-      "NameZh": "免蛋",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u86CB",
+      "NameZh": "\u514D\u86CB",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "味精",
-      "NameZh": "免味精",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u5473\u7CBE",
+      "NameZh": "\u514D\u5473\u7CBE",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "盐",
-      "NameZh": "免盐",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u76D0",
+      "NameZh": "\u514D\u76D0",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Noodles 粉",
-      "NameZh": "免面粉",
-      "Category": "免 (Exclusions",
+      "NameEn": "Noodles \u7C89",
+      "NameZh": "\u514D\u9762\u7C89",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Rice 条",
-      "NameZh": "免饭条",
-      "Category": "免 (Exclusions",
+      "NameEn": "Rice \u6761",
+      "NameZh": "\u514D\u996D\u6761",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Less 蒜",
-      "NameZh": "少蒜",
-      "Category": "免 (Exclusions",
+      "NameEn": "Less \u849C",
+      "NameZh": "\u5C11\u849C",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Less 盐",
-      "NameZh": "少盐",
-      "Category": "免 (Exclusions",
+      "NameEn": "Less \u76D0",
+      "NameZh": "\u5C11\u76D0",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "蒜",
-      "NameZh": "免蒜",
-      "Category": "免 (Exclusions",
+      "NameEn": "\u849C",
+      "NameZh": "\u514D\u849C",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "",
-      "NameEn": "Less 辣",
-      "NameZh": "少辣",
-      "Category": "免 (Exclusions",
+      "NameEn": "Less \u8FA3",
+      "NameZh": "\u5C11\u8FA3",
+      "Category": "\u514D (Exclusions",
       "Price": 0
     },
     {
       "Code": "h01",
       "NameEn": "Hot Pot",
-      "NameZh": "火锅",
-      "Category": "火锅",
+      "NameZh": "\u706B\u9505",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "h02",
-      "NameEn": "学生火锅",
-      "NameZh": "学生火锅",
-      "Category": "火锅",
+      "NameEn": "\u5B66\u751F\u706B\u9505",
+      "NameZh": "\u5B66\u751F\u706B\u9505",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "h03",
-      "NameEn": "特价火锅",
-      "NameZh": "特价火锅",
-      "Category": "火锅",
+      "NameEn": "\u7279\u4EF7\u706B\u9505",
+      "NameZh": "\u7279\u4EF7\u706B\u9505",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "h04",
       "NameEn": "Kawasaki Sauce",
-      "NameZh": "川崎酱",
-      "Category": "火锅",
+      "NameZh": "\u5DDD\u5D0E\u9171",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "hg102",
       "NameEn": "Meal for 1",
       "NameZh": "meal for 1",
-      "Category": "火锅",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "h05",
-      "NameEn": "Lamb spine 火锅",
-      "NameZh": "羊蝎子火锅",
-      "Category": "火锅",
+      "NameEn": "Lamb spine \u706B\u9505",
+      "NameZh": "\u7F8A\u874E\u5B50\u706B\u9505",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "h06",
-      "NameEn": "刷卡lamb spine 火锅",
-      "NameZh": "刷卡羊蝎子火锅",
-      "Category": "火锅",
+      "NameEn": "\u5237\u5361lamb spine \u706B\u9505",
+      "NameZh": "\u5237\u5361\u7F8A\u874E\u5B50\u706B\u9505",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "ht01",
-      "NameEn": "四层一soup",
-      "NameZh": "四层一汤",
-      "Category": "火锅",
+      "NameEn": "\u56DB\u5C42\u4E00soup",
+      "NameZh": "\u56DB\u5C42\u4E00\u6C64",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "ht02",
-      "NameEn": "4 层2soup",
-      "NameZh": "4 层2汤",
-      "Category": "火锅",
+      "NameEn": "4 \u5C422soup",
+      "NameZh": "4 \u5C422\u6C64",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "jc",
-      "NameEn": "肉",
-      "NameZh": "肉",
-      "Category": "火锅",
+      "NameEn": "\u8089",
+      "NameZh": "\u8089",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "jc02",
-      "NameEn": "丸子",
-      "NameZh": "丸子",
-      "Category": "火锅",
+      "NameEn": "\u4E38\u5B50",
+      "NameZh": "\u4E38\u5B50",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "jc03",
-      "NameEn": "包",
-      "NameZh": "包",
-      "Category": "火锅",
+      "NameEn": "\u5305",
+      "NameZh": "\u5305",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "ht04",
-      "NameEn": "菜",
-      "NameZh": "菜",
-      "Category": "火锅",
+      "NameEn": "\u83DC",
+      "NameZh": "\u83DC",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "h30",
       "NameEn": "Crab",
-      "NameZh": "螃蟹",
-      "Category": "火锅",
+      "NameZh": "\u8783\u87F9",
+      "Category": "\u706B\u9505",
       "Price": 0
     },
     {
       "Code": "A220",
-      "NameEn": "豉椒squid",
-      "NameZh": "豉椒鱿鱼",
-      "Category": "鲜鱿",
+      "NameEn": "\u8C49\u6912squid",
+      "NameZh": "\u8C49\u6912\u9C7F\u9C7C",
+      "Category": "\u9C9C\u9C7F",
       "Price": 0
     },
     {
       "Code": "n07",
-      "NameEn": "冬瓜丸子soup",
-      "NameZh": "冬瓜丸子汤",
-      "Category": "汤（大）",
+      "NameEn": "\u51AC\u74DC\u4E38\u5B50soup",
+      "NameZh": "\u51AC\u74DC\u4E38\u5B50\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 0
     },
     {
       "Code": "n08",
-      "NameEn": "Small 白菜丸子soup",
-      "NameZh": "小白菜丸子汤",
-      "Category": "汤（大）",
+      "NameEn": "Small \u767D\u83DC\u4E38\u5B50soup",
+      "NameZh": "\u5C0F\u767D\u83DC\u4E38\u5B50\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 0
     },
     {
       "Code": "x117",
-      "NameEn": "冬瓜spare ribs soup",
-      "NameZh": "冬瓜排骨汤",
-      "Category": "汤（大）",
+      "NameEn": "\u51AC\u74DCspare ribs soup",
+      "NameZh": "\u51AC\u74DC\u6392\u9AA8\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 12.9
     },
     {
       "Code": "x118",
       "NameEn": "West Lake Beef Soup",
-      "NameZh": "西湖牛肉羹",
-      "Category": "汤（大）",
+      "NameZh": "\u897F\u6E56\u725B\u8089\u7FB9",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 10.9
     },
     {
       "Code": "x119",
-      "NameEn": "青菜tofu soup",
-      "NameZh": "青菜豆腐汤",
-      "Category": "汤（大）",
+      "NameEn": "\u9752\u83DCtofu soup",
+      "NameZh": "\u9752\u83DC\u8C46\u8150\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 9.9
     },
     {
       "Code": "x120",
-      "NameEn": "香菜seafood tofu thick soup",
-      "NameZh": "香菜海鲜豆腐羹",
-      "Category": "汤（大）",
+      "NameEn": "\u9999\u83DCseafood tofu thick soup",
+      "NameZh": "\u9999\u83DC\u6D77\u9C9C\u8C46\u8150\u7FB9",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 10.9
     },
     {
       "Code": "x121",
       "NameEn": "Fish slices tofu soup",
-      "NameZh": "鱼片豆腐汤",
-      "Category": "汤（大）",
+      "NameZh": "\u9C7C\u7247\u8C46\u8150\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 11.9
     },
     {
       "Code": "x122",
-      "NameEn": "Three delicacies 酸辣soup",
-      "NameZh": "三鲜酸辣汤",
-      "Category": "汤（大）",
+      "NameEn": "Three delicacies \u9178\u8FA3soup",
+      "NameZh": "\u4E09\u9C9C\u9178\u8FA3\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 11.9
     },
     {
       "Code": "x123",
-      "NameEn": "三丝酸辣soup",
-      "NameZh": "三丝酸辣汤",
-      "Category": "汤（大）",
+      "NameEn": "\u4E09\u4E1D\u9178\u8FA3soup",
+      "NameZh": "\u4E09\u4E1D\u9178\u8FA3\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 9.9
     },
     {
       "Code": "x124",
-      "NameEn": "Tomato 紫菜蛋花soup",
-      "NameZh": "番茄紫菜蛋花汤",
-      "Category": "汤（大）",
+      "NameEn": "Tomato \u7D2B\u83DC\u86CB\u82B1soup",
+      "NameZh": "\u756A\u8304\u7D2B\u83DC\u86CB\u82B1\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 9.9
     },
     {
       "Code": "x125",
-      "NameEn": "营养菌soup",
-      "NameZh": "营养菌汤",
-      "Category": "汤（大）",
+      "NameEn": "\u8425\u517B\u83CCsoup",
+      "NameZh": "\u8425\u517B\u83CC\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 9.9
     },
     {
       "Code": "x1176",
-      "NameEn": "上soup Chinese cabbage",
-      "NameZh": "上汤大白菜",
-      "Category": "汤（大）",
+      "NameEn": "\u4E0Asoup Chinese cabbage",
+      "NameZh": "\u4E0A\u6C64\u5927\u767D\u83DC",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 0
     },
     {
       "Code": "x1110",
       "NameEn": "Lamb radish soup",
-      "NameZh": "羊肉萝卜汤",
-      "Category": "汤（大）",
+      "NameZh": "\u7F8A\u8089\u841D\u535C\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 0
     },
     {
       "Code": "x1170",
-      "NameEn": "冬瓜丸子soup",
-      "NameZh": "冬瓜丸子汤",
-      "Category": "汤（大）",
+      "NameEn": "\u51AC\u74DC\u4E38\u5B50soup",
+      "NameZh": "\u51AC\u74DC\u4E38\u5B50\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 0
     },
     {
       "Code": "x1170",
-      "NameEn": "Small 白菜丸子soup",
-      "NameZh": "小白菜丸子汤",
-      "Category": "汤（大）",
+      "NameEn": "Small \u767D\u83DC\u4E38\u5B50soup",
+      "NameZh": "\u5C0F\u767D\u83DC\u4E38\u5B50\u6C64",
+      "Category": "\u6C64\uFF08\u5927\uFF09",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "qindao",
       "NameEn": "Tsingtao",
-      "Category": "瓶装啤酒",
+      "NameZh": "qindao",
+      "Category": "\u74F6\u88C5\u5564\u9152",
       "Price": 4.3
     },
     {
       "Code": "",
-      "NameZh": "snow",
       "NameEn": "Snow Beer",
-      "Category": "瓶装啤酒",
+      "NameZh": "snow",
+      "Category": "\u74F6\u88C5\u5564\u9152",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "long bloned",
       "NameEn": "Long Blond",
-      "Category": "瓶装啤酒",
+      "NameZh": "long bloned",
+      "Category": "\u74F6\u88C5\u5564\u9152",
       "Price": 6.8
     },
     {
       "Code": "",
-      "NameZh": "Tiger",
       "NameEn": "Tiger Beer",
-      "Category": "瓶装啤酒",
+      "NameZh": "Tiger",
+      "Category": "\u74F6\u88C5\u5564\u9152",
       "Price": 4.3
     },
     {
       "Code": "",
-      "NameZh": "Cider Bulmers",
       "NameEn": "Bulmers Cider",
-      "Category": "瓶装啤酒",
+      "NameZh": "Cider Bulmers",
+      "Category": "\u74F6\u88C5\u5564\u9152",
       "Price": 6.9
     },
     {
       "Code": "",
-      "NameZh": "Adnams - The bitter",
       "NameEn": "Adnams Bitter",
-      "Category": "瓶装啤酒",
+      "NameZh": "Adnams - The bitter",
+      "Category": "\u74F6\u88C5\u5564\u9152",
       "Price": 6.8
     },
     {
       "Code": "",
-      "NameZh": "Becks",
       "NameEn": "Becks",
-      "Category": "瓶装啤酒",
+      "NameZh": "Becks",
+      "Category": "\u74F6\u88C5\u5564\u9152",
       "Price": 3.8
     },
     {
       "Code": "",
-      "NameZh": "Tsingtao",
       "NameEn": "Tsingtao",
-      "Category": "瓶装啤酒",
+      "NameZh": "Tsingtao",
+      "Category": "\u74F6\u88C5\u5564\u9152",
       "Price": 4.3
     },
     {
       "Code": "",
-      "NameZh": "Prosecco",
       "NameEn": "Prosecco",
-      "Category": "香槟/气泡酒",
+      "NameZh": "Prosecco",
+      "Category": "\u9999\u69DF/\u6C14\u6CE1\u9152",
       "Price": 28.95
     },
     {
       "Code": "",
-      "NameZh": "Champagne",
       "NameEn": "Champagne",
-      "Category": "香槟/气泡酒",
+      "NameZh": "Champagne",
+      "Category": "\u9999\u69DF/\u6C14\u6CE1\u9152",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "Cava",
       "NameEn": "Cava",
-      "Category": "香槟/气泡酒",
+      "NameZh": "Cava",
+      "Category": "\u9999\u69DF/\u6C14\u6CE1\u9152",
       "Price": 0
     },
     {
       "Code": "006",
-      "NameZh": "Shiraz",
       "NameEn": "Shiraz",
-      "Category": "红葡萄酒",
+      "NameZh": "Shiraz",
+      "Category": "\u7EA2\u8461\u8404\u9152",
       "Price": 0
     },
     {
       "Code": "1a",
-      "NameZh": "House Red (SG)",
       "NameEn": "House Red (SG)",
-      "Category": "红葡萄酒",
+      "NameZh": "House Red (SG)",
+      "Category": "\u7EA2\u8461\u8404\u9152",
       "Price": 5.5
     },
     {
       "Code": "1b",
-      "NameZh": "House Red (LG)",
       "NameEn": "House Red (LG)",
-      "Category": "红葡萄酒",
+      "NameZh": "House Red (LG)",
+      "Category": "\u7EA2\u8461\u8404\u9152",
       "Price": 7.5
     },
     {
       "Code": "2",
-      "NameZh": "Merlot",
       "NameEn": "Merlot",
-      "Category": "红葡萄酒",
+      "NameZh": "Merlot",
+      "Category": "\u7EA2\u8461\u8404\u9152",
       "Price": 26.9
     },
     {
       "Code": "5",
-      "NameZh": "Primitivo Di Puglia",
       "NameEn": "Primitivo Di Puglia",
-      "Category": "红葡萄酒",
+      "NameZh": "Primitivo Di Puglia",
+      "Category": "\u7EA2\u8461\u8404\u9152",
       "Price": 32.9
     },
     {
       "Code": "4",
-      "NameZh": "Rioja",
       "NameEn": "Rioja",
-      "Category": "红葡萄酒",
+      "NameZh": "Rioja",
+      "Category": "\u7EA2\u8461\u8404\u9152",
       "Price": 28.9
     },
     {
       "Code": "3",
-      "NameZh": "Cabernet Sauvignon",
       "NameEn": "Cabernet Sauvignon",
-      "Category": "红葡萄酒",
+      "NameZh": "Cabernet Sauvignon",
+      "Category": "\u7EA2\u8461\u8404\u9152",
       "Price": 26.9
     },
     {
       "Code": "1",
-      "NameZh": "House Red (Bottle)",
       "NameEn": "House Red (Bottle)",
-      "Category": "红葡萄酒",
+      "NameZh": "House Red (Bottle)",
+      "Category": "\u7EA2\u8461\u8404\u9152",
       "Price": 21.9
     },
     {
       "Code": "6a",
-      "NameZh": "glass rose",
       "NameEn": "glass rose",
-      "Category": "桃红葡萄酒",
+      "NameZh": "glass rose",
+      "Category": "\u6843\u7EA2\u8461\u8404\u9152",
       "Price": 5.5
     },
     {
       "Code": "6",
-      "NameZh": "gold County",
       "NameEn": "gold County",
-      "Category": "桃红葡萄酒",
+      "NameZh": "gold County",
+      "Category": "\u6843\u7EA2\u8461\u8404\u9152",
       "Price": 21.9
     },
     {
       "Code": "",
-      "NameZh": "Still Mineral Water (大)",
       "NameEn": "Large Still Mineral Water",
-      "Category": "软饮料",
+      "NameZh": "Still Mineral Water (\u5927)",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 5.9
     },
     {
       "Code": "",
-      "NameZh": "plum drink酸梅",
       "NameEn": "Sour Plum Drink",
-      "Category": "软饮料",
+      "NameZh": "plum drink\u9178\u6885",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 3.5
     },
     {
       "Code": "",
-      "NameZh": "diet coke",
       "NameEn": "Diet Coke",
-      "Category": "软饮料",
+      "NameZh": "diet coke",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 2.9
     },
     {
       "Code": "",
-      "NameZh": "coke",
       "NameEn": "Coca-Cola",
-      "Category": "软饮料",
+      "NameZh": "coke",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 2.9
     },
     {
       "Code": "",
-      "NameZh": "Soy Milk (HOT/COLD)",
       "NameEn": "Soy Milk (Hot/Cold)",
-      "Category": "软饮料",
+      "NameZh": "Soy Milk (HOT/COLD)",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 2.8
     },
     {
       "Code": "",
-      "NameZh": "Lemon Tea",
       "NameEn": "Lemon Tea",
-      "Category": "软饮料",
+      "NameZh": "Lemon Tea",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 2.8
     },
     {
       "Code": "",
-      "NameZh": "Herber Tea",
       "NameEn": "Herbal Tea",
-      "Category": "软饮料",
+      "NameZh": "Herber Tea",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 3.0
     },
     {
       "Code": "",
-      "NameZh": "tango",
       "NameEn": "Tango",
-      "Category": "软饮料",
+      "NameZh": "tango",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 2.9
     },
     {
       "Code": "",
-      "NameZh": "Parkling Mineral Water (小)",
       "NameEn": "Small Sparkling Mineral Water",
-      "Category": "软饮料",
+      "NameZh": "Parkling Mineral Water (\u5C0F)",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 2.8
     },
     {
       "Code": "",
-      "NameZh": "iced green tea",
       "NameEn": "Iced Green Tea",
-      "Category": "软饮料",
+      "NameZh": "iced green tea",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 3.5
     },
     {
       "Code": "",
-      "NameZh": "Aloe Vera",
       "NameEn": "Aloe Vera Drink",
-      "Category": "软饮料",
+      "NameZh": "Aloe Vera",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 3.5
     },
     {
       "Code": "",
-      "NameZh": "Lipton Ice Tea",
       "NameEn": "Lipton Iced Tea",
-      "Category": "软饮料",
+      "NameZh": "Lipton Ice Tea",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "Mango Juice",
       "NameEn": "Mango Juice",
-      "Category": "软饮料",
+      "NameZh": "Mango Juice",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 2.9
     },
     {
       "Code": "",
-      "NameZh": "Apple Juice",
       "NameEn": "Apple Juice",
-      "Category": "软饮料",
+      "NameZh": "Apple Juice",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 2.9
     },
     {
       "Code": "",
-      "NameZh": "椰汁、",
       "NameEn": "Coconut Juice",
-      "Category": "软饮料",
+      "NameZh": "\u6930\u6C41\u3001",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "盒菊花",
       "NameEn": "Chrysanthemum Drink",
-      "Category": "软饮料",
+      "NameZh": "\u76D2\u83CA\u82B1",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "noodle",
       "NameEn": "Noodle",
-      "Category": "软饮料",
+      "NameZh": "noodle",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "Still Mineral Water (小)",
       "NameEn": "Small Still Mineral Water",
-      "Category": "软饮料",
+      "NameZh": "Still Mineral Water (\u5C0F)",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 2.8
     },
     {
       "Code": "",
-      "NameZh": "小名溜溜",
       "NameEn": "Xiaoming Lychee",
-      "Category": "软饮料",
+      "NameZh": "\u5C0F\u540D\u6E9C\u6E9C",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "元森白桃",
       "NameEn": "Genmori White Peach",
-      "Category": "软饮料",
+      "NameZh": "\u5143\u68EE\u767D\u6843",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "东方树叶",
       "NameEn": "Oriental Leaf Tea",
-      "Category": "软饮料",
+      "NameZh": "\u4E1C\u65B9\u6811\u53F6",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "large iced tea",
       "NameEn": "Large Iced Tea",
-      "Category": "软饮料",
+      "NameZh": "large iced tea",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "large 7 up",
       "NameEn": "Large 7 Up",
-      "Category": "软饮料",
+      "NameZh": "large 7 up",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "Parkling Mineral Water (大)",
       "NameEn": "Large Sparkling Mineral Water",
-      "Category": "软饮料",
+      "NameZh": "Parkling Mineral Water (\u5927)",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 5.9
     },
     {
       "Code": "",
-      "NameZh": "big soy milk",
       "NameEn": "Large Soy Milk",
-      "Category": "软饮料",
+      "NameZh": "big soy milk",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "7up",
       "NameEn": "7 Up",
-      "Category": "软饮料",
+      "NameZh": "7up",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "小名绿茶",
       "NameEn": "Xiaoming Green Tea",
-      "Category": "软饮料",
+      "NameZh": "\u5C0F\u540D\u7EFF\u8336",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "山楂",
       "NameEn": "Hawthorn Drink",
-      "Category": "软饮料",
+      "NameZh": "\u5C71\u6942",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "小名红茶",
       "NameEn": "Xiaoming Black Tea",
-      "Category": "软饮料",
+      "NameZh": "\u5C0F\u540D\u7EA2\u8336",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "茶n茉莉",
       "NameEn": "Jasmine Tea",
-      "Category": "软饮料",
+      "NameZh": "\u8336n\u8309\u8389",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "茶n蜜桃",
       "NameEn": "Peach Tea",
-      "Category": "软饮料",
+      "NameZh": "\u8336n\u871C\u6843",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 3.5
     },
     {
       "Code": "",
-      "NameZh": "加多宝",
       "NameEn": "JDB Herbal Tea",
-      "Category": "软饮料",
+      "NameZh": "\u52A0\u591A\u5B9D",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "orange juice",
       "NameEn": "Orange Juice",
-      "Category": "软饮料",
+      "NameZh": "orange juice",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 2.9
     },
     {
       "Code": "",
-      "NameZh": "large aloe vera",
       "NameEn": "Large Aloe Vera Drink",
-      "Category": "软饮料",
+      "NameZh": "large aloe vera",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "iced black tea",
       "NameEn": "Iced Black Tea",
-      "Category": "软饮料",
+      "NameZh": "iced black tea",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 3.5
     },
     {
       "Code": "",
-      "NameZh": "波子汽水",
       "NameEn": "Ramune Soda",
-      "Category": "软饮料",
+      "NameZh": "\u6CE2\u5B50\u6C7D\u6C34",
+      "Category": "\u8F6F\u996E\u6599",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "jinro韩国",
       "NameEn": "Jinro Korean Soju",
-      "Category": "烈酒",
+      "NameZh": "jinro\u97E9\u56FD",
+      "Category": "\u70C8\u9152",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "开瓶费",
       "NameEn": "Bottle Opening Fee",
-      "Category": "烈酒",
+      "NameZh": "\u5F00\u74F6\u8D39",
+      "Category": "\u70C8\u9152",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "Port",
       "NameEn": "Port",
-      "Category": "烈酒",
+      "NameZh": "Port",
+      "Category": "\u70C8\u9152",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "Brandy",
       "NameEn": "Brandy",
-      "Category": "烈酒",
+      "NameZh": "Brandy",
+      "Category": "\u70C8\u9152",
       "Price": 3.8
     },
     {
       "Code": "",
-      "NameZh": "Rum",
       "NameEn": "Rum",
-      "Category": "烈酒",
+      "NameZh": "Rum",
+      "Category": "\u70C8\u9152",
       "Price": 3.8
     },
     {
       "Code": "",
-      "NameZh": "Gine",
       "NameEn": "Gin",
-      "Category": "烈酒",
+      "NameZh": "Gine",
+      "Category": "\u70C8\u9152",
       "Price": 3.8
     },
     {
       "Code": "",
-      "NameZh": "Vodka",
       "NameEn": "Vodka",
-      "Category": "烈酒",
+      "NameZh": "Vodka",
+      "Category": "\u70C8\u9152",
       "Price": 3.8
     },
     {
       "Code": "",
+      "NameEn": "Jack Daniel\u0027s",
       "NameZh": "Dack Daniels",
-      "NameEn": "Jack Daniel's",
-      "Category": "烈酒",
+      "Category": "\u70C8\u9152",
       "Price": 3.8
     },
     {
       "Code": "",
-      "NameZh": "James Irish Whisky",
       "NameEn": "Jameson Irish Whisky",
-      "Category": "烈酒",
+      "NameZh": "James Irish Whisky",
+      "Category": "\u70C8\u9152",
       "Price": 3.8
     },
     {
       "Code": "",
-      "NameZh": "Whisky",
       "NameEn": "Whisky",
-      "Category": "烈酒",
+      "NameZh": "Whisky",
+      "Category": "\u70C8\u9152",
       "Price": 3.8
     },
     {
       "Code": "",
-      "NameZh": "Sake (1/2 Btl)",
       "NameEn": "Sake (Half Bottle)",
-      "Category": "烈酒",
+      "NameZh": "Sake (1/2 Btl)",
+      "Category": "\u70C8\u9152",
       "Price": 18.9
     },
     {
       "Code": "",
-      "NameZh": "Sake (1/4 Btl)",
       "NameEn": "Sake (Quarter Bottle)",
-      "Category": "烈酒",
+      "NameZh": "Sake (1/4 Btl)",
+      "Category": "\u70C8\u9152",
       "Price": 9.9
     },
     {
       "Code": "",
-      "NameZh": "fe汾酒",
       "NameEn": "Fenjiu",
-      "Category": "烈酒",
+      "NameZh": "fe\u6C7E\u9152",
+      "Category": "\u70C8\u9152",
       "Price": 78.0
     },
     {
       "Code": "",
-      "NameZh": "蛋糕",
       "NameEn": "Cake",
-      "Category": "茶/咖啡",
+      "NameZh": "\u86CB\u7CD5",
+      "Category": "\u8336/\u5496\u5561",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "meal",
       "NameEn": "Meal",
-      "Category": "茶/咖啡",
+      "NameZh": "meal",
+      "Category": "\u8336/\u5496\u5561",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "Chrysanthemum Tea",
       "NameEn": "Chrysanthemum Tea",
-      "Category": "茶/咖啡",
+      "NameZh": "Chrysanthemum Tea",
+      "Category": "\u8336/\u5496\u5561",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "Oolong Tea",
       "NameEn": "Oolong Tea",
-      "Category": "茶/咖啡",
+      "NameZh": "Oolong Tea",
+      "Category": "\u8336/\u5496\u5561",
       "Price": 2.5
     },
     {
       "Code": "",
-      "NameZh": "Po Nee Tea",
       "NameEn": "Pu-erh Tea",
-      "Category": "茶/咖啡",
+      "NameZh": "Po Nee Tea",
+      "Category": "\u8336/\u5496\u5561",
       "Price": 2.5
     },
     {
       "Code": "",
-      "NameZh": "Jasmine Tea",
       "NameEn": "Jasmine Tea",
-      "Category": "茶/咖啡",
+      "NameZh": "Jasmine Tea",
+      "Category": "\u8336/\u5496\u5561",
       "Price": 2.5
     },
     {
       "Code": "",
-      "NameZh": "Hot Chocolate",
       "NameEn": "Hot Chocolate",
-      "Category": "茶/咖啡",
+      "NameZh": "Hot Chocolate",
+      "Category": "\u8336/\u5496\u5561",
       "Price": 0
     },
     {
       "Code": "",
-      "NameZh": "Filter Coffee",
       "NameEn": "Filter Coffee",
-      "Category": "茶/咖啡",
+      "NameZh": "Filter Coffee",
+      "Category": "\u8336/\u5496\u5561",
       "Price": 2.5
     },
     {
       "Code": "",
-      "NameZh": "Green Tea",
       "NameEn": "Green Tea",
-      "Category": "茶/咖啡",
+      "NameZh": "Green Tea",
+      "Category": "\u8336/\u5496\u5561",
       "Price": 2.5
     },
     {
       "Code": "",
-      "NameZh": "English Tea",
       "NameEn": "English Tea",
-      "Category": "茶/咖啡",
+      "NameZh": "English Tea",
+      "Category": "\u8336/\u5496\u5561",
       "Price": 2.5
     },
     {
       "Code": "12",
-      "NameZh": "chablis",
       "NameEn": "chablis",
-      "Category": "白葡萄酒",
+      "NameZh": "chablis",
+      "Category": "\u767D\u8461\u8404\u9152",
       "Price": 38.9
     },
     {
       "Code": "11",
-      "NameZh": "chardonnay",
       "NameEn": "chardonnay",
-      "Category": "白葡萄酒",
+      "NameZh": "chardonnay",
+      "Category": "\u767D\u8461\u8404\u9152",
       "Price": 25.9
     },
     {
       "Code": "10",
-      "NameZh": "pinot grigio",
       "NameEn": "pinot grigio",
-      "Category": "白葡萄酒",
+      "NameZh": "pinot grigio",
+      "Category": "\u767D\u8461\u8404\u9152",
       "Price": 25.9
     },
     {
       "Code": "9",
-      "NameZh": "chenin blanc",
       "NameEn": "chenin blanc",
-      "Category": "白葡萄酒",
+      "NameZh": "chenin blanc",
+      "Category": "\u767D\u8461\u8404\u9152",
       "Price": 25.9
     },
     {
       "Code": "8",
-      "NameZh": "Sauvignon blanc",
       "NameEn": "Sauvignon blanc",
-      "Category": "白葡萄酒",
+      "NameZh": "Sauvignon blanc",
+      "Category": "\u767D\u8461\u8404\u9152",
       "Price": 25.9
     },
     {
       "Code": "7b",
-      "NameZh": "house white (large glass)",
       "NameEn": "house white (large glass)",
-      "Category": "白葡萄酒",
+      "NameZh": "house white (large glass)",
+      "Category": "\u767D\u8461\u8404\u9152",
       "Price": 7.5
     },
     {
       "Code": "7",
-      "NameZh": "house white(bottle)",
       "NameEn": "house white(bottle)",
-      "Category": "白葡萄酒",
+      "NameZh": "house white(bottle)",
+      "Category": "\u767D\u8461\u8404\u9152",
       "Price": 21.9
     },
     {
       "Code": "7a",
-      "NameZh": "house white(small glass)",
       "NameEn": "house white(small glass)",
-      "Category": "白葡萄酒",
+      "NameZh": "house white(small glass)",
+      "Category": "\u767D\u8461\u8404\u9152",
       "Price": 5.5
     },
     {
       "Code": "",
-      "NameZh": "Slim Lime Tonic",
       "NameEn": "Slim Lime Tonic",
-      "Category": "调饮",
+      "NameZh": "Slim Lime Tonic",
+      "Category": "\u8C03\u996E",
       "Price": 1.8
     },
     {
       "Code": "",
-      "NameZh": "Tonic Water",
       "NameEn": "Tonic Water",
-      "Category": "调饮",
+      "NameZh": "Tonic Water",
+      "Category": "\u8C03\u996E",
       "Price": 1.8
     },
     {
       "Code": "",
-      "NameZh": "Ginger Ale",
       "NameEn": "Ginger Ale",
-      "Category": "调饮",
+      "NameZh": "Ginger Ale",
+      "Category": "\u8C03\u996E",
       "Price": 1.8
     },
     {
       "Code": "",
-      "NameZh": "Lemonade",
       "NameEn": "Lemonade",
-      "Category": "调饮",
+      "NameZh": "Lemonade",
+      "Category": "\u8C03\u996E",
       "Price": 1.8
     },
     {
       "Code": "",
-      "NameZh": "Diet Coke",
       "NameEn": "Diet Coke",
-      "Category": "调饮",
+      "NameZh": "Diet Coke",
+      "Category": "\u8C03\u996E",
       "Price": 1.8
     },
     {
       "Code": "",
-      "NameZh": "Coke",
       "NameEn": "Coca-Cola",
-      "Category": "调饮",
+      "NameZh": "Coke",
+      "Category": "\u8C03\u996E",
       "Price": 1.8
     },
     {
       "Code": "L18b",
-      "NameZh": "肉末豆腐饭",
       "NameEn": "Minced Pork Tofu Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u8089\u672B\u8C46\u8150\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L18A",
-      "NameZh": "红烧豆腐饭",
       "NameEn": "Braised Tofu Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u7EA2\u70E7\u8C46\u8150\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L1",
-      "NameZh": "土豆烧牛腩饭",
       "NameEn": "Braised Beef Brisket with Potato Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u571F\u8C46\u70E7\u725B\u8169\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L16A",
-      "NameZh": "蟹肉西兰花饭",
       "NameEn": "Crab Meat Broccoli Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u87F9\u8089\u897F\u5170\u82B1\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L24",
-      "NameZh": "溜肉段饭",
       "NameEn": "Sweet and Sour Pork Tenderloin Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u6E9C\u8089\u6BB5\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L2",
-      "NameZh": "古老鸡饭",
       "NameEn": "Sweet and Sour Chicken Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u53E4\u8001\u9E21\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L3",
-      "NameZh": "宫保鸡丁饭",
       "NameEn": "Kung Pao Chicken Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u5BAB\u4FDD\u9E21\u4E01\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L4",
-      "NameZh": "古老肉饭",
       "NameEn": "Sweet and Sour Pork Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u53E4\u8001\u8089\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L5",
-      "NameZh": "木须肉饭",
       "NameEn": "Mu Xu Pork Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u6728\u987B\u8089\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L6",
-      "NameZh": "回锅肉饭",
       "NameEn": "Twice-Cooked Pork Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u56DE\u9505\u8089\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L7",
-      "NameZh": "鱼香肉丝饭",
       "NameEn": "Yu Xiang Shredded Pork Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u9C7C\u9999\u8089\u4E1D\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L8",
-      "NameZh": "红烧肉土豆饭",
       "NameEn": "Braised Pork and Potato Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u7EA2\u70E7\u8089\u571F\u8C46\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L9",
-      "NameZh": "干煸四季豆饭",
       "NameEn": "Dry-Fried Green Beans Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u5E72\u7178\u56DB\u5B63\u8C46\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L10",
-      "NameZh": "酸菜肉丝饭",
       "NameEn": "Pickled Cabbage with Pork Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u9178\u83DC\u8089\u4E1D\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L11",
-      "NameZh": "麻婆豆腐饭",
       "NameEn": "Mapo Tofu Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u9EBB\u5A46\u8C46\u8150\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L12",
-      "NameZh": "地三鲜饭",
       "NameEn": "Three Fresh Vegetables Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u5730\u4E09\u9C9C\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L13",
-      "NameZh": "鱼香茄子饭",
       "NameEn": "Yu Xiang Aubergine Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u9C7C\u9999\u8304\u5B50\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L14",
-      "NameZh": "烧茄子饭",
       "NameEn": "Braised Aubergine Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u70E7\u8304\u5B50\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L15",
-      "NameZh": "酸辣土豆丝饭",
       "NameEn": "Hot and Sour Potato Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u9178\u8FA3\u571F\u8C46\u4E1D\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L16",
-      "NameZh": "蒜蓉西兰花饭",
       "NameEn": "Garlic Broccoli Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u849C\u84C9\u897F\u5170\u82B1\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L17",
-      "NameZh": "番茄鸡蛋饭",
       "NameEn": "Tomato and Egg Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u756A\u8304\u9E21\u86CB\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L18",
-      "NameZh": "家常豆腐饭",
       "NameEn": "Home-Style Tofu Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u5BB6\u5E38\u8C46\u8150\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L19",
-      "NameZh": "黑椒牛肉饭",
       "NameEn": "Black Pepper Beef Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u9ED1\u6912\u725B\u8089\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L20",
-      "NameZh": "黑椒鸡肉饭",
       "NameEn": "Black Pepper Chicken Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u9ED1\u6912\u9E21\u8089\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L22",
-      "NameZh": "咖喱鸡饭",
       "NameEn": "Chicken Curry Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u5496\u55B1\u9E21\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L21",
-      "NameZh": "什菜豆腐(炸)饭",
       "NameEn": "Fried Mixed Vegetable Tofu Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u4EC0\u83DC\u8C46\u8150(\u70B8)\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L23",
-      "NameZh": "咖喱牛饭",
       "NameEn": "Beef Curry Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u5496\u55B1\u725B\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L30",
-      "NameZh": "扬州炒面",
       "NameEn": "Yangzhou Fried Noodles",
-      "Category": "午餐套餐",
+      "NameZh": "\u626C\u5DDE\u7092\u9762",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L31",
-      "NameZh": "鸡肉炒面",
       "NameEn": "Chicken Fried Noodles",
-      "Category": "午餐套餐",
+      "NameZh": "\u9E21\u8089\u7092\u9762",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L32",
-      "NameZh": "星洲炒米粉",
       "NameEn": "Singapore-Style Fried Rice Vermicelli",
-      "Category": "午餐套餐",
+      "NameZh": "\u661F\u6D32\u7092\u7C73\u7C89",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L33",
-      "NameZh": "扬州炒饭",
       "NameEn": "Yangzhou Fried Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u626C\u5DDE\u7092\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "l34",
-      "NameZh": "古下饭",
       "NameEn": "Gu Xia Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u53E4\u4E0B\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "le01",
-      "NameZh": "毛古鸡饭",
       "NameEn": "Mogu Chicken Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u6BDB\u53E4\u9E21\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L26",
-      "NameZh": "蚂蚁上树饭",
       "NameEn": "Ants Climbing a Tree Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u8682\u8681\u4E0A\u6811\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "ls01",
-      "NameZh": "蚝油鸡饭",
       "NameEn": "Chicken with Oyster Sauce Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u869D\u6CB9\u9E21\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L25",
-      "NameZh": "蒜薹炒肉饭",
       "NameEn": "Garlic Chive Pork Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u849C\u85B9\u7092\u8089\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L27",
-      "NameZh": "排骨烧土豆饭",
       "NameEn": "Spare Ribs with Potato Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u6392\u9AA8\u70E7\u571F\u8C46\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L1A",
-      "NameZh": "川味豆腐牛腩饭",
       "NameEn": "Sichuan Tofu and Beef Brisket Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u5DDD\u5473\u8C46\u8150\u725B\u8169\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "ll001",
-      "NameZh": "烧鸭饭",
       "NameEn": "Roast Duck Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u70E7\u9E2D\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L6A",
-      "NameZh": "回锅鱼片饭",
       "NameEn": "Twice-Cooked Fish Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u56DE\u9505\u9C7C\u7247\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L28",
-      "NameZh": "韭菜炒蛋饭",
       "NameEn": "Chive and Egg Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u97ED\u83DC\u7092\u86CB\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     },
     {
       "Code": "L29",
-      "NameZh": "酱扒茄条饭",
       "NameEn": "Braised Aubergine Rice",
-      "Category": "午餐套餐",
+      "NameZh": "\u9171\u6252\u8304\u6761\u996D",
+      "Category": "\u5348\u9910\u5957\u9910",
       "Price": 0
     }
   ]
