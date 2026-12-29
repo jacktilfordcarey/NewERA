@@ -9,6 +9,7 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 ## Features
 
 - Native Windows touchscreen interface
+- Swipe (or drag with the mouse) to scroll the category list, search results and current order; a swipe never taps the button under it
 - Chinese-first menu with optional English translation
 - Category-based menu navigation, with each item's code shown beside its price
 - A separate 外卖 (Takeaway) category holds the takeaway dishes at takeaway prices, split into sub-categories

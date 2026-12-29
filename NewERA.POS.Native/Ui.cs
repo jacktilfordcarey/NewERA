@@ -1,5 +1,6 @@
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 
 namespace NewERA.POS.Native;
@@ -301,5 +302,56 @@ internal sealed class InputBox : Panel
         e.Graphics.Clear(Parent?.BackColor ?? Theme.Surface);
         var focused = field.ContainsFocus;
         Theme.DrawRounded(e.Graphics, ClientRectangle, Theme.Surface, focused ? Theme.Primary : Theme.Border, focused ? 2 : 1);
+    }
+}
+
+// Scrolls a panel when a finger or the mouse drags across it, including over its buttons.
+internal sealed class DragScroll(params ScrollableControl[] areas) : IMessageFilter
+{
+    private const int MouseMove = 0x200, LeftDown = 0x201, LeftUp = 0x202;
+
+    private ScrollableControl? area;
+    private Point start;
+    private int startScroll;
+    private bool dragging;
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
+
+    public bool PreFilterMessage(ref Message m)
+    {
+        if (m.Msg == LeftDown)
+        {
+            dragging = false;
+            area = null;
+            for (var control = Control.FromHandle(m.HWnd); control != null; control = control.Parent)
+            {
+                if (control is not ScrollableControl panel || !areas.Contains(panel) || !panel.VerticalScroll.Visible) continue;
+                area = panel;
+                start = Cursor.Position;
+                startScroll = -panel.AutoScrollPosition.Y;
+            }
+        }
+        else if (m.Msg == MouseMove && area != null && ((long)m.WParam & 1) != 0)
+        {
+            var moved = Cursor.Position.Y - start.Y;
+            if (!dragging && Math.Abs(moved) > Theme.S(10))
+            {
+                dragging = true;
+                // Releasing outside the pressed button ends the press without clicking it.
+                SendMessage(m.HWnd, LeftUp, IntPtr.Zero, -1);
+                area.Capture = true;
+            }
+            if (dragging) area.AutoScrollPosition = new Point(0, startScroll - moved);
+        }
+        else if (m.Msg == LeftUp && area != null)
+        {
+            var wasDragging = dragging;
+            if (wasDragging) area.Capture = false;
+            area = null;
+            dragging = false;
+            return wasDragging;
+        }
+        return false;
     }
 }

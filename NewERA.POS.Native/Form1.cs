@@ -88,6 +88,9 @@ public partial class Form1 : Form
         LoadMenu();
         BuildInterface();
         ApplyLanguage();
+        var dragScroll = new DragScroll(menuGrid, cartGrid);
+        Application.AddMessageFilter(dragScroll);
+        Disposed += (_, _) => Application.RemoveMessageFilter(dragScroll);
         Load += (_, _) =>
         {
             LoadPrinters();
