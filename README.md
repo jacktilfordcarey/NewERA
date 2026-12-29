@@ -6,6 +6,8 @@ A native Windows POS application built with C# and Windows Forms.
 
 Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does not require Node.js or Java.
 
+Instructions for employees, in English and Chinese: [Staff Guide](<dist-native/NewERA-POS Staff Guide.docx>).
+
 ## Features
 
 - Native Windows touchscreen interface

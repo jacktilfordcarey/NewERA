@@ -159,6 +159,7 @@ public partial class Form1 : Form
     private void BuildInterface()
     {
         Text = "NewERA POS";
+        Icon = Icon.ExtractAssociatedIcon(Environment.ProcessPath!);
         AutoScaleMode = AutoScaleMode.None;
         BackColor = Theme.Background;
         ForeColor = Theme.Ink;
