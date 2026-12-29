@@ -36,8 +36,8 @@ Instructions for employees, in English and Chinese: [Staff Guide](<dist-native/N
 
 | Receipt | Printer | Contents |
 | --- | --- | --- |
-| Front of house | 1 | **外卖 TAKEAWAY** or **桌号 TABLE n** in large type, takeaway name and phone, every item in Chinese with English in small, note and total |
-| Customer | 1 | Restaurant name, VAT number, table or takeaway details, every item in English with its price, note, subtotal, discount, VAT (the service charge) and total |
+| Front of house | 1 | **外卖 TAKEAWAY** or **桌号 TABLE n** in bold, takeaway name and phone, every item in Chinese with English in small, note and total |
+| Customer | 1 | Restaurant name, VAT number, table or takeaway details, every item in English with its price, note, subtotal, discount, VAT (the service charge) and total; printed 15% larger than the other receipts' body text |
 | Kitchen (2 copies) | 2 | The same heading as front of house, food only, in Chinese with English in small, and the note; no prices. Drink-only orders are skipped |
 
 ## Tables
@@ -67,7 +67,12 @@ Discount and service-charge amounts are rounded to the nearest £0.10; exact 5p 
 
 ## End of day
 
-The **End of day** button opens a page with today's totals and every order placed today, newest first, with bills still unpaid from earlier days listed below them. Tap an order to see its dishes, note, discount, service charge and total; cancelled orders are marked and not counted. **Print end-of-day receipt** prints the summary on printer 1, and **Close** leaves without printing. Orders placed after midnight count towards the next day.
+The **End of day** button opens a page with today's totals, including a drinks count and drinks total (before any service charge), and every order placed today, newest first, with bills still unpaid from earlier days listed below them. Tap an order to see its dishes, note, discount, service charge and total; cancelled orders are marked and not counted.
+
+- **Search** by order number, table number, customer name, phone number, dish name or code, or note. A number finds that order and that table; `#12` finds only order 12.
+- **Reprint** the selected order's customer receipt or front-of-house slip on printer 1, or its two kitchen slips on printer 2. Reprinted front and kitchen slips are marked **重打 REPRINT**.
+
+**Print end-of-day receipt** prints the summary, with the drinks total, on printer 1, and **Close** leaves without printing. Orders placed after midnight count towards the next day.
 
 ## Menu data
 

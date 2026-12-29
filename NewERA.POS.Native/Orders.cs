@@ -116,6 +116,7 @@ internal sealed record EndOfDay(
     int TakeawayCount, decimal TakeawayTotal,
     decimal Discounts, decimal ServiceCharges,
     int UnpaidCount, decimal UnpaidTotal, string UnpaidTables,
+    int DrinkCount, decimal DrinksTotal,
     int Unreadable)
 {
     public int Count => DineInCount + TakeawayCount;
@@ -135,6 +136,34 @@ internal sealed record EndOfDay(
             takeaways.Count, takeaways.Sum(o => o.Total),
             dayOrders.Sum(o => o.Discount), dayOrders.Sum(o => o.ServiceCharge),
             openOrders.Count, openOrders.Sum(o => o.Total), string.Join(", ", tables),
+            dayOrders.Sum(o => o.Lines.Where(line => Categories.IsDrink(line.Item.Category)).Sum(line => line.Quantity)),
+            // At the prices charged, before any service charge. Drinks are never discounted.
+            dayOrders.Sum(o => Bill.For(o.Lines, 0, 0).Drinks),
             unreadable);
+    }
+}
+
+/// <summary>The search box on the end-of-day page.</summary>
+internal static class OrderSearch
+{
+    public static bool Matches(SavedOrder order, string query)
+    {
+        query = query.Trim();
+        if (query.Length == 0) return true;
+
+        // A number is an order number, a table number or part of a phone number; "#" means order number only.
+        var digits = query.TrimStart('#').Replace(" ", "");
+        if (digits.Length > 0 && digits.All(char.IsAsciiDigit))
+        {
+            if (int.TryParse(digits, out var number) && (order.Id == number || (!query.StartsWith('#') && order.TableNumber == number)))
+                return true;
+            return digits.Length >= 4 && order.PhoneNumber.Replace(" ", "").Contains(digits);
+        }
+
+        bool Has(string text) => text.Contains(query, StringComparison.OrdinalIgnoreCase);
+        if (order.OrderType == "Takeaway" && (Has("takeaway") || Has("外卖"))) return true;
+        return Has(order.CustomerName) || Has(order.Note) ||
+               order.Lines.SelectMany(line => line.Extras.Prepend(line)).Any(line =>
+                   Has(line.Item.NameZh) || Has(line.Item.NameEn) || line.Item.Code.Trim().Equals(query, StringComparison.OrdinalIgnoreCase));
     }
 }

@@ -18,7 +18,9 @@ public partial class Form1
         var totals = new FitLabel
         {
             Text = T($"堂食 {report.DineInCount} 单 £{report.DineInTotal:0.00}　·　外卖 {report.TakeawayCount} 单 £{report.TakeawayTotal:0.00}　·　合计 {report.Count} 单 £{report.Total:0.00}",
-                $"Restaurant {report.DineInCount}: £{report.DineInTotal:0.00}  ·  Takeaway {report.TakeawayCount}: £{report.TakeawayTotal:0.00}  ·  Total {report.Count}: £{report.Total:0.00}"),
+                $"Restaurant {report.DineInCount}: £{report.DineInTotal:0.00}  ·  Takeaway {report.TakeawayCount}: £{report.TakeawayTotal:0.00}  ·  Total {report.Count}: £{report.Total:0.00}")
+                + "\n" + T($"其中饮品 {report.DrinkCount} 件 £{report.DrinksTotal:0.00}（未含服务费）",
+                    $"Of which drinks ({report.DrinkCount}): £{report.DrinksTotal:0.00} before service charge"),
             TextSize = 20,
             Bold = true,
             Align = StringAlignment.Center
@@ -47,6 +49,40 @@ public partial class Form1
         };
         var list = Scroller();
         var detail = Scroller();
+        var search = new TextBox { PlaceholderText = T("搜索订单号、桌号、姓名、电话或菜品", "Search order, table, name, phone or dish") };
+
+        SavedOrder? selected = null;
+        var customerCopy = new FitButton(T("重打顾客小票", "Reprint customer receipt")) { TextSize = 14 };
+        var staffCopy = new FitButton(T("重打前台单", "Reprint front slip")) { TextSize = 14 };
+        var kitchenCopy = new FitButton(T("重打厨房单", "Reprint kitchen slips")) { TextSize = 14 };
+
+        void Reprint(string printer, Receipt receipt, string document, int copies = 1)
+        {
+            try
+            {
+                receipt.Print(printer, $"NewERA POS {document} {selected!.Id} Reprint", copies: copies);
+                MessageBox.Show(dialog, T($"订单 #{selected.Id} 已发送打印。", $"Order #{selected.Id} sent to the printer."), "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(dialog, $"无法打印到 {printer}\n{ex.Message}", "打印失败 / Print Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        customerCopy.Click += (_, _) =>
+        {
+            if (EnsurePrinter(dialog)) Reprint(receiptPrinter, Receipt.ForCustomer(selected!), "Customer receipt");
+        };
+        staffCopy.Click += (_, _) =>
+        {
+            if (EnsurePrinter(dialog)) Reprint(receiptPrinter, Receipt.ForStaff(selected!, reprint: true), "Front slip");
+        };
+        kitchenCopy.Click += (_, _) =>
+        {
+            if (secondPrinter.Length == 0)
+                MessageBox.Show(dialog, T("打印机 2 未启用。", "Printer 2 is off."), "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else if (Receipt.ForKitchen(selected!, reprint: true) is { } slip)
+                Reprint(secondPrinter, slip, "Kitchen", copies: 2);
+        };
 
         var close = new FitButton(T("关闭", "Close")) { DialogResult = DialogResult.Cancel };
         dialog.CancelButton = close;
@@ -66,23 +102,34 @@ public partial class Form1
             }
         };
 
+        var left = NewGrid();
+        AddRow(left, new InputBox(search), 52);
+        AddRow(left, list, 0);
+        var right = NewGrid();
+        AddRow(right, detail, 0);
+        AddRow(right, Columns((customerCopy, 0), (staffCopy, 0), (kitchenCopy, 0)), 64);
+
         var layout = NewGrid();
         layout.Padding = new Padding(Theme.S(10));
-        AddRow(layout, totals, 44);
-        AddRow(layout, extra, 66);
-        AddRow(layout, Columns((list, 0), (detail, 470)), 0);
+        AddRow(layout, totals, 68);
+        AddRow(layout, extra, 56);
+        AddRow(layout, Columns((left, 0), (right, 470)), 0);
         AddRow(layout, Columns((close, 200), (print, 0)), 64);
         dialog.Controls.Add(layout);
 
         var rows = new List<(FitButton Button, SavedOrder Order)>();
-        void Select(SavedOrder order)
+        void Select(SavedOrder? order)
         {
+            selected = order;
             foreach (var (button, other) in rows)
                 button.Kind = other == order ? ButtonKind.Selected : other.Unpaid ? ButtonKind.Danger : ButtonKind.Plain;
+            var printable = order is { Cancelled: false };
+            customerCopy.Enabled = staffCopy.Enabled = printable;
+            kitchenCopy.Enabled = printable && order!.Lines.Any(line => !Categories.IsDrink(line.Item.Category));
             ShowOrderDetail(detail, order);
         }
 
-        dialog.Shown += (_, _) =>
+        void Fill()
         {
             var width = list.Width - SystemInformation.VerticalScrollBarWidth - Theme.S(8);
             void Heading(string text) => list.Controls.Add(new FitLabel
@@ -111,11 +158,32 @@ public partial class Form1
                 }
             }
 
-            if (dayOrders.Count == 0) Heading(T("今天没有订单", "No orders today"));
-            AddOrders(dayOrders, "HH:mm");
-            if (earlier.Count > 0) Heading(T("之前未结账", "Unpaid from earlier days"));
-            AddOrders(earlier, "MM-dd HH:mm");
-            if (rows.Count > 0) Select(rows[0].Order);
+            list.SuspendLayout();
+            rows.Clear();
+            DisposeChildren(list);
+            list.AutoScrollPosition = Point.Empty;
+            var found = dayOrders.Where(o => OrderSearch.Matches(o, search.Text)).ToList();
+            var foundEarlier = earlier.Where(o => OrderSearch.Matches(o, search.Text)).ToList();
+            if (search.Text.Trim().Length > 0)
+            {
+                if (found.Count + foundEarlier.Count == 0) Heading(T("没有找到订单", "No matching orders"));
+            }
+            else if (found.Count == 0) Heading(T("今天没有订单", "No orders today"));
+            AddOrders(found, "HH:mm");
+            if (foundEarlier.Count > 0) Heading(T("之前未结账", "Unpaid from earlier days"));
+            AddOrders(foundEarlier, "MM-dd HH:mm");
+            list.ResumeLayout();
+            list.PerformLayout();
+            // Keeps the order being looked at, if the search still shows it.
+            Select(rows.Any(row => row.Order == selected) ? selected : rows.FirstOrDefault().Order);
+        }
+
+        search.TextChanged += (_, _) => Fill();
+        dialog.Shown += (_, _) =>
+        {
+            Fill();
+            // The search box shows what it searches only while it is not focused.
+            close.Select();
         };
 
         var dragScroll = new DragScroll(list, detail);
@@ -142,12 +210,17 @@ public partial class Form1
         : order.OrderType == "Takeaway" ? ""
         : T("已结账", "Paid");
 
-    /// <summary>Everything on one order: its dishes, note and amounts.</summary>
-    private void ShowOrderDetail(FlowLayoutPanel panel, SavedOrder order)
+    /// <summary>Everything on one order: its dishes, note and amounts. Empty when there is no order.</summary>
+    private void ShowOrderDetail(FlowLayoutPanel panel, SavedOrder? order)
     {
         panel.SuspendLayout();
         DisposeChildren(panel);
         panel.AutoScrollPosition = Point.Empty;
+        if (order == null)
+        {
+            panel.ResumeLayout();
+            return;
+        }
         var width = panel.Width - SystemInformation.VerticalScrollBarWidth - Theme.S(8);
 
         void Line(string text, string amount = "", bool bold = false, int indent = 0, Color? color = null)

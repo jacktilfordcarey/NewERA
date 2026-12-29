@@ -11,9 +11,12 @@ internal sealed class Receipt
     private static readonly Font Body = new("Microsoft YaHei", 11, FontStyle.Regular);
     private static readonly Font Item = new("Microsoft YaHei", 15, FontStyle.Bold);
     private static readonly Font Title = new("Microsoft YaHei", 17, FontStyle.Bold);
-    private static readonly Font Banner = new("Microsoft YaHei", 22, FontStyle.Bold);
+    // The table number or takeaway at the top of the front-of-house and kitchen slips.
+    private static readonly Font ServiceHeading = new("Microsoft YaHei", 15, FontStyle.Bold);
+    private static readonly Font CustomerName = new("Microsoft YaHei", 13, FontStyle.Bold);
 
     private const float Indent = 20;
+    private const float CustomerScale = 1.15F;
 
     private const string CompanyName = "NEWERA Brighton Ltd";
     private const string VatNumber = "246648184";
@@ -21,21 +24,24 @@ internal sealed class Receipt
     private readonly List<Row> rows = [];
     private int next;
     private bool compact;
+    private float scale = 1;
 
     /// <summary>The company name and VAT number at the top of every receipt.</summary>
-    private void AddLetterhead(string vatLabel)
+    private void AddLetterhead(string vatLabel, Font? nameFont = null)
     {
-        Add(CompanyName, Item, align: StringAlignment.Center);
+        Add(CompanyName, nameFont ?? Item, align: StringAlignment.Center);
         Add($"{vatLabel}: {VatNumber}", align: StringAlignment.Center);
     }
 
     /// <summary>Front-of-house staff slip: Chinese names with English in small, and the total.</summary>
-    public static Receipt ForStaff(SavedOrder order, bool updated = false)
+    public static Receipt ForStaff(SavedOrder order, bool updated = false, bool reprint = false)
     {
         var receipt = new Receipt();
         receipt.AddServiceHeader(order, updated ? DateTime.Now : order.CreatedAt);
         if (updated)
             receipt.Add(order.Cancelled ? "订单取消 CANCELLED" : "改单 UPDATED", Title, align: StringAlignment.Center);
+        if (reprint)
+            receipt.AddReprintMark();
         foreach (var line in order.Lines)
             receipt.AddDish(line);
         receipt.AddNote(order.Note, "备注 / Note");
@@ -45,18 +51,23 @@ internal sealed class Receipt
     }
 
     /// <summary>Kitchen slip: food only, with no prices. Null when the order is only drinks.</summary>
-    public static Receipt? ForKitchen(SavedOrder order)
+    public static Receipt? ForKitchen(SavedOrder order, bool reprint = false)
     {
         var foodLines = order.Lines.Where(line => !Categories.IsDrink(line.Item.Category)).ToList();
         if (foodLines.Count == 0) return null;
 
         var receipt = new Receipt();
         receipt.AddServiceHeader(order, order.CreatedAt);
+        if (reprint)
+            receipt.AddReprintMark();
         foreach (var line in foodLines)
             receipt.AddDish(line);
         receipt.AddNote(order.Note, "备注 / Note");
         return receipt;
     }
+
+    // So that nobody cooks or serves the same order twice.
+    private void AddReprintMark() => Add("重打 REPRINT", Title, align: StringAlignment.Center);
 
     /// <summary>Kitchen slip for a changed order: only what is different. Null when the kitchen has nothing to do.</summary>
     public static Receipt? ForKitchenChanges(SavedOrder before, SavedOrder after)
@@ -68,7 +79,7 @@ internal sealed class Receipt
 
         var receipt = new Receipt();
         receipt.AddServiceHeader(after, DateTime.Now);
-        receipt.Add(after.Cancelled ? "订单取消 CANCELLED" : "改单 CHANGE", Banner, align: StringAlignment.Center);
+        receipt.Add(after.Cancelled ? "订单取消 CANCELLED" : "改单 CHANGE", Title, align: StringAlignment.Center);
         foreach (var change in changes)
         {
             receipt.Add(change.Kind switch
@@ -106,8 +117,8 @@ internal sealed class Receipt
     /// <summary>English only, with every item priced, the VAT number and the totals.</summary>
     private static Receipt ForCustomer(IReadOnlyList<SavedOrder> orders, DateTime time)
     {
-        var receipt = new Receipt();
-        receipt.AddLetterhead("VAT No.");
+        var receipt = new Receipt { scale = CustomerScale };
+        receipt.AddLetterhead("VAT No.", CustomerName);
         receipt.Add(time.ToString("yyyy-MM-dd HH:mm"));
         receipt.Add("Order: " + string.Join(", ", orders.Select(order => $"#{order.Id}")));
         var first = orders[0];
@@ -145,11 +156,11 @@ internal sealed class Receipt
         return receipt;
     }
 
-    /// <summary>Takeaway or the table number in large bold type, then the time and any takeaway details.</summary>
+    /// <summary>Takeaway or the table number in bold, then the time and any takeaway details.</summary>
     private void AddServiceHeader(SavedOrder order, DateTime time)
     {
         var takeaway = order.OrderType == "Takeaway";
-        Add(takeaway ? "外卖 TAKEAWAY" : $"桌号 TABLE {order.TableNumber}", Banner, align: StringAlignment.Center);
+        Add(takeaway ? "外卖 TAKEAWAY" : $"桌号 TABLE {order.TableNumber}", ServiceHeading, align: StringAlignment.Center);
         Add($"#{order.Id}   {time:yyyy-MM-dd HH:mm}", align: StringAlignment.Center);
         if (takeaway)
         {
@@ -229,8 +240,10 @@ internal sealed class Receipt
         receipt.Add($"{Orders(day.TakeawayCount)} / 单", right: $"£{day.TakeawayTotal:0.00}");
         receipt.Rule();
 
-        receipt.Add($"TOTAL / 合计 ({day.Count})", Title, $"£{day.Total:0.00}");
-        // Both are already counted in the total above; they are listed for the record.
+        receipt.Add("TOTAL / 合计", Item, $"£{day.Total:0.00}");
+        receipt.Add($"{Orders(day.Count)} / 单");
+        // All are already counted in the total above; they are listed for the record.
+        receipt.Add($"Drinks / 饮品 ({day.DrinkCount})", right: $"£{day.DrinksTotal:0.00}");
         receipt.Add("Discounts given / 已减优惠", right: $"£{day.Discounts:0.00}");
         receipt.Add("Service charge incl. / 含服务费", right: $"£{day.ServiceCharges:0.00}");
 
@@ -296,10 +309,11 @@ internal sealed class Receipt
         for (; next < rows.Count; next++)
         {
             var row = rows[next];
-            using var compactFont = compact
-                ? new Font(row.Font.FontFamily, row.Font.Size * 0.6F, row.Font.Style, row.Font.Unit)
-                : null;
-            var font = compactFont ?? row.Font;
+            var factor = scale * (compact ? 0.6F : 1);
+            using var resized = factor == 1
+                ? null
+                : new Font(row.Font.FontFamily, row.Font.Size * factor, row.Font.Style, row.Font.Unit);
+            var font = resized ?? row.Font;
             var rightWidth = row.Right.Length == 0 ? 0 : g.MeasureString(row.Right, font).Width + 2;
             var textWidth = (int)Math.Max(1, width - rightWidth - row.Indent);
             var rowHeight = row.Rule ? 8 : g.MeasureString(row.Text, font, textWidth).Height + 3;
