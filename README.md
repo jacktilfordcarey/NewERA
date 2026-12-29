@@ -20,8 +20,8 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 - Service charge (10/15/20% or any percentage) added to the bill after the discount, food and drinks
 - Per-order price editing: tap an item's price in the current order to type a different price for that order only; the menu price is never changed
 - Menu item prices use the same touchscreen number pad as order price edits
-- Optional compact receipt printing on printer 1 for large orders at 70% font scale
-- Printer 1 customer receipts show English item names and quantities, no heading or item prices, and a VAT amount (when charged) above the smaller final total; printer 2 prints two copies of an English-only food slip without prices or totals, and skips drink-only orders
+- Optional compact receipt printing on printer 1 for large orders at 60% font scale
+- Every order prints a front-of-house slip and a customer receipt on printer 1, and two kitchen slips on printer 2 (see [Receipts](#receipts))
 - End-of-day receipt (日结): the day's restaurant orders and takeaways, discounts, service charges and unpaid tables, printed on printer 1
 - Menu item, category, and price management, with search by name, code, or price
 - Add-ons and No / Less requests attach to the last food dish tapped, apply to every portion on that line, and share one menu page
@@ -30,15 +30,23 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 - Windows receipt-printer support
 - Offline operation
 
+## Receipts
+
+| Receipt | Printer | Contents |
+| --- | --- | --- |
+| Front of house | 1 | **外卖 TAKEAWAY** or **桌号 TABLE n** in large type, takeaway name and phone, every item in Chinese with English in small, note and total |
+| Customer | 1 | Restaurant name, VAT number, table or takeaway details, every item in English with its price, note, subtotal, discount, VAT (the service charge) and total |
+| Kitchen (2 copies) | 2 | The same heading as front of house, food only, in Chinese with English in small, and the note; no prices. Drink-only orders are skipped |
+
 ## Tables
 
-Tap the table button on the order panel to open the table picker. Free tables are white; a table with an unpaid bill is red and shows the amount owed. Tapping a busy table lets you add another order, print one compact customer receipt combining all unpaid orders on that table, or mark it **paid**, which frees it. The customer receipt prints on printer 1 at 70% font scale. Takeaway orders never make a table busy.
+Tap the table button on the order panel to open the table picker. Free tables are white; a table with an unpaid bill is red and shows the amount owed. Tapping a busy table lets you add another order, print one compact customer receipt combining all unpaid orders on that table, or mark it **paid**, which frees it. The combined receipt prints on printer 1 at 60% font scale. Takeaway orders never make a table busy.
 
 ## Editing a price on an order
 
 In the current order, tap an item's price to type a different price for that order only. An edited price shows in amber with the menu price beside it, and **Use menu price** puts it back. The menu itself is never changed, the discount and service charge use the price you typed, and the next order starts from the menu price again. Tapping the same dish again adds a fresh line at the menu price. Items with no menu price yet show "No price · tap to set".
 
-Menu item prices can be edited with the same touchscreen number pad from the item editor. Clear the discount or service charge independently with its **Clear** button. For a large order, tap **Printer 1** in the order header to toggle compact receipt text; printer 2 remains unchanged. The compact-print choice resets after the order is placed or cleared.
+Menu item prices can be edited with the same touchscreen number pad from the item editor. Clear the discount or service charge independently with its **Clear** button. For a large order, tap **Printer 1** in the order header to toggle compact text on both printer 1 receipts; printer 2 remains unchanged. The compact-print choice resets after the order is placed or cleared.
 
 ## Discount and service charge
 

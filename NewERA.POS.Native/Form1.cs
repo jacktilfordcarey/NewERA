@@ -840,7 +840,7 @@ public partial class Form1 : Form
 
         try
         {
-            Receipt.ForOpenTable(table, open).Print(receiptPrinter, $"NewERA POS Table {table} Customer Receipt", compact: true);
+            Receipt.ForOpenTable(open).Print(receiptPrinter, $"NewERA POS Table {table} Customer Receipt", compact: true);
             status.Text = T($"桌号 {table} 顾客小票已发送", $"Table {table} customer receipt sent");
             MessageBox.Show(owner, T("顾客小票已发送至打印机 1。", "Customer receipt sent to printer 1."), "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -863,33 +863,32 @@ public partial class Form1 : Form
         }
     }
 
-    /// <summary>Printer 1 gets the full receipt; printer 2 gets a food-only order slip.</summary>
+    /// <summary>
+    /// Printer 1 gets the staff slip and the customer receipt; printer 2 gets two copies of the kitchen slip.
+    /// </summary>
     private List<string> PrintToAll(SavedOrder order, string documentName, bool compactPrinter1)
     {
         var failures = new List<string>();
-        if (receiptPrinter.Length > 0)
+        void Attempt(string printer, Action print)
         {
             try
             {
-                Receipt.ForOrder(order).Print(receiptPrinter, documentName, compactPrinter1);
+                print();
             }
             catch (Exception ex)
             {
-                failures.Add($"{receiptPrinter}: {ex.Message}");
+                failures.Add($"{printer}: {ex.Message}");
             }
         }
 
-        if (secondPrinter.Length > 0 && Receipt.ForFoodOrder(order) is { } foodReceipt)
+        if (receiptPrinter.Length > 0)
         {
-            try
-            {
-                foodReceipt.Print(secondPrinter, documentName + " Food", compact: false, copies: 2);
-            }
-            catch (Exception ex)
-            {
-                failures.Add($"{secondPrinter}: {ex.Message}");
-            }
+            Attempt(receiptPrinter, () => Receipt.ForStaff(order).Print(receiptPrinter, documentName + " Staff", compactPrinter1));
+            Attempt(receiptPrinter, () => Receipt.ForCustomer(order).Print(receiptPrinter, documentName + " Customer", compactPrinter1));
         }
+
+        if (secondPrinter.Length > 0 && Receipt.ForKitchen(order) is { } kitchenReceipt)
+            Attempt(secondPrinter, () => kitchenReceipt.Print(secondPrinter, documentName + " Kitchen", copies: 2));
         return failures;
     }
 
