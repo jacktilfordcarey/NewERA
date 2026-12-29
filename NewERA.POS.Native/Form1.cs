@@ -235,10 +235,18 @@ public partial class Form1 : Form
         search.TextChanged += (_, _) => RenderMenu();
         menuGrid.SizeChanged += (_, _) => LayoutTiles();
         dineInButton.Click += (_, _) => SetTakeaway(false);
-        takeawayButton.Click += (_, _) => SetTakeaway(true);
+        takeawayButton.Click += (_, _) =>
+        {
+            if (LeaveEditing()) SetTakeaway(true);
+        };
         tableButton.Click += (_, _) => ShowTableDialog();
         clearButton.Click += (_, _) =>
         {
+            if (editing != null)
+            {
+                LeaveEditing();
+                return;
+            }
             if (cart.Count == 0) return;
             if (MessageBox.Show(this, "清除当前订单？\nClear current order?", "确认 / Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 ClearOrder();
@@ -284,13 +292,12 @@ public partial class Form1 : Form
         RefreshTableButton();
         customerName.PlaceholderText = T("顾客姓名", "Customer name");
         phoneNumber.PlaceholderText = T("电话（选填）", "Phone (optional)");
-        clearButton.Text = T("清除订单", "Clear");
         discount.ClearButton.Text = T("清除", "Clear");
         service.ClearButton.Text = T("清除", "Clear");
         UpdateCompactReceiptButton();
         totalCaption.Text = T("合计", "TOTAL");
         note.PlaceholderText = T("订单备注", "Order note");
-        placeButton.Text = T("下单并打印", "Place & Print");
+        ShowOrderMode();
         status.Text = T("就绪", "Ready");
     }
 
@@ -662,7 +669,10 @@ public partial class Form1 : Form
     {
         var bill = CurrentBill();
         var count = cart.Sum(x => x.Quantity);
-        cartTitle.Text = T($"当前订单 · {count} 件", $"Order · {count} " + (count == 1 ? "item" : "items"));
+        var items = count == 1 ? "item" : "items";
+        cartTitle.Text = editing == null
+            ? T($"当前订单 · {count} 件", $"Order · {count} {items}")
+            : T($"修改订单 #{editing.Id} · {count} 件", $"Changing #{editing.Id} · {count} {items}");
         subtotalLabel.Text = T($"小计 £{bill.Subtotal:0.00}", $"Subtotal £{bill.Subtotal:0.00}");
         // Each amount sits beside the control that sets it.
         discount.Caption.Text = T("优惠", "Discount") + (bill.Discount > 0 ? $"\n-£{bill.Discount:0.00}" : "");
@@ -676,6 +686,8 @@ public partial class Form1 : Form
 
     private void ClearOrder()
     {
+        editing = null;
+        ShowOrderMode();
         cart.Clear();
         discount.Reset();
         service.Reset();
@@ -707,6 +719,7 @@ public partial class Form1 : Form
     /// <summary>Marks every open bill on the table as paid, which frees the table.</summary>
     private bool MarkTablePaid(IWin32Window owner, int table)
     {
+        if (editing?.TableNumber == table && !LeaveEditing(owner)) return false;
         var paidAt = DateTime.Now;
         foreach (var order in OpenOrders(table))
         {
@@ -831,6 +844,11 @@ public partial class Form1 : Form
 
     private void PrintTableReceipt(IWin32Window owner, int table)
     {
+        if (editing?.TableNumber == table && HasChanges())
+        {
+            MessageBox.Show(owner, T("请先保存或放弃修改。", "Save or discard your changes first."), "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
         if (!EnsurePrinter(owner)) return;
         var open = OpenOrders(table);
         if (open.Count == 0)
@@ -870,31 +888,36 @@ public partial class Form1 : Form
     private List<string> PrintToAll(SavedOrder order, string documentName, bool compactPrinter1)
     {
         var failures = new List<string>();
-        void Attempt(string printer, Action print)
-        {
-            try
-            {
-                print();
-            }
-            catch (Exception ex)
-            {
-                failures.Add($"{printer}: {ex.Message}");
-            }
-        }
-
         if (receiptPrinter.Length > 0)
         {
-            Attempt(receiptPrinter, () => Receipt.ForStaff(order).Print(receiptPrinter, documentName + " Staff", compactPrinter1));
-            Attempt(receiptPrinter, () => Receipt.ForCustomer(order).Print(receiptPrinter, documentName + " Customer", compactPrinter1));
+            Attempt(failures, receiptPrinter, () => Receipt.ForStaff(order).Print(receiptPrinter, documentName + " Staff", compactPrinter1));
+            Attempt(failures, receiptPrinter, () => Receipt.ForCustomer(order).Print(receiptPrinter, documentName + " Customer", compactPrinter1));
         }
 
         if (secondPrinter.Length > 0 && Receipt.ForKitchen(order) is { } kitchenReceipt)
-            Attempt(secondPrinter, () => kitchenReceipt.Print(secondPrinter, documentName + " Kitchen", copies: 2));
+            Attempt(failures, secondPrinter, () => kitchenReceipt.Print(secondPrinter, documentName + " Kitchen", copies: 2));
         return failures;
+    }
+
+    private static void Attempt(List<string> failures, string printer, Action print)
+    {
+        try
+        {
+            print();
+        }
+        catch (Exception ex)
+        {
+            failures.Add($"{printer}: {ex.Message}");
+        }
     }
 
     private void PlaceOrder()
     {
+        if (editing != null)
+        {
+            SaveChanges();
+            return;
+        }
         if (cart.Count == 0)
         {
             MessageBox.Show(this, "请先添加菜品。\nAdd at least one item.", "没有菜品 / No items", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -904,6 +927,15 @@ public partial class Form1 : Form
         {
             MessageBox.Show(this, "外卖订单请输入顾客姓名。\nEnter a customer name for the takeaway order.", "顾客姓名 / Customer name", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             customerName.Focus();
+            return;
+        }
+        // A table has one order: more dishes are added to it rather than placed separately.
+        if (!takeaway && OpenOrders(selectedTable).Count > 0)
+        {
+            if (MessageBox.Show(this,
+                    $"桌号 {selectedTable} 已有订单。打开原订单并加上这些菜？\nTable {selectedTable} already has an order. Open it with these dishes added?",
+                    "占用 / Table busy", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+                StartEditing(selectedTable);
             return;
         }
         // Checked before saving so that pressing the button again cannot save a duplicate order.
@@ -927,7 +959,7 @@ public partial class Form1 : Form
             // A table stays busy until its bill is marked as paid.
             Unpaid = !takeaway,
             Note = note.Text,
-            Lines = cart.Select(x => new CartLine { Item = x.Item, Quantity = x.Quantity, PriceOverride = x.PriceOverride, Extras = x.Extras.ToList() }).ToList()
+            Lines = Copy(cart)
         };
         try
         {

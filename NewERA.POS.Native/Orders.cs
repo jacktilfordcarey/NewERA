@@ -64,6 +64,51 @@ internal sealed class OrderStore
     }
 }
 
+// In the order the kitchen should read them.
+internal enum ChangeKind { Cancel, Change, Add }
+
+/// <summary>Something the kitchen has to do differently. <paramref name="Was"/> is the old version of a changed dish.</summary>
+internal sealed record DishChange(ChangeKind Kind, int Quantity, CartLine Line, CartLine? Was = null);
+
+internal static class KitchenChanges
+{
+    public static List<DishChange> Between(IEnumerable<CartLine> before, IEnumerable<CartLine> after)
+    {
+        // Dishes that are the same before and after cancel out, however they are split into lines.
+        var net = after.Select(line => (Line: line, line.Quantity))
+            .Concat(before.Select(line => (Line: line, Quantity: -line.Quantity)))
+            .Where(x => !Categories.IsDrink(x.Line.Item.Category))
+            .GroupBy(x => Version(x.Line))
+            .Select(group => (group.First().Line, Quantity: group.Sum(x => x.Quantity)))
+            .ToList();
+        var removed = net.Where(x => x.Quantity < 0).Select(x => (x.Line, Quantity: -x.Quantity)).ToList();
+
+        var changes = new List<DishChange>();
+        foreach (var (line, quantity) in net.Where(x => x.Quantity > 0))
+        {
+            var remaining = quantity;
+            // The same dish with different add-ons is a change to it, not another one to cook.
+            for (var index = 0; index < removed.Count && remaining > 0; index++)
+            {
+                var (was, count) = removed[index];
+                if (count == 0 || Dish(was) != Dish(line)) continue;
+                var changed = Math.Min(count, remaining);
+                changes.Add(new DishChange(ChangeKind.Change, changed, line, was));
+                removed[index] = (was, count - changed);
+                remaining -= changed;
+            }
+            if (remaining > 0) changes.Add(new DishChange(ChangeKind.Add, remaining, line));
+        }
+        changes.AddRange(removed.Where(x => x.Quantity > 0).Select(x => new DishChange(ChangeKind.Cancel, x.Quantity, x.Line)));
+        return changes.OrderBy(change => change.Kind).ToList();
+    }
+
+    private static string Dish(CartLine line) => $"{line.Item.Code}\n{line.Item.NameZh}\n{line.Item.NameEn}";
+
+    private static string Version(CartLine line) =>
+        Dish(line) + string.Concat(line.Extras.Select(extra => $"\n{extra.Quantity} x {Dish(extra)}").Order());
+}
+
 /// <summary>The figures on the end-of-day receipt.</summary>
 internal sealed record EndOfDay(
     DateTime Date,
@@ -80,6 +125,7 @@ internal sealed record EndOfDay(
     /// <param name="openOrders">Every table bill that is still unpaid, whichever day it was placed.</param>
     public static EndOfDay For(DateTime date, IReadOnlyCollection<SavedOrder> dayOrders, IReadOnlyCollection<SavedOrder> openOrders, int unreadable)
     {
+        dayOrders = dayOrders.Where(o => !o.Cancelled).ToList();
         var takeaways = dayOrders.Where(o => o.OrderType == "Takeaway").ToList();
         var dineIn = dayOrders.Where(o => o.OrderType != "Takeaway").ToList();
         var tables = openOrders.Where(o => o.TableNumber.HasValue).Select(o => o.TableNumber!.Value).Distinct().Order();

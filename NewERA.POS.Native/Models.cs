@@ -63,6 +63,9 @@ public sealed class SavedOrder
     /// </summary>
     public bool Unpaid { get; set; }
     public DateTime? PaidAt { get; set; }
+
+    /// <summary>Every dish was removed, or the order was merged into another. Not counted in the day's figures.</summary>
+    public bool Cancelled { get; set; }
 }
 
 /// <summary>

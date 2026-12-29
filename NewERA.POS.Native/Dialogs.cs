@@ -21,7 +21,7 @@ public partial class Form1
         return new Size(Math.Min(Theme.S(width), screen.Width - 40), Math.Min(Theme.S(height), screen.Height - 80));
     }
 
-    private enum BusyTableChoice { Cancel, AddOrder, Paid }
+    private enum BusyTableChoice { Cancel, EditOrder, Paid }
 
     private const decimal MaximumPrice = 100000m;
 
@@ -54,14 +54,19 @@ public partial class Form1
             {
                 if (OpenOrders(number).Count == 0)
                 {
+                    if (!LeaveEditing(dialog)) return;
                     SelectTable(number);
                     dialog.Close();
                     return;
                 }
                 switch (AskBusyTable(dialog, number))
                 {
-                    case BusyTableChoice.AddOrder:
-                        SelectTable(number);
+                    case BusyTableChoice.EditOrder:
+                        if (editing?.TableNumber != number)
+                        {
+                            if (!LeaveEditing(dialog)) break;
+                            StartEditing(number);
+                        }
                         dialog.Close();
                         break;
                     case BusyTableChoice.Paid:
@@ -102,14 +107,14 @@ public partial class Form1
             Bold = true,
             Align = StringAlignment.Center
         };
-        var add = new FitButton(T("加单", "Add an order to this table"), ButtonKind.Selected);
+        var change = new FitButton(T("查看 / 修改订单", "View or change the order"), ButtonKind.Selected);
         var print = new FitButton(T("打印顾客小票", "Print customer receipt"));
         var pay = new FitButton(T($"已结账　£{total:0.00}", $"Mark paid  £{total:0.00}"), ButtonKind.Success);
         var cancel = new FitButton(T("取消", "Cancel")) { DialogResult = DialogResult.Cancel };
         dialog.CancelButton = cancel;
-        add.Click += (_, _) =>
+        change.Click += (_, _) =>
         {
-            choice = BusyTableChoice.AddOrder;
+            choice = BusyTableChoice.EditOrder;
             dialog.Close();
         };
         print.Click += (_, _) => PrintTableReceipt(dialog, table);
@@ -123,7 +128,7 @@ public partial class Form1
         var layout = NewGrid();
         layout.Padding = new Padding(Theme.S(14));
         AddRow(layout, summary, 90);
-        AddRow(layout, add, 62);
+        AddRow(layout, change, 62);
         AddRow(layout, print, 62);
         AddRow(layout, pay, 62);
         AddRow(layout, cancel, 52);

@@ -30,10 +30,12 @@ internal sealed class Receipt
     }
 
     /// <summary>Front-of-house staff slip: Chinese names with English in small, and the total.</summary>
-    public static Receipt ForStaff(SavedOrder order)
+    public static Receipt ForStaff(SavedOrder order, bool updated = false)
     {
         var receipt = new Receipt();
-        receipt.AddServiceHeader(order);
+        receipt.AddServiceHeader(order, updated ? DateTime.Now : order.CreatedAt);
+        if (updated)
+            receipt.Add(order.Cancelled ? "订单取消 CANCELLED" : "改单 UPDATED", Title, align: StringAlignment.Center);
         foreach (var line in order.Lines)
             receipt.AddDish(line);
         receipt.AddNote(order.Note, "备注 / Note");
@@ -49,10 +51,49 @@ internal sealed class Receipt
         if (foodLines.Count == 0) return null;
 
         var receipt = new Receipt();
-        receipt.AddServiceHeader(order);
+        receipt.AddServiceHeader(order, order.CreatedAt);
         foreach (var line in foodLines)
             receipt.AddDish(line);
         receipt.AddNote(order.Note, "备注 / Note");
+        return receipt;
+    }
+
+    /// <summary>Kitchen slip for a changed order: only what is different. Null when the kitchen has nothing to do.</summary>
+    public static Receipt? ForKitchenChanges(SavedOrder before, SavedOrder after)
+    {
+        var changes = KitchenChanges.Between(before.Lines, after.Lines);
+        var hasFood = before.Lines.Concat(after.Lines).Any(line => !Categories.IsDrink(line.Item.Category));
+        var noteChanged = before.Note != after.Note;
+        if (changes.Count == 0 && !(noteChanged && hasFood)) return null;
+
+        var receipt = new Receipt();
+        receipt.AddServiceHeader(after, DateTime.Now);
+        receipt.Add(after.Cancelled ? "订单取消 CANCELLED" : "改单 CHANGE", Banner, align: StringAlignment.Center);
+        foreach (var change in changes)
+        {
+            receipt.Add(change.Kind switch
+            {
+                ChangeKind.Cancel => "✕ 取消 CANCEL",
+                ChangeKind.Add => "＋ 加菜 ADD",
+                _ => "改 ALTER"
+            }, Title);
+            if (change.Was is { } was)
+            {
+                receipt.Add("不是加菜 / not an extra dish");
+                receipt.AddBilingual($"{change.Quantity} x ", change.Line.Item);
+                receipt.AddExtras("原 WAS:", was, change.Quantity);
+                receipt.AddExtras("现 NOW:", change.Line, change.Quantity);
+            }
+            else
+            {
+                receipt.AddDish(change.Line, change.Quantity);
+            }
+            receipt.Rule();
+        }
+        if (noteChanged && string.IsNullOrWhiteSpace(after.Note))
+            receipt.Add("备注取消 / Note removed", Item);
+        else
+            receipt.AddNote(after.Note, noteChanged ? "新备注 / New note" : "备注 / Note");
         return receipt;
     }
 
@@ -105,11 +146,11 @@ internal sealed class Receipt
     }
 
     /// <summary>Takeaway or the table number in large bold type, then the time and any takeaway details.</summary>
-    private void AddServiceHeader(SavedOrder order)
+    private void AddServiceHeader(SavedOrder order, DateTime time)
     {
         var takeaway = order.OrderType == "Takeaway";
         Add(takeaway ? "外卖 TAKEAWAY" : $"桌号 TABLE {order.TableNumber}", Banner, align: StringAlignment.Center);
-        Add($"#{order.Id}   {order.CreatedAt:yyyy-MM-dd HH:mm}", align: StringAlignment.Center);
+        Add($"#{order.Id}   {time:yyyy-MM-dd HH:mm}", align: StringAlignment.Center);
         if (takeaway)
         {
             if (!string.IsNullOrWhiteSpace(order.CustomerName)) Add($"姓名 / Name: {order.CustomerName}");
@@ -118,14 +159,26 @@ internal sealed class Receipt
         Rule();
     }
 
-    private void AddDish(CartLine line)
+    private void AddDish(CartLine line, int? quantity = null)
     {
-        AddBilingual($"{line.Quantity} x ", line.Item);
+        var portions = quantity ?? line.Quantity;
+        AddBilingual($"{portions} x ", line.Item);
         foreach (var extra in line.Extras)
-        {
-            var count = extra.Quantity * line.Quantity;
-            AddBilingual("→ ", extra.Item, count > 1 ? $" (x{count})" : "", Indent);
-        }
+            AddExtra(extra, portions);
+    }
+
+    private void AddExtra(CartLine extra, int portions)
+    {
+        var count = extra.Quantity * portions;
+        AddBilingual("→ ", extra.Item, count > 1 ? $" (x{count})" : "", Indent);
+    }
+
+    /// <summary>The add-ons of one version of a changed dish.</summary>
+    private void AddExtras(string label, CartLine line, int portions)
+    {
+        Add(line.Extras.Count == 0 ? $"{label} 无 none" : label);
+        foreach (var extra in line.Extras)
+            AddExtra(extra, portions);
     }
 
     /// <summary>The Chinese name in large type, with the English name in small underneath.</summary>

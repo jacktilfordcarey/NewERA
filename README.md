@@ -42,7 +42,16 @@ Instructions for employees, in English and Chinese: [Staff Guide](<dist-native/N
 
 ## Tables
 
-Tap the table button on the order panel to open the table picker. Free tables are white; a table with an unpaid bill is red and shows the amount owed. Tapping a busy table lets you add another order, print one compact customer receipt combining all unpaid orders on that table, or mark it **paid**, which frees it. The combined receipt prints on printer 1 at 60% font scale. Takeaway orders never make a table busy.
+Tap the table button on the order panel to open the table picker. Free tables are white; a table with an unpaid bill is red and shows the amount owed. Tapping a busy table lets you **view or change the order**, print one compact customer receipt for the table, or mark it **paid**, which frees it. The customer receipt prints on printer 1 at 60% font scale. Takeaway orders never make a table busy.
+
+### Changing a placed order
+
+**View or change the order** puts the placed order on the order panel, where dishes, quantities, prices, the note, discount and service charge can all be changed. A table has one order: dishes tapped in before choosing a busy table are added to it. **Save changes & Print** keeps the same order number and prints:
+
+- printer 1: an updated front-of-house slip (no customer receipt; print that from the table when the bill is wanted)
+- printer 2: two copies of only what changed (**取消 CANCEL**, **改 ALTER** for different add-ons, **加菜 ADD**, and the note). Nothing prints in the kitchen for drink or price changes.
+
+**Discard** leaves the placed order as it was. Saving with every line removed cancels the order, frees the table and leaves it out of the end-of-day figures. Takeaway orders cannot be changed.
 
 ## Editing a price on an order
 

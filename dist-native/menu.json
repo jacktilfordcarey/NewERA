@@ -57,17 +57,17 @@
     "\u767D\u8461\u8404\u9152",
     "\u8C03\u996E",
     "\u81EA\u5236\u996E\u6599 (Home Made Drinks)",
-"\u5916\u5356 \u003E White Wines",
-"\u5916\u5356 \u003E \u74f6\u88c5\u5564\u9152",
-"\u5916\u5356 \u003E \u9999\u69df/\u6c14\u6ce1\u9152",
-"\u5916\u5356 \u003E \u7ea2\u8461\u8404\u9152",
-"\u5916\u5356 \u003E \u6843\u7ea2\u8461\u8404\u9152",
-"\u5916\u5356 \u003E \u8f6f\u996e\u6599",
-"\u5916\u5356 \u003E \u70c8\u9152",
-"\u5916\u5356 \u003E \u8336/\u5496\u5561",
-"\u5916\u5356 \u003E \u767d\u8461\u8404\u9152",
-"\u5916\u5356 \u003E \u8c03\u996e",
-"\u5916\u5356 \u003E \u81ea\u5236\u996e\u6599 (Home Made Drinks)"
+    "\u5916\u5356 \u003E White Wines",
+    "\u5916\u5356 \u003E \u74F6\u88C5\u5564\u9152",
+    "\u5916\u5356 \u003E \u9999\u69DF/\u6C14\u6CE1\u9152",
+    "\u5916\u5356 \u003E \u7EA2\u8461\u8404\u9152",
+    "\u5916\u5356 \u003E \u6843\u7EA2\u8461\u8404\u9152",
+    "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
+    "\u5916\u5356 \u003E \u70C8\u9152",
+    "\u5916\u5356 \u003E \u8336/\u5496\u5561",
+    "\u5916\u5356 \u003E \u767D\u8461\u8404\u9152",
+    "\u5916\u5356 \u003E \u8C03\u996E",
+    "\u5916\u5356 \u003E \u81EA\u5236\u996E\u6599 (Home Made Drinks)"
   ],
   "Items": [
     {
@@ -5191,406 +5191,406 @@
       "Code": "",
       "NameEn": "Tsingtao",
       "NameZh": "qindao",
-      "Category": "\u5916\u5356 \u003E \u74f6\u88c5\u5564\u9152",
+      "Category": "\u5916\u5356 \u003E \u74F6\u88C5\u5564\u9152",
       "Price": 4.8
     },
     {
       "Code": "",
       "NameEn": "Long Blond",
       "NameZh": "long bloned",
-      "Category": "\u5916\u5356 \u003E \u74f6\u88c5\u5564\u9152",
+      "Category": "\u5916\u5356 \u003E \u74F6\u88C5\u5564\u9152",
       "Price": 7.3
     },
     {
       "Code": "",
       "NameEn": "Tiger Beer",
       "NameZh": "Tiger",
-      "Category": "\u5916\u5356 \u003E \u74f6\u88c5\u5564\u9152",
+      "Category": "\u5916\u5356 \u003E \u74F6\u88C5\u5564\u9152",
       "Price": 4.8
     },
     {
       "Code": "",
       "NameEn": "Bulmers Cider",
       "NameZh": "Cider Bulmers",
-      "Category": "\u5916\u5356 \u003E \u74f6\u88c5\u5564\u9152",
+      "Category": "\u5916\u5356 \u003E \u74F6\u88C5\u5564\u9152",
       "Price": 7.4
     },
     {
       "Code": "",
       "NameEn": "Adnams Bitter",
       "NameZh": "Adnams - The bitter",
-      "Category": "\u5916\u5356 \u003E \u74f6\u88c5\u5564\u9152",
+      "Category": "\u5916\u5356 \u003E \u74F6\u88C5\u5564\u9152",
       "Price": 7.3
     },
     {
       "Code": "",
       "NameEn": "Becks",
       "NameZh": "Becks",
-      "Category": "\u5916\u5356 \u003E \u74f6\u88c5\u5564\u9152",
+      "Category": "\u5916\u5356 \u003E \u74F6\u88C5\u5564\u9152",
       "Price": 4.3
     },
     {
       "Code": "",
       "NameEn": "Tsingtao",
       "NameZh": "Tsingtao",
-      "Category": "\u5916\u5356 \u003E \u74f6\u88c5\u5564\u9152",
+      "Category": "\u5916\u5356 \u003E \u74F6\u88C5\u5564\u9152",
       "Price": 4.8
     },
     {
       "Code": "",
       "NameEn": "Prosecco",
       "NameZh": "Prosecco",
-      "Category": "\u5916\u5356 \u003E \u9999\u69df/\u6c14\u6ce1\u9152",
+      "Category": "\u5916\u5356 \u003E \u9999\u69DF/\u6C14\u6CE1\u9152",
       "Price": 29.45
     },
     {
       "Code": "",
       "NameEn": "Champagne",
       "NameZh": "Champagne",
-      "Category": "\u5916\u5356 \u003E \u9999\u69df/\u6c14\u6ce1\u9152",
+      "Category": "\u5916\u5356 \u003E \u9999\u69DF/\u6C14\u6CE1\u9152",
       "Price": 0.5
     },
     {
       "Code": "1a",
       "NameEn": "House Red (SG)",
       "NameZh": "House Red (SG)",
-      "Category": "\u5916\u5356 \u003E \u7ea2\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u7EA2\u8461\u8404\u9152",
       "Price": 6.0
     },
     {
       "Code": "1b",
       "NameEn": "House Red (LG)",
       "NameZh": "House Red (LG)",
-      "Category": "\u5916\u5356 \u003E \u7ea2\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u7EA2\u8461\u8404\u9152",
       "Price": 8.0
     },
     {
       "Code": "2",
       "NameEn": "Merlot",
       "NameZh": "Merlot",
-      "Category": "\u5916\u5356 \u003E \u7ea2\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u7EA2\u8461\u8404\u9152",
       "Price": 27.4
     },
     {
       "Code": "5",
       "NameEn": "Primitivo Di Puglia",
       "NameZh": "Primitivo Di Puglia",
-      "Category": "\u5916\u5356 \u003E \u7ea2\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u7EA2\u8461\u8404\u9152",
       "Price": 33.4
     },
     {
       "Code": "4",
       "NameEn": "Rioja",
       "NameZh": "Rioja",
-      "Category": "\u5916\u5356 \u003E \u7ea2\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u7EA2\u8461\u8404\u9152",
       "Price": 29.4
     },
     {
       "Code": "3",
       "NameEn": "Cabernet Sauvignon",
       "NameZh": "Cabernet Sauvignon",
-      "Category": "\u5916\u5356 \u003E \u7ea2\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u7EA2\u8461\u8404\u9152",
       "Price": 27.4
     },
     {
       "Code": "1",
       "NameEn": "House Red (Bottle)",
       "NameZh": "House Red (Bottle)",
-      "Category": "\u5916\u5356 \u003E \u7ea2\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u7EA2\u8461\u8404\u9152",
       "Price": 22.4
     },
     {
       "Code": "6a",
       "NameEn": "glass rose",
       "NameZh": "glass rose",
-      "Category": "\u5916\u5356 \u003E \u6843\u7ea2\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u6843\u7EA2\u8461\u8404\u9152",
       "Price": 6.0
     },
     {
       "Code": "6",
       "NameEn": "gold County",
       "NameZh": "gold County",
-      "Category": "\u5916\u5356 \u003E \u6843\u7ea2\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u6843\u7EA2\u8461\u8404\u9152",
       "Price": 22.4
     },
     {
       "Code": "",
       "NameEn": "Large Still Mineral Water",
       "NameZh": "Still Mineral Water (\u5927)",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 6.4
     },
     {
       "Code": "",
       "NameEn": "Sour Plum Drink",
       "NameZh": "plum drink\u9178\u6885",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 4.0
     },
     {
       "Code": "",
       "NameEn": "Diet Coke",
       "NameZh": "diet coke",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.4
     },
     {
       "Code": "",
       "NameEn": "Coca-Cola",
       "NameZh": "coke",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.4
     },
     {
       "Code": "",
       "NameEn": "Soy Milk (Hot/Cold)",
       "NameZh": "Soy Milk (HOT/COLD)",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.3
     },
     {
       "Code": "",
       "NameEn": "Lemon Tea",
       "NameZh": "Lemon Tea",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.3
     },
     {
       "Code": "",
       "NameEn": "Herbal Tea",
       "NameZh": "Herber Tea",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.5
     },
     {
       "Code": "",
       "NameEn": "Tango",
       "NameZh": "tango",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.4
     },
     {
       "Code": "",
       "NameEn": "Small Sparkling Mineral Water",
-      "NameZh": "Parkling Mineral Water (\u5c0f)",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "NameZh": "Parkling Mineral Water (\u5C0F)",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.3
     },
     {
       "Code": "",
       "NameEn": "Iced Green Tea",
       "NameZh": "iced green tea",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 4.0
     },
     {
       "Code": "",
       "NameEn": "Aloe Vera Drink",
       "NameZh": "Aloe Vera",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 4.0
     },
     {
       "Code": "",
       "NameEn": "Mango Juice",
       "NameZh": "Mango Juice",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.4
     },
     {
       "Code": "",
       "NameEn": "Apple Juice",
       "NameZh": "Apple Juice",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.4
     },
     {
       "Code": "",
       "NameEn": "Coconut Juice",
-      "NameZh": "\u6930\u6c41\u3001",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "NameZh": "\u6930\u6C41\u3001",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 0.5
     },
     {
       "Code": "",
       "NameEn": "Noodle",
       "NameZh": "noodle",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 0.5
     },
     {
       "Code": "",
       "NameEn": "Small Still Mineral Water",
-      "NameZh": "Still Mineral Water (\u5c0f)",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "NameZh": "Still Mineral Water (\u5C0F)",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.3
     },
     {
       "Code": "",
       "NameEn": "Oriental Leaf Tea",
-      "NameZh": "\u4e1c\u65b9\u6811\u53f6",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "NameZh": "\u4E1C\u65B9\u6811\u53F6",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 4.0
     },
     {
       "Code": "",
       "NameEn": "Large Iced Tea",
       "NameZh": "large iced tea",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 0.5
     },
     {
       "Code": "",
       "NameEn": "Large Sparkling Mineral Water",
       "NameZh": "Parkling Mineral Water (\u5927)",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 6.4
     },
     {
       "Code": "",
       "NameEn": "7 Up",
       "NameZh": "7up",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 0.5
     },
     {
       "Code": "",
       "NameEn": "Jasmine Tea",
       "NameZh": "\u8336n\u8309\u8389",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.0
     },
     {
       "Code": "",
       "NameEn": "Peach Tea",
-      "NameZh": "\u8336n\u871c\u6843",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "NameZh": "\u8336n\u871C\u6843",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 4.0
     },
     {
       "Code": "",
       "NameEn": "JDB Herbal Tea",
-      "NameZh": "\u52a0\u591a\u5b9d",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "NameZh": "\u52A0\u591A\u5B9D",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.0
     },
     {
       "Code": "",
       "NameEn": "Orange Juice",
       "NameZh": "orange juice",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 3.4
     },
     {
       "Code": "",
       "NameEn": "Large Aloe Vera Drink",
       "NameZh": "large aloe vera",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 12.4
     },
     {
       "Code": "",
       "NameEn": "Iced Black Tea",
       "NameZh": "iced black tea",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 4.0
     },
     {
       "Code": "",
       "NameEn": "Ramune Soda",
-      "NameZh": "\u6ce2\u5b50\u6c7d\u6c34",
-      "Category": "\u5916\u5356 \u003E \u8f6f\u996e\u6599",
+      "NameZh": "\u6CE2\u5B50\u6C7D\u6C34",
+      "Category": "\u5916\u5356 \u003E \u8F6F\u996E\u6599",
       "Price": 0.5
     },
     {
       "Code": "",
       "NameEn": "Jinro Korean Soju",
-      "NameZh": "jinro\u97e9\u56fd",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "NameZh": "jinro\u97E9\u56FD",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 15.4
     },
     {
       "Code": "",
       "NameEn": "Bottle Opening Fee",
-      "NameZh": "\u5f00\u74f6\u8d39",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "NameZh": "\u5F00\u74F6\u8D39",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 10.5
     },
     {
       "Code": "",
       "NameEn": "Port",
       "NameZh": "Port",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 0.5
     },
     {
       "Code": "",
       "NameEn": "Brandy",
       "NameZh": "Brandy",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 4.3
     },
     {
       "Code": "",
       "NameEn": "Rum",
       "NameZh": "Rum",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 4.3
     },
     {
       "Code": "",
       "NameEn": "Gin",
       "NameZh": "Gine",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 4.3
     },
     {
       "Code": "",
       "NameEn": "Vodka",
       "NameZh": "Vodka",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 4.3
     },
     {
       "Code": "",
-      "NameEn": "Jack Daniel's",
+      "NameEn": "Jack Daniel\u0027s",
       "NameZh": "Dack Daniels",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 4.3
     },
     {
       "Code": "",
       "NameEn": "Jameson Irish Whisky",
       "NameZh": "James Irish Whisky",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 4.3
     },
     {
       "Code": "",
       "NameEn": "Whisky",
       "NameZh": "Whisky",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 4.3
     },
     {
       "Code": "",
       "NameEn": "Sake (Half Bottle)",
       "NameZh": "Sake (1/2 Btl)",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 19.4
     },
     {
       "Code": "",
       "NameEn": "Sake (Quarter Bottle)",
       "NameZh": "Sake (1/4 Btl)",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 10.4
     },
     {
       "Code": "",
       "NameEn": "Fenjiu",
-      "NameZh": "fe\u6c7e\u9152",
-      "Category": "\u5916\u5356 \u003E \u70c8\u9152",
+      "NameZh": "fe\u6C7E\u9152",
+      "Category": "\u5916\u5356 \u003E \u70C8\u9152",
       "Price": 78.5
     },
     {
@@ -5660,147 +5660,147 @@
       "Code": "12",
       "NameEn": "chablis",
       "NameZh": "chablis",
-      "Category": "\u5916\u5356 \u003E \u767d\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u767D\u8461\u8404\u9152",
       "Price": 39.4
     },
     {
       "Code": "11",
       "NameEn": "chardonnay",
       "NameZh": "chardonnay",
-      "Category": "\u5916\u5356 \u003E \u767d\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u767D\u8461\u8404\u9152",
       "Price": 26.4
     },
     {
       "Code": "10",
       "NameEn": "pinot grigio",
       "NameZh": "pinot grigio",
-      "Category": "\u5916\u5356 \u003E \u767d\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u767D\u8461\u8404\u9152",
       "Price": 26.4
     },
     {
       "Code": "9",
       "NameEn": "chenin blanc",
       "NameZh": "chenin blanc",
-      "Category": "\u5916\u5356 \u003E \u767d\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u767D\u8461\u8404\u9152",
       "Price": 26.4
     },
     {
       "Code": "8",
       "NameEn": "Sauvignon blanc",
       "NameZh": "Sauvignon blanc",
-      "Category": "\u5916\u5356 \u003E \u767d\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u767D\u8461\u8404\u9152",
       "Price": 26.4
     },
     {
       "Code": "7b",
       "NameEn": "house white (large glass)",
       "NameZh": "house white (large glass)",
-      "Category": "\u5916\u5356 \u003E \u767d\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u767D\u8461\u8404\u9152",
       "Price": 8.0
     },
     {
       "Code": "7",
       "NameEn": "house white(bottle)",
       "NameZh": "house white(bottle)",
-      "Category": "\u5916\u5356 \u003E \u767d\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u767D\u8461\u8404\u9152",
       "Price": 22.4
     },
     {
       "Code": "7a",
       "NameEn": "house white(small glass)",
       "NameZh": "house white(small glass)",
-      "Category": "\u5916\u5356 \u003E \u767d\u8461\u8404\u9152",
+      "Category": "\u5916\u5356 \u003E \u767D\u8461\u8404\u9152",
       "Price": 6.0
     },
     {
       "Code": "",
       "NameEn": "Slim Lime Tonic",
       "NameZh": "Slim Lime Tonic",
-      "Category": "\u5916\u5356 \u003E \u8c03\u996e",
+      "Category": "\u5916\u5356 \u003E \u8C03\u996E",
       "Price": 2.3
     },
     {
       "Code": "",
       "NameEn": "Tonic Water",
       "NameZh": "Tonic Water",
-      "Category": "\u5916\u5356 \u003E \u8c03\u996e",
+      "Category": "\u5916\u5356 \u003E \u8C03\u996E",
       "Price": 2.3
     },
     {
       "Code": "",
       "NameEn": "Ginger Ale",
       "NameZh": "Ginger Ale",
-      "Category": "\u5916\u5356 \u003E \u8c03\u996e",
+      "Category": "\u5916\u5356 \u003E \u8C03\u996E",
       "Price": 2.3
     },
     {
       "Code": "",
       "NameEn": "Lemonade",
       "NameZh": "Lemonade",
-      "Category": "\u5916\u5356 \u003E \u8c03\u996e",
+      "Category": "\u5916\u5356 \u003E \u8C03\u996E",
       "Price": 2.3
     },
     {
       "Code": "",
       "NameEn": "Diet Coke",
       "NameZh": "Diet Coke",
-      "Category": "\u5916\u5356 \u003E \u8c03\u996e",
+      "Category": "\u5916\u5356 \u003E \u8C03\u996E",
       "Price": 2.3
     },
     {
       "Code": "",
       "NameEn": "Coca-Cola",
       "NameZh": "Coke",
-      "Category": "\u5916\u5356 \u003E \u8c03\u996e",
+      "Category": "\u5916\u5356 \u003E \u8C03\u996E",
       "Price": 2.3
     },
     {
       "Code": "",
       "NameEn": "Milk Tea",
-      "NameZh": "\u6e2f\u5f0f\u5976\u8336",
-      "Category": "\u5916\u5356 \u003E \u81ea\u5236\u996e\u6599 (Home Made Drinks)",
+      "NameZh": "\u6E2F\u5F0F\u5976\u8336",
+      "Category": "\u5916\u5356 \u003E \u81EA\u5236\u996E\u6599 (Home Made Drinks)",
       "Price": 4.3
     },
     {
       "Code": "",
       "NameEn": "Milk Tea with Coffee",
-      "NameZh": "\u9e33\u9e2f\u5976\u8336",
-      "Category": "\u5916\u5356 \u003E \u81ea\u5236\u996e\u6599 (Home Made Drinks)",
+      "NameZh": "\u9E33\u9E2F\u5976\u8336",
+      "Category": "\u5916\u5356 \u003E \u81EA\u5236\u996E\u6599 (Home Made Drinks)",
       "Price": 4.3
     },
     {
       "Code": "",
       "NameEn": "Creamy Milk Tea",
-      "NameZh": "\u76c6\u683d\u5976\u8336",
-      "Category": "\u5916\u5356 \u003E \u81ea\u5236\u996e\u6599 (Home Made Drinks)",
+      "NameZh": "\u76C6\u683D\u5976\u8336",
+      "Category": "\u5916\u5356 \u003E \u81EA\u5236\u996E\u6599 (Home Made Drinks)",
       "Price": 6.3
     },
     {
       "Code": "",
       "NameEn": "Iced Lemon Tea",
-      "NameZh": "\u51bb\u67e0\u8336",
-      "Category": "\u5916\u5356 \u003E \u81ea\u5236\u996e\u6599 (Home Made Drinks)",
+      "NameZh": "\u51BB\u67E0\u8336",
+      "Category": "\u5916\u5356 \u003E \u81EA\u5236\u996E\u6599 (Home Made Drinks)",
       "Price": 5.0
     },
     {
       "Code": "",
       "NameEn": "Lychee Juice with Lychee",
-      "NameZh": "\u8354\u679d\u51b0",
-      "Category": "\u5916\u5356 \u003E \u81ea\u5236\u996e\u6599 (Home Made Drinks)",
+      "NameZh": "\u8354\u679D\u51B0",
+      "Category": "\u5916\u5356 \u003E \u81EA\u5236\u996E\u6599 (Home Made Drinks)",
       "Price": 5.3
     },
     {
       "Code": "",
       "NameEn": "Mango Juice with Mango",
-      "NameZh": "\u8292\u679c\u51b0",
-      "Category": "\u5916\u5356 \u003E \u81ea\u5236\u996e\u6599 (Home Made Drinks)",
+      "NameZh": "\u8292\u679C\u51B0",
+      "Category": "\u5916\u5356 \u003E \u81EA\u5236\u996E\u6599 (Home Made Drinks)",
       "Price": 5.3
     },
     {
       "Code": "",
       "NameEn": "Rose and Black Goji Berry Tea",
-      "NameZh": "\u9ed1\u67b8\u675e\u73ab\u7470\u8336",
-      "Category": "\u5916\u5356 \u003E \u81ea\u5236\u996e\u6599 (Home Made Drinks)",
+      "NameZh": "\u9ED1\u67B8\u675E\u73AB\u7470\u8336",
+      "Category": "\u5916\u5356 \u003E \u81EA\u5236\u996E\u6599 (Home Made Drinks)",
       "Price": 5.3
     }
   ]

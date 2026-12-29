@@ -256,6 +256,8 @@ internal sealed class PercentRow
 
     public void Reset() => input.Value = 0;
 
+    public void Set(decimal percent) => input.Value = Math.Clamp(percent, 0, 100);
+
     /// <summary>The cells of the row, left to right, for <c>Form1.Columns</c>.</summary>
     public (Control Control, int Width)[] Cells() =>
     [
