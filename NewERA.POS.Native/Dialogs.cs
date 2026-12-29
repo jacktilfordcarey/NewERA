@@ -378,7 +378,7 @@ public partial class Form1
         using var dialog = CreateDialog(T("管理菜单", "Manage menu"));
         dialog.ClientSize = FitToScreen(860, 600);
 
-        var searchBox = new TextBox { PlaceholderText = T("搜索中文、英文或编号", "Search by name or code") };
+        var searchBox = new TextBox { PlaceholderText = T("搜索中文、英文、编号或价格", "Search by name, code or price") };
         var list = new ListBox
         {
             Dock = DockStyle.Fill,
@@ -417,13 +417,18 @@ public partial class Form1
         void Fill()
         {
             var query = searchBox.Text.Trim();
+            // Whole pounds get a trailing point, so "8" finds £8.xx but not £80.
+            var price = query.TrimStart('£').Trim();
+            if (!price.Contains('.')) price += ".";
             var top = list.TopIndex;
             list.BeginUpdate();
             list.Items.Clear();
             list.Items.AddRange(menu.Items.Where(i =>
                 i.NameZh.Contains(query, StringComparison.OrdinalIgnoreCase) ||
                 i.NameEn.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                i.Code.Contains(query, StringComparison.OrdinalIgnoreCase)).ToArray<object>());
+                i.Code.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                i.Price.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
+                    .StartsWith(price, StringComparison.Ordinal)).ToArray<object>());
             if (list.Items.Count > 0) list.TopIndex = Math.Clamp(top, 0, list.Items.Count - 1);
             list.EndUpdate();
         }

@@ -20,7 +20,7 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 - Optional compact receipt printing on printer 1 for large orders at 70% font scale
 - Printer 2 prints two copies of a food-only order slip with no item prices or bill totals; drink-only orders are skipped
 - End-of-day receipt (日结): the day's restaurant orders and takeaways, discounts, service charges and unpaid tables, printed on printer 1
-- Menu item, category, and price management
+- Menu item, category, and price management, with search by name, code, or price
 - Local order and menu storage
 - Windows receipt-printer support
 - Offline operation
