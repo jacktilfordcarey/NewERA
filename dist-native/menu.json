@@ -2199,6 +2199,76 @@
       "Price": 13.9
     },
     {
+      "Code": "A44",
+      "NameEn": "Plain Noodles",
+      "NameZh": "\u51C0\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 8
+    },
+    {
+      "Code": "A45",
+      "NameEn": "Beef Noodles",
+      "NameZh": "\u725B\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 8.9
+    },
+    {
+      "Code": "A46",
+      "NameEn": "Chicken Noodles",
+      "NameZh": "\u9E21\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 8.9
+    },
+    {
+      "Code": "A47",
+      "NameEn": "Roast Pork Noodles",
+      "NameZh": "\u53C9\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 8.9
+    },
+    {
+      "Code": "A48",
+      "NameEn": "Duck Noodles",
+      "NameZh": "\u9E2D\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 8.9
+    },
+    {
+      "Code": "A49",
+      "NameEn": "King prawns noodles",
+      "NameZh": "\u5927\u867E\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 9.9
+    },
+    {
+      "Code": "A50",
+      "NameEn": "Mixed seafood noodles",
+      "NameZh": "\u4EC0\u624D\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 8.5
+    },
+    {
+      "Code": "A51",
+      "NameEn": "Singapore rice noodles",
+      "NameZh": "\u661F\u7C73",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 9.5
+    },
+    {
+      "Code": "A52",
+      "NameEn": "Vegetable singapore Rice noodles",
+      "NameZh": "\u7D20\u661F\u7C73",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 8.5
+    },
+    {
+      "Code": "A53",
+      "NameEn": "Special Noodles",
+      "NameZh": "\u7F8A\u9762",
+      "Category": "\u7092\u9762 (Fried Noodles",
+      "Price": 9.9
+    },
+    {
       "Code": "142",
       "NameEn": "Salted egg yolk baked pumpkin",
       "NameZh": "\u54B8\u86CB\u9EC4\u7117\u5357\u74DC",
