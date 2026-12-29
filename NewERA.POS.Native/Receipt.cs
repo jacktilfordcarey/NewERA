@@ -28,8 +28,6 @@ internal sealed class Receipt
     public static Receipt ForOrder(SavedOrder order)
     {
         var receipt = new Receipt();
-        receipt.AddLetterhead();
-        receipt.Add($"Order / 订单 #{order.Id}", Title);
         receipt.Add(order.CreatedAt.ToString("yyyy-MM-dd HH:mm"));
         receipt.Add(order.OrderType == "Takeaway" ? "外卖 / Takeaway" : "堂食 / Restaurant");
         if (order.OrderType == "Takeaway")
@@ -44,33 +42,26 @@ internal sealed class Receipt
         receipt.Rule();
 
         foreach (var line in order.Lines)
-            receipt.AddPricedLine(line);
+            receipt.AddUnpricedLine(line);
 
-        receipt.Rule();
-        receipt.Add("Subtotal / 小计", right: $"£{order.Subtotal:0.00}");
-        if (order.Discount > 0)
-            receipt.Add($"Discount / 优惠 {order.DiscountPercent:0.#}% (food)", right: $"-£{order.Discount:0.00}");
-        if (order.ServiceCharge > 0)
-            receipt.Add($"Service / 服务费 {order.ServicePercent:0.#}%", right: $"+£{order.ServiceCharge:0.00}");
-        receipt.Add("TOTAL / 合计", Title, $"£{order.Total:0.00}");
         if (!string.IsNullOrWhiteSpace(order.Note))
         {
             foreach (var noteLine in $"Note / 备注: {order.Note}".Split('\n'))
                 receipt.Add(noteLine.TrimEnd('\r'));
         }
-        receipt.Add("Thank you / 谢谢", align: StringAlignment.Center);
+        receipt.Rule();
+        receipt.Add("TOTAL / 合计", Title, $"£{order.Total:0.00}");
         return receipt;
     }
 
-    private void AddPricedLine(CartLine line)
+    private void AddUnpricedLine(CartLine line)
     {
-        Add(line.Item.FullName, Item);
-        Add($"{line.Quantity} x £{line.UnitPrice:0.00}", Item, $"£{line.UnitPrice * line.Quantity:0.00}");
+        Add($"{line.Quantity} x {line.Item.FullName}", Item);
         foreach (var extra in line.Extras)
         {
             var count = extra.Quantity * line.Quantity;
             Add($"    → {extra.Item.FullName}" + (count > 1 ? $" (x{count})" : ""),
-                right: extra.UnitPrice > 0 ? $"£{extra.UnitPrice * count:0.00}" : "");
+                Item);
         }
     }
 
@@ -80,8 +71,6 @@ internal sealed class Receipt
         if (foodLines.Count == 0) return null;
 
         var receipt = new Receipt();
-        receipt.AddLetterhead();
-        receipt.Add($"Food order / 菜品订单 #{order.Id}", Title);
         receipt.Add(order.CreatedAt.ToString("yyyy-MM-dd HH:mm"));
         if (order.OrderType == "Takeaway")
         {
@@ -95,11 +84,7 @@ internal sealed class Receipt
         receipt.Rule();
 
         foreach (var line in foodLines)
-        {
-            receipt.Add($"{line.Quantity} x {line.Item.FullName}", Item);
-            foreach (var extra in line.Extras)
-                receipt.Add($"    → {extra.Item.FullName}" + (extra.Quantity > 1 ? $" (x{extra.Quantity})" : ""), Item);
-        }
+            receipt.AddUnpricedLine(line);
         if (!string.IsNullOrWhiteSpace(order.Note))
         {
             foreach (var noteLine in $"Note / 备注: {order.Note}".Split('\n'))
@@ -111,17 +96,14 @@ internal sealed class Receipt
     public static Receipt ForOpenTable(int table, IReadOnlyList<SavedOrder> orders)
     {
         var receipt = new Receipt();
-        receipt.AddLetterhead();
-        receipt.Add("Customer receipt / 顾客小票", Title, align: StringAlignment.Center);
         receipt.Add($"Table / 桌号: {table}", Title);
         receipt.Add(DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
         receipt.Rule();
 
         foreach (var order in orders)
         {
-            receipt.Add($"Order / 订单 #{order.Id}", Item);
             foreach (var line in order.Lines)
-                receipt.AddPricedLine(line);
+                receipt.AddUnpricedLine(line);
             if (!string.IsNullOrWhiteSpace(order.Note))
             {
                 foreach (var noteLine in $"Note / 备注: {order.Note}".Split('\n'))
@@ -129,18 +111,9 @@ internal sealed class Receipt
             }
         }
 
-        var subtotal = orders.Sum(order => order.Subtotal);
-        var discount = orders.Sum(order => order.Discount);
-        var serviceCharge = orders.Sum(order => order.ServiceCharge);
         var total = orders.Sum(order => order.Total);
         receipt.Rule();
-        receipt.Add("Subtotal / 小计", right: $"£{subtotal:0.00}");
-        if (discount > 0)
-            receipt.Add("Discount / 优惠 (food)", right: $"-£{discount:0.00}");
-        if (serviceCharge > 0)
-            receipt.Add("Service / 服务费", right: $"+£{serviceCharge:0.00}");
         receipt.Add("TOTAL / 合计", Title, $"£{total:0.00}");
-        receipt.Add("Thank you / 谢谢", align: StringAlignment.Center);
         return receipt;
     }
 

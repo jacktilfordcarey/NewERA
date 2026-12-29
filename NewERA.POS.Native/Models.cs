@@ -145,7 +145,13 @@ internal static class Categories
     public static string? Parent(string category) =>
         category.IndexOf('>') is var at && at >= 0 ? category[..at].Trim() : null;
 
-    public static bool IsDrink(string category) => Drinks.Contains(Key(category));
+    public static bool IsDrink(string category)
+    {
+        var key = Key(category);
+        var parentSeparator = key.LastIndexOf('>');
+        if (parentSeparator >= 0) key = key[(parentSeparator + 1)..].Trim();
+        return Drinks.Contains(key);
+    }
 
     /// <summary>Add-ons and "no / less" requests, which belong to the dish ordered before them.</summary>
     public static bool IsModifier(string category) => Key(category) is "加" or "免";
