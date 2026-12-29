@@ -225,7 +225,9 @@ public partial class Form1 : Form
         secondPrinterButton.Click += (_, _) => ChooseSecondPrinter();
         foodButton.Click += (_, _) => SetDrinkMode(false);
         drinksButton.Click += (_, _) => SetDrinkMode(true);
-        backButton.Click += (_, _) => ShowCategory(null);
+        // From a sub-category, back goes up one level; from search results, to the category list.
+        backButton.Click += (_, _) =>
+            ShowCategory(search.TextLength == 0 && activeCategory != null ? ParentCategory(activeCategory) : null);
         search.TextChanged += (_, _) => RenderMenu();
         menuGrid.SizeChanged += (_, _) => LayoutTiles();
         dineInButton.Click += (_, _) => SetTakeaway(false);
@@ -350,18 +352,8 @@ public partial class Form1 : Form
             for (var index = 0; index < menu.Categories.Count; index++)
             {
                 var categoryName = menu.Categories[index];
-                if (Categories.IsDrink(categoryName) != drinkMode) continue;
-                var count = menu.Items.Count(i => i.Category == categoryName);
-                var tile = new FitButton(Categories.Name(categoryName, showEnglish))
-                {
-                    Dock = DockStyle.None,
-                    TextSize = 19,
-                    Subtitle = T($"{count} 项", count == 1 ? "1 item" : $"{count} items"),
-                    Stripe = CategoryStripes[index % CategoryStripes.Length]
-                };
-                // Deferred: changing category disposes the tile that raised this event.
-                tile.Click += (_, _) => BeginInvoke(() => ShowCategory(categoryName));
-                menuGrid.Controls.Add(tile);
+                if (ParentCategory(categoryName) != null || Categories.IsDrink(categoryName) != drinkMode) continue;
+                menuGrid.Controls.Add(CreateCategoryTile(categoryName, index));
             }
         }
         else if (Categories.IsModifier(activeCategory))
@@ -375,13 +367,52 @@ public partial class Form1 : Form
         else
         {
             var items = menu.Items.Where(i => i.Category == activeCategory).ToList();
-            categoryTitle.Text = $"{Categories.Name(activeCategory, showEnglish)}  ·  " + T($"{items.Count} 项", $"{items.Count} items");
+            var count = CountItems(activeCategory);
+            categoryTitle.Text = $"{CategoryLabel(activeCategory)}  ·  " + T($"{count} 项", $"{count} items");
+            var key = Categories.Key(activeCategory);
+            for (var index = 0; index < menu.Categories.Count; index++)
+            {
+                if (Categories.Parent(menu.Categories[index]) == key)
+                    menuGrid.Controls.Add(CreateCategoryTile(menu.Categories[index], index));
+            }
             foreach (var item in items)
                 menuGrid.Controls.Add(CreateItemTile(item));
         }
 
         LayoutTiles();
         menuGrid.ResumeLayout();
+    }
+
+    private string? ParentCategory(string category) =>
+        Categories.Parent(category) is { } parent
+            ? menu.Categories.FirstOrDefault(c => Categories.Key(c) == parent)
+            : null;
+
+    private string CategoryLabel(string category)
+    {
+        var name = Categories.Name(category, showEnglish);
+        return ParentCategory(category) is { } parent ? $"{Categories.Name(parent, showEnglish)} › {name}" : name;
+    }
+
+    private int CountItems(string category)
+    {
+        var key = Categories.Key(category);
+        return menu.Items.Count(i => i.Category == category || Categories.Parent(i.Category) == key);
+    }
+
+    private FitButton CreateCategoryTile(string categoryName, int index)
+    {
+        var count = CountItems(categoryName);
+        var tile = new FitButton(Categories.Name(categoryName, showEnglish))
+        {
+            Dock = DockStyle.None,
+            TextSize = 19,
+            Subtitle = T($"{count} 项", count == 1 ? "1 item" : $"{count} items"),
+            Stripe = CategoryStripes[index % CategoryStripes.Length]
+        };
+        // Deferred: changing category disposes the tile that raised this event.
+        tile.Click += (_, _) => BeginInvoke(() => ShowCategory(categoryName));
+        return tile;
     }
 
     private FitButton CreateItemTile(MenuItem item)
@@ -426,14 +457,16 @@ public partial class Form1 : Form
         var rows = tiles.Chunk(columns)
             .Select(row => (Tiles: row, Height: Math.Clamp(row.Max(tile => tile.HeightFor(width)), minimumHeight, maximumHeight)))
             .ToArray();
+        var overflows = rows.Sum(row => row.Height + gap * 2) > menuGrid.Height;
         // A category is ordered from without scrolling, so a long one gets smaller tiles.
-        if (categoryPage && rows.Sum(row => row.Height + gap * 2) > menuGrid.Height)
+        if (categoryPage && overflows)
         {
             FitTilesToPage(tiles);
             return;
         }
 
-        menuGrid.AutoScroll = true;
+        // Turned off for a short page, or the scrollbar of the previous page stays on it.
+        menuGrid.AutoScroll = overflows;
         menuGrid.SuspendLayout();
         foreach (var (row, height) in rows)
         {

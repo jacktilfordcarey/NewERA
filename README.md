@@ -11,7 +11,8 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 - Native Windows touchscreen interface
 - Chinese-first menu with optional English translation
 - Category-based menu navigation, with each item's code shown beside its price
-- A separate 外卖 (Takeaway) category holds the takeaway dishes at takeaway prices
+- A separate 外卖 (Takeaway) category holds the takeaway dishes at takeaway prices, split into sub-categories
+- A category named like `外卖 > 汤 (Soup)` shows as a sub-category inside 外卖
 - Restaurant mode with tables 1-25; a table shows as busy (red, with what it owes) from the moment an order is placed until it is marked paid
 - Takeaway mode with customer name and optional phone number
 - Discount (10/15/20% or any percentage) that applies to food only, not drinks

@@ -390,7 +390,7 @@ public partial class Form1
         string Title(MenuItem item) =>
             string.Join(" / ", new[] { item.NameZh, item.NameEn }.Where(n => !string.IsNullOrWhiteSpace(n)));
         string Details(MenuItem item) =>
-            $"{Categories.Name(item.Category, showEnglish)}   £{item.Price:0.00}";
+            $"{CategoryLabel(item.Category)}   £{item.Price:0.00}";
         int TextWidth() => list.ClientSize.Width - Theme.S(16);
 
         list.MeasureItem += (_, e) =>

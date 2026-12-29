@@ -138,15 +138,22 @@ internal static class Categories
         "烈酒", "茶/咖啡", "白葡萄酒", "White Wines", "调饮", "自制饮料"
     };
 
-    public static bool IsDrink(string category) => Drinks.Contains(category);
+    /// <summary>The Chinese part of a name such as "汤 (Soup)".</summary>
+    public static string Key(string category) => category.Split('(', 2)[0].Trim();
+
+    /// <summary>A sub-category is named "parent > child", such as "外卖 > 汤 (Soup)".</summary>
+    public static string? Parent(string category) =>
+        category.IndexOf('>') is var at && at >= 0 ? category[..at].Trim() : null;
+
+    public static bool IsDrink(string category) => Drinks.Contains(Key(category));
 
     /// <summary>Add-ons and "no / less" requests, which belong to the dish ordered before them.</summary>
-    public static bool IsModifier(string category) => category.Split('(', 2)[0].Trim() is "加" or "免";
+    public static bool IsModifier(string category) => Key(category) is "加" or "免";
 
     public static string Name(string category, bool english)
     {
         // Some imported names look like "炒面 (Fried Noodles", with no closing bracket.
-        var parts = category.Split('(', 2);
+        var parts = category[(category.IndexOf('>') + 1)..].Split('(', 2);
         var chinese = parts[0].Trim();
         if (chinese.Length == 0) return category;
         if (!english) return chinese;
