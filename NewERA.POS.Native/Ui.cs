@@ -176,6 +176,7 @@ internal sealed class FitButton : Button
         // A small menu tile keeps as much of its height as it can for the name.
         var compact = Dense && Height < Theme.S(70);
         var area = Rectangle.Inflate(ClientRectangle, -Theme.S(compact ? 3 : 6), -Theme.S(compact ? 1 : 4));
+        if (compact && Stripe != null) area.Height -= Theme.S(6);
         var subtitleHeight = 0;
         Font? subtitleFont = null;
         if (subtitle.Length > 0)

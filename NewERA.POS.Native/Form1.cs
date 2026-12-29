@@ -384,6 +384,8 @@ public partial class Form1 : Form
 
         LayoutTiles();
         menuGrid.ResumeLayout();
+        // Without a pass after resuming, the scrollbar stays off when a fitted page came before.
+        menuGrid.PerformLayout();
     }
 
     private string? ParentCategory(string category) =>
@@ -447,7 +449,7 @@ public partial class Form1 : Form
     {
         var tiles = menuGrid.Controls.OfType<FitButton>().ToArray();
         if (tiles.Length == 0) return;
-        var categoryPage = activeCategory != null && search.Text.Trim().Length == 0;
+        var searching = search.Text.Trim().Length > 0;
         var categories = tiles[0].Tag == null;
         var gap = Theme.S(4);
         var available = menuGrid.Width - SystemInformation.VerticalScrollBarWidth - 1;
@@ -461,8 +463,8 @@ public partial class Form1 : Form
             .Select(row => (Tiles: row, Height: Math.Clamp(row.Max(tile => tile.HeightFor(width)), minimumHeight, maximumHeight)))
             .ToArray();
         var overflows = rows.Sum(row => row.Height + gap * 2) > menuGrid.Height;
-        // A category is ordered from without scrolling, so a long one gets smaller tiles.
-        if (categoryPage && overflows)
+        // Ordering needs no scrolling: a long category list or category gets smaller tiles.
+        if (!searching && overflows)
         {
             FitTilesToPage(tiles);
             return;

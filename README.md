@@ -9,7 +9,7 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 ## Features
 
 - Native Windows touchscreen interface
-- Swipe (or drag with the mouse) to scroll the category list, search results and current order; a swipe never taps the button under it
+- Swipe (or drag with the mouse) to scroll search results and the current order; a swipe never taps the button under it
 - Chinese-first menu with optional English translation
 - Category-based menu navigation, with each item's code shown beside its price
 - A separate 外卖 (Takeaway) category holds the takeaway dishes at takeaway prices, split into sub-categories
@@ -25,7 +25,7 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 - End-of-day receipt (日结): the day's restaurant orders and takeaways, discounts, service charges and unpaid tables, printed on printer 1
 - Menu item, category, and price management, with search by name, code, or price
 - Add-ons and No / Less requests attach to the last food dish tapped, apply to every portion on that line, and share one menu page
-- Every category shows all its items on one page; long categories use smaller tiles instead of scrolling
+- The main page shows every category, and every category shows all its items, on one page; long lists use smaller tiles instead of scrolling
 - Local order and menu storage
 - Windows receipt-printer support
 - Offline operation
