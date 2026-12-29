@@ -1,0 +1,115 @@
+TAKEAWAY CATEGORY: (WITH TAKEAWAY PRICES) 
+
+SOUP
+A1 Chicken & Sweetcorn Soup £5.00
+A2 Crab Meat & Sweetcorn Soup £5.00
+A3 Hot & Sour Soup £5.00
+A4 Vegetarian Hot & Sour Soup £5.00
+A5 Wonton Soup £5.00
+A6 Chicken Noodle Soup £6.00
+A7 Tofu & Mixed Vegetable Soup £5.00
+
+APPETISER
+A8 Crispy Vegetable Spring Rolls £4.50
+A9 Sesame Prawn Toast £6.80
+A10 Spare Ribs with
+    A. Barbecue Sauce £9.50
+    B. Dry
+A11 Chilli Pepper Salt
+    C. Chicken £8.50
+    D. Satay Chicken Skewers £9.50
+A12 Prawn with Chilli Pepper Salt £10.50
+A13 Tofu with Chilli Pepper Salt £7.90
+A14 Beijing Style Grilled Dumplings (6) £7.50
+A15 
+    A. Pork
+    B. Vegetable
+A16 Crispy Aromatic Duck
+    (Service With Pancakes)
+    A. Quarter £12.90
+    B. Half £22.90
+A17 Prawn Crackers £3.80
+
+MAIN COURSE
+A18 Chicken £8.50
+A19 Beef £8.50
+A20 Roast Pork £8.50
+A21 Roast Duck £8.90
+A22 King Prawn £9.50
+A23 Mixed Vegetable £7.90
+A24 Tofu £8.20
+
+Select From The Above To Be Cooked
+In Any Of The Following Styles:
+A. Ginger & Spring Onions
+B. In Black Bean Sauce
+C. Bamboo Shoots & Chinese Mushrooms
+D. Spicy Szechuan Style
+E. Oyster Sauce
+F. Spicy Kung Po (With Peanuts)
+G. Cashew Nuts
+H. Curry Sauce
+I. Mixed Vegetables
+
+A25 Roast Duck Cantonese Style £8.90
+A26 Roast Pork Cantonese Style £8.50
+A27 Crispy Shredded Beef
+    in Chilli Sauce £8.50
+A28 Sweet & Sour Chicken £8.50
+A29 Sweet & Sour Pork £8.50
+A30 Sweet & Sour Prawn £9.50
+A31 Sweet & Sour Tofu £8.20
+A32 Sweet & Sour Vegetables £7.90
+
+RICE
+A34 Steamed Rice (Small £3.20) £3.90
+A35 Egg Fried Rice (Small £3.90) £5.90
+A36 Chicken Fried Rice £7.00
+A37 Roast Pork Fried Rice £7.00
+A38 Roast Duck Fried Rice £7.50
+A39 King Prawn Fried Rice £8.00
+A40 Vegetable Fried Rice £6.90
+A41 Singapore Fried Rice £7.50
+A42 Vegetable Singapore Fried Rice £6.90
+A43 Special Fried Rice £7.50
+
+
+NON TAKEAWAY:
+A20 Roast Pork £11.90
+A21 Roast Duck £12.90
+A22 King Prawn £12.90
+A23 Mixed Vegetable £10.90
+A24 Tofu £10.90
+
+Select From The Above To Be Cooked
+In Any Of The Following Styles:
+A. Ginger & Spring Onions
+B. In Black Bean Sauce
+C. Bamboo Shoots & Chinese Mushrooms
+D. Spicy Szechuan Style
+E. Oyster Sauce
+F. Spicy Kung Po (With Peanuts)
+G. Cashew Nuts
+H. Curry Sauce
+I. Mixed Vegetables
+
+A25 Roast Duck Cantonese Style £12.90
+A26 Roast Pork Cantonese Style £11.90
+A27 Crispy Shredded Beef
+    in Chilli Sauce £11.90
+A28 Sweet & Sour Chicken £11.90
+A29 Sweet & Sour Pork £11.90
+A30 Sweet & Sour Prawn £11.90
+A31 Sweet & Sour Tofu £10.90
+A32 Sweet & Sour Vegetables £10.90
+
+RICE
+A34 Steamed Rice £3.50
+A35 Egg Fried Rice (Small £5.80) £6.90
+A36 Chicken Fried Rice (Small £7.20) £8.50
+A37 Roast Pork Fried Rice (Small £7.20) £8.50
+A38 Roast Duck Fried Rice (Small £7.90) £8.90
+A39 King Prawn Fried Rice (Small £7.50) £8.90
+A40 Vegetable Fried Rice (Small £7.00) £8.20
+A41 Singapore Fried Rice (Small £7.50) £8.90
+A43 Special Fried Rice (Small £7.90) £8.90

@@ -27,6 +27,8 @@ public partial class Form1 : Form
     private readonly List<SavedOrder> openOrders = [];
     private MenuData menu = new();
     private readonly List<CartLine> cart = [];
+    // The food line that add-ons and "no / less" requests attach to.
+    private CartLine? lastDish;
     private string? activeCategory;
     private bool showEnglish;
     private bool drinkMode;
@@ -362,6 +364,14 @@ public partial class Form1 : Form
                 menuGrid.Controls.Add(tile);
             }
         }
+        else if (Categories.IsModifier(activeCategory))
+        {
+            // Add-ons and "no / less" share one page, in the order of their categories.
+            var items = menu.Items.Where(i => Categories.IsModifier(i.Category)).OrderBy(i => menu.Categories.IndexOf(i.Category)).ToList();
+            categoryTitle.Text = T($"加 / 免  ·  {items.Count} 项", $"Add-ons / No / Less  ·  {items.Count} items");
+            foreach (var item in items)
+                menuGrid.Controls.Add(CreateItemTile(item));
+        }
         else
         {
             var items = menu.Items.Where(i => i.Category == activeCategory).ToList();
@@ -377,13 +387,16 @@ public partial class Form1 : Form
     private FitButton CreateItemTile(MenuItem item)
     {
         var priced = item.Price > 0;
-        var tile = new FitButton(ItemName(item))
+        var modifier = Categories.IsModifier(item.Category);
+        var price = priced ? $"£{item.Price:0.00}" : modifier ? "" : T("未定价", "No price");
+        // Many English names of these lack the "add" or "no", so the Chinese name stays with them.
+        var tile = new FitButton(modifier && showEnglish ? item.FullName : ItemName(item))
         {
             Dock = DockStyle.None,
             Tag = item,
             TextSize = 17,
             SubtitleSize = 15,
-            Subtitle = priced ? $"£{item.Price:0.00}" : T("未定价", "No price"),
+            Subtitle = string.Join("  ·  ", new[] { item.Code.Trim(), price }.Where(part => part.Length > 0)),
             SubtitleColor = priced ? Theme.Primary : Theme.Warning
         };
         tile.Click += (_, _) => AddToCart(item);
@@ -400,6 +413,7 @@ public partial class Form1 : Form
     {
         var tiles = menuGrid.Controls.OfType<FitButton>().ToArray();
         if (tiles.Length == 0) return;
+        var categoryPage = activeCategory != null && search.Text.Trim().Length == 0;
         var categories = tiles[0].Tag == null;
         var gap = Theme.S(4);
         var available = menuGrid.Width - SystemInformation.VerticalScrollBarWidth - 1;
@@ -409,10 +423,20 @@ public partial class Form1 : Form
         // Beyond this an exceptionally long name shrinks instead of stretching its whole row.
         var maximumHeight = Theme.S(180);
 
-        menuGrid.SuspendLayout();
-        foreach (var row in tiles.Chunk(columns))
+        var rows = tiles.Chunk(columns)
+            .Select(row => (Tiles: row, Height: Math.Clamp(row.Max(tile => tile.HeightFor(width)), minimumHeight, maximumHeight)))
+            .ToArray();
+        // A category is ordered from without scrolling, so a long one gets smaller tiles.
+        if (categoryPage && rows.Sum(row => row.Height + gap * 2) > menuGrid.Height)
         {
-            var height = Math.Clamp(row.Max(tile => tile.HeightFor(width)), minimumHeight, maximumHeight);
+            FitTilesToPage(tiles);
+            return;
+        }
+
+        menuGrid.AutoScroll = true;
+        menuGrid.SuspendLayout();
+        foreach (var (row, height) in rows)
+        {
             foreach (var tile in row)
             {
                 tile.Margin = new Padding(gap);
@@ -421,6 +445,29 @@ public partial class Form1 : Form
         }
         menuGrid.ResumeLayout(true);
         // A second pass clears a scrollbar left over from the previous tile sizes.
+        menuGrid.PerformLayout();
+    }
+
+    /// <summary>Sizes the tiles so that all of them are on screen without scrolling.</summary>
+    private void FitTilesToPage(FitButton[] tiles)
+    {
+        var gap = Theme.S(1);
+        // The grid shape that gives the roomiest tiles, favouring wide ones because dish names are long.
+        var (across, down) = Enumerable.Range(1, tiles.Length)
+            .Select(count => (Across: count, Down: (tiles.Length + count - 1) / count))
+            .MaxBy(shape => Math.Min(menuGrid.Width / shape.Across, menuGrid.Height / shape.Down * 5 / 2));
+        var size = new Size(Math.Max(1, menuGrid.Width / across - gap * 2), Math.Max(1, menuGrid.Height / down - gap * 2));
+
+        // A scrollbar left from the previous page would narrow this one and push the last tile off it.
+        menuGrid.AutoScroll = false;
+        menuGrid.SuspendLayout();
+        foreach (var tile in tiles)
+        {
+            tile.Margin = new Padding(gap);
+            tile.Size = size;
+            tile.Dense = true;
+        }
+        menuGrid.ResumeLayout(true);
         menuGrid.PerformLayout();
     }
 
@@ -440,21 +487,30 @@ public partial class Form1 : Form
         ApplyLanguage();
     }
 
+    private static bool IsDish(CartLine line) =>
+        !Categories.IsDrink(line.Item.Category) && !Categories.IsModifier(line.Item.Category);
+
     private void AddToCart(MenuItem item)
     {
-        // A line with a hand-typed price is left alone, so tapping the dish again adds one at the menu price.
-        var line = cart.FirstOrDefault(x => x.PriceOverride == null && x.Item.Code == item.Code && x.Item.NameEn == item.NameEn);
-        if (line == null) cart.Add(line = new CartLine { Item = item, Quantity = 1 });
+        // With no dish to attach to, an add-on is ordered on its own line.
+        var dish = !Categories.IsModifier(item.Category) ? null
+            : lastDish != null && cart.Contains(lastDish) ? lastDish
+            : cart.LastOrDefault(IsDish);
+        var lines = dish?.Extras ?? cart;
+
+        // A line with a hand-typed price or with add-ons is left alone, so tapping the dish again adds a plain one.
+        var line = lines.FirstOrDefault(x => x.PriceOverride == null && x.Extras.Count == 0 && x.Item == item);
+        if (line == null) lines.Add(line = new CartLine { Item = item, Quantity = 1 });
         else line.Quantity++;
+        if (IsDish(line)) lastDish = line;
         RenderCart();
-        var row = cartGrid.Controls[cart.IndexOf(line)];
-        cartGrid.ScrollControlIntoView(row);
+        cartGrid.ScrollControlIntoView(cartGrid.Controls.Cast<Control>().First(row => row.Tag == line));
     }
 
-    private void ChangeQuantity(CartLine line, int change)
+    private void ChangeQuantity(List<CartLine> lines, CartLine line, int change)
     {
         line.Quantity += change;
-        if (line.Quantity <= 0) cart.Remove(line);
+        if (line.Quantity <= 0) lines.Remove(line);
         // Deferred: rebuilding the cart disposes the button that raised this event.
         BeginInvoke(RenderCart);
     }
@@ -480,14 +536,19 @@ public partial class Form1 : Form
             });
         }
         foreach (var line in cart)
+        {
             cartGrid.Controls.Add(CreateCartRow(line, width));
+            foreach (var extra in line.Extras)
+                cartGrid.Controls.Add(CreateCartRow(extra, width, line));
+        }
 
         cartGrid.ResumeLayout();
         cartGrid.AutoScrollPosition = new Point(0, -scroll.Y);
         UpdateTotal();
     }
 
-    private Panel CreateCartRow(CartLine line, int width)
+    /// <summary>One line of the order; <paramref name="dish"/> is given for an add-on shown under it.</summary>
+    private Panel CreateCartRow(CartLine line, int width, CartLine? dish = null)
     {
         var button = Theme.S(38);
         var quantityWidth = Theme.S(34);
@@ -495,30 +556,39 @@ public partial class Form1 : Form
         var controlsWidth = button * 3 + quantityWidth + priceWidth + Theme.S(12);
         var nameWidth = width - controlsWidth - Theme.S(4);
 
-        var name = ItemName(line.Item);
-        var font = Theme.Font(15, true);
-        var nameHeight = Theme.TextHeight(name, font, nameWidth);
+        var indent = dish == null ? 0 : Theme.S(18);
+        var textWidth = nameWidth - indent;
+        var portions = dish?.Quantity ?? 1;
+        var modifier = Categories.IsModifier(line.Item.Category);
+        var name = dish != null ? "↳ " + line.Item.FullName : modifier ? line.Item.FullName : ItemName(line.Item);
+        var font = Theme.Font(dish == null ? 15 : 14, true);
+        var nameHeight = Theme.TextHeight(name, font, textWidth);
         var unitHeight = Theme.S(20);
-        var height = Math.Max(Theme.S(56), nameHeight + unitHeight + Theme.S(14));
+        var height = Math.Max(Theme.S(dish == null ? 56 : 46), nameHeight + unitHeight + Theme.S(dish == null ? 14 : 6));
 
         // The line under the name shows the price and invites a tap; it turns amber when the price
         // was typed in for this order or has not been set yet.
         var edited = line.PriceOverride != null;
-        var unpriced = line.UnitPrice == 0;
-        var unitText = edited
+        // Most add-ons and "no / less" requests are free, which is not a missing price.
+        var free = modifier && line.UnitPrice == 0 && !edited;
+        var unpriced = !modifier && line.UnitPrice == 0;
+        var each = portions > 1 ? $" × {portions}" : "";
+        var unitText = free
+            ? T("免费 · 点击改价", "No charge · tap to edit")
+            : edited
             ? T($"£{line.UnitPrice:0.00} · 菜单价 £{line.Item.Price:0.00}", $"£{line.UnitPrice:0.00} · menu £{line.Item.Price:0.00}")
             : unpriced
                 ? T("未定价 · 点击输入价格", "No price · tap to set")
-                : T($"£{line.UnitPrice:0.00} · 点击改价", $"£{line.UnitPrice:0.00} · tap to edit");
+                : T($"£{line.UnitPrice:0.00}{each} · 点击改价", $"£{line.UnitPrice:0.00}{each} · tap to edit");
         var unitColor = edited || unpriced ? Theme.Warning : Theme.Muted;
-        var unitFont = Theme.FitFont(unitText, new Size(nameWidth, unitHeight), 13, false);
+        var unitFont = Theme.FitFont(unitText, new Size(textWidth, unitHeight), 13, false);
 
-        var row = new Panel { Size = new Size(width, height), Margin = Padding.Empty, Cursor = Cursors.Hand };
+        var row = new Panel { Size = new Size(width, height), Margin = Padding.Empty, Cursor = Cursors.Hand, Tag = line };
         row.Paint += (_, e) =>
         {
             var top = (height - nameHeight - unitHeight) / 2;
-            Theme.DrawText(e.Graphics, name, font, Theme.Ink, new Rectangle(0, top, nameWidth, nameHeight), StringAlignment.Near);
-            Theme.DrawText(e.Graphics, unitText, unitFont, unitColor, new Rectangle(0, top + nameHeight, nameWidth, unitHeight), StringAlignment.Near);
+            Theme.DrawText(e.Graphics, name, font, Theme.Ink, new Rectangle(indent, top, textWidth, nameHeight), StringAlignment.Near);
+            Theme.DrawText(e.Graphics, unitText, unitFont, unitColor, new Rectangle(indent, top + nameHeight, textWidth, unitHeight), StringAlignment.Near);
             using var pen = new Pen(Theme.Border);
             e.Graphics.DrawLine(pen, 0, height - 1, width, height - 1);
         };
@@ -537,12 +607,13 @@ public partial class Form1 : Form
             return control;
         }
 
-        Place(new FitButton("−") { TextSize = 20 }, button).Click += (_, _) => ChangeQuantity(line, -1);
+        var lines = dish?.Extras ?? cart;
+        Place(new FitButton("−") { TextSize = 20 }, button).Click += (_, _) => ChangeQuantity(lines, line, -1);
         Place(new FitLabel { Text = line.Quantity.ToString(), Bold = true, TextSize = 17, Align = StringAlignment.Center }, quantityWidth);
-        Place(new FitButton("+") { TextSize = 20 }, button).Click += (_, _) => ChangeQuantity(line, 1);
-        var lineTotal = Place(new FitLabel { Text = $"£{line.UnitPrice * line.Quantity:0.00}", Bold = true, Align = StringAlignment.Far, ForeColor = edited ? Theme.Warning : Theme.Ink, Cursor = Cursors.Hand }, priceWidth, Theme.S(12));
+        Place(new FitButton("+") { TextSize = 20 }, button).Click += (_, _) => ChangeQuantity(lines, line, 1);
+        var lineTotal = Place(new FitLabel { Text = free ? "" : $"£{line.UnitPrice * line.Quantity * portions:0.00}", Bold = true, Align = StringAlignment.Far, ForeColor = edited ? Theme.Warning : Theme.Ink, Cursor = Cursors.Hand }, priceWidth, Theme.S(12));
         lineTotal.Click += (_, _) => EditPrice();
-        Place(new FitButton("×", ButtonKind.Danger) { TextSize = 20 }, button).Click += (_, _) => ChangeQuantity(line, -line.Quantity);
+        Place(new FitButton("×", ButtonKind.Danger) { TextSize = 20 }, button).Click += (_, _) => ChangeQuantity(lines, line, -line.Quantity);
         return row;
     }
 
@@ -818,7 +889,7 @@ public partial class Form1 : Form
             // A table stays busy until its bill is marked as paid.
             Unpaid = !takeaway,
             Note = note.Text,
-            Lines = cart.Select(x => new CartLine { Item = x.Item, Quantity = x.Quantity, PriceOverride = x.PriceOverride }).ToList()
+            Lines = cart.Select(x => new CartLine { Item = x.Item, Quantity = x.Quantity, PriceOverride = x.PriceOverride, Extras = x.Extras.ToList() }).ToList()
         };
         try
         {

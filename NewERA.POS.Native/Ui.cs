@@ -108,6 +108,7 @@ internal sealed class FitButton : Button
     public float SubtitleSize { get; set; } = 13;
     public Color? SubtitleColor { get; set; }
     public Color? Stripe { get; set; }
+    public bool Dense { get; set; }
 
     public ButtonKind Kind
     {
@@ -171,12 +172,14 @@ internal sealed class FitButton : Button
             g.FillRectangle(brush, Theme.S(12), Height - Theme.S(6), Width - Theme.S(24), Theme.S(4));
         }
 
-        var area = Rectangle.Inflate(ClientRectangle, -Theme.S(6), -Theme.S(4));
+        // A small menu tile keeps as much of its height as it can for the name.
+        var compact = Dense && Height < Theme.S(70);
+        var area = Rectangle.Inflate(ClientRectangle, -Theme.S(compact ? 3 : 6), -Theme.S(compact ? 1 : 4));
         var subtitleHeight = 0;
         Font? subtitleFont = null;
         if (subtitle.Length > 0)
         {
-            subtitleFont = Theme.FitFont(subtitle, new Size(area.Width, area.Height / 2), SubtitleSize, false);
+            subtitleFont = Theme.FitFont(subtitle, new Size(area.Width, area.Height / (compact ? 3 : 2)), SubtitleSize, false);
             subtitleHeight = Theme.TextHeight(subtitle, subtitleFont, area.Width);
         }
         var font = Theme.FitFont(Text, new Size(area.Width, area.Height - subtitleHeight), TextSize, true);

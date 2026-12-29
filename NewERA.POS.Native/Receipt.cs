@@ -44,10 +44,7 @@ internal sealed class Receipt
         receipt.Rule();
 
         foreach (var line in order.Lines)
-        {
-            receipt.Add(string.Join(" / ", new[] { line.Item.NameZh, line.Item.NameEn }.Where(n => !string.IsNullOrWhiteSpace(n))), Item);
-            receipt.Add($"{line.Quantity} x £{line.UnitPrice:0.00}", Item, $"£{line.UnitPrice * line.Quantity:0.00}");
-        }
+            receipt.AddPricedLine(line);
 
         receipt.Rule();
         receipt.Add("Subtotal / 小计", right: $"£{order.Subtotal:0.00}");
@@ -63,6 +60,18 @@ internal sealed class Receipt
         }
         receipt.Add("Thank you / 谢谢", align: StringAlignment.Center);
         return receipt;
+    }
+
+    private void AddPricedLine(CartLine line)
+    {
+        Add(line.Item.FullName, Item);
+        Add($"{line.Quantity} x £{line.UnitPrice:0.00}", Item, $"£{line.UnitPrice * line.Quantity:0.00}");
+        foreach (var extra in line.Extras)
+        {
+            var count = extra.Quantity * line.Quantity;
+            Add($"    → {extra.Item.FullName}" + (count > 1 ? $" (x{count})" : ""),
+                right: extra.UnitPrice > 0 ? $"£{extra.UnitPrice * count:0.00}" : "");
+        }
     }
 
     public static Receipt? ForFoodOrder(SavedOrder order)
@@ -87,8 +96,9 @@ internal sealed class Receipt
 
         foreach (var line in foodLines)
         {
-            var name = string.Join(" / ", new[] { line.Item.NameZh, line.Item.NameEn }.Where(n => !string.IsNullOrWhiteSpace(n)));
-            receipt.Add($"{line.Quantity} x {name}", Item);
+            receipt.Add($"{line.Quantity} x {line.Item.FullName}", Item);
+            foreach (var extra in line.Extras)
+                receipt.Add($"    → {extra.Item.FullName}" + (extra.Quantity > 1 ? $" (x{extra.Quantity})" : ""), Item);
         }
         if (!string.IsNullOrWhiteSpace(order.Note))
         {
@@ -111,10 +121,7 @@ internal sealed class Receipt
         {
             receipt.Add($"Order / 订单 #{order.Id}", Item);
             foreach (var line in order.Lines)
-            {
-                receipt.Add(string.Join(" / ", new[] { line.Item.NameZh, line.Item.NameEn }.Where(n => !string.IsNullOrWhiteSpace(n))), Item);
-                receipt.Add($"{line.Quantity} x £{line.UnitPrice:0.00}", Item, $"£{line.UnitPrice * line.Quantity:0.00}");
-            }
+                receipt.AddPricedLine(line);
             if (!string.IsNullOrWhiteSpace(order.Note))
             {
                 foreach (var noteLine in $"Note / 备注: {order.Note}".Split('\n'))

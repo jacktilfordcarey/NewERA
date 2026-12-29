@@ -9,6 +9,10 @@ public sealed class MenuItem
     public string NameZh { get; set; } = "";
     public string Category { get; set; } = "";
     public decimal Price { get; set; }
+
+    /// <summary>Both names, or one if the other is missing or the same.</summary>
+    [JsonIgnore]
+    public string FullName => string.Join(" / ", new[] { NameZh, NameEn }.Where(n => !string.IsNullOrWhiteSpace(n)).Distinct());
 }
 
 public sealed class MenuData
@@ -31,6 +35,9 @@ public sealed class CartLine
     /// <summary>The price charged for one: the override if there is one, otherwise the menu price.</summary>
     [JsonIgnore]
     public decimal UnitPrice => PriceOverride ?? Item.Price;
+
+    /// <summary>Add-ons and "no / less" requests for this dish. Their quantities are per portion.</summary>
+    public List<CartLine> Extras { get; set; } = [];
 }
 
 public sealed class SavedOrder
@@ -72,7 +79,7 @@ internal readonly record struct Bill(decimal Subtotal, decimal Food, decimal Dis
         decimal subtotal = 0, food = 0;
         foreach (var line in lines)
         {
-            var amount = line.UnitPrice * line.Quantity;
+            var amount = (line.UnitPrice + line.Extras.Sum(extra => extra.UnitPrice * extra.Quantity)) * line.Quantity;
             subtotal += amount;
             if (!Categories.IsDrink(line.Item.Category)) food += amount;
         }
@@ -128,10 +135,13 @@ internal static class Categories
     private static readonly HashSet<string> Drinks = new(StringComparer.Ordinal)
     {
         "瓶装啤酒", "香槟/气泡酒", "红葡萄酒", "桃红葡萄酒", "软饮料",
-        "烈酒", "茶/咖啡", "白葡萄酒", "White Wines", "调饮"
+        "烈酒", "茶/咖啡", "白葡萄酒", "White Wines", "调饮", "自制饮料"
     };
 
     public static bool IsDrink(string category) => Drinks.Contains(category);
+
+    /// <summary>Add-ons and "no / less" requests, which belong to the dish ordered before them.</summary>
+    public static bool IsModifier(string category) => category.Split('(', 2)[0].Trim() is "加" or "免";
 
     public static string Name(string category, bool english)
     {
