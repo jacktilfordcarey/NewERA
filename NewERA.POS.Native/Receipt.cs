@@ -29,15 +29,14 @@ internal sealed class Receipt
     {
         var receipt = new Receipt();
         receipt.Add(order.CreatedAt.ToString("yyyy-MM-dd HH:mm"));
-        receipt.Add(order.OrderType == "Takeaway" ? "外卖 / Takeaway" : "堂食 / Restaurant");
         if (order.OrderType == "Takeaway")
         {
-            if (!string.IsNullOrWhiteSpace(order.CustomerName)) receipt.Add($"Name / 姓名: {order.CustomerName}");
-            if (!string.IsNullOrWhiteSpace(order.PhoneNumber)) receipt.Add($"Phone / 电话: {order.PhoneNumber}");
+            if (!string.IsNullOrWhiteSpace(order.CustomerName)) receipt.Add($"Name: {order.CustomerName}");
+            if (!string.IsNullOrWhiteSpace(order.PhoneNumber)) receipt.Add($"Phone: {order.PhoneNumber}");
         }
         else if (order.TableNumber.HasValue)
         {
-            receipt.Add($"Table / 桌号: {order.TableNumber}", Title);
+            receipt.Add($"Table: {order.TableNumber}", Item);
         }
         receipt.Rule();
 
@@ -46,24 +45,31 @@ internal sealed class Receipt
 
         if (!string.IsNullOrWhiteSpace(order.Note))
         {
-            foreach (var noteLine in $"Note / 备注: {order.Note}".Split('\n'))
+            foreach (var noteLine in $"Note: {order.Note}".Split('\n'))
                 receipt.Add(noteLine.TrimEnd('\r'));
         }
+        if (order.ServiceCharge > 0)
+            receipt.Add("VAT", right: $"£{order.ServiceCharge:0.00}");
         receipt.Rule();
-        receipt.Add("TOTAL / 合计", Title, $"£{order.Total:0.00}");
+        receipt.Add("TOTAL", Item, $"£{order.Total:0.00}");
         return receipt;
     }
 
     private void AddUnpricedLine(CartLine line)
     {
-        Add($"{line.Quantity} x {line.Item.FullName}", Item);
+        Add($"{line.Quantity} x {EnglishItemName(line.Item)}", Item);
         foreach (var extra in line.Extras)
         {
             var count = extra.Quantity * line.Quantity;
-            Add($"    → {extra.Item.FullName}" + (count > 1 ? $" (x{count})" : ""),
+            Add($"    → {EnglishItemName(extra.Item)}" + (count > 1 ? $" (x{count})" : ""),
                 Item);
         }
     }
+
+    private static string EnglishItemName(MenuItem item) =>
+        !string.IsNullOrWhiteSpace(item.NameEn) ? item.NameEn.Trim()
+        : !string.IsNullOrWhiteSpace(item.Code) ? $"Item {item.Code.Trim()}"
+        : "Item";
 
     public static Receipt? ForFoodOrder(SavedOrder order)
     {
@@ -74,12 +80,12 @@ internal sealed class Receipt
         receipt.Add(order.CreatedAt.ToString("yyyy-MM-dd HH:mm"));
         if (order.OrderType == "Takeaway")
         {
-            if (!string.IsNullOrWhiteSpace(order.CustomerName)) receipt.Add($"Name / 姓名: {order.CustomerName}");
-            if (!string.IsNullOrWhiteSpace(order.PhoneNumber)) receipt.Add($"Phone / 电话: {order.PhoneNumber}");
+            if (!string.IsNullOrWhiteSpace(order.CustomerName)) receipt.Add($"Name: {order.CustomerName}");
+            if (!string.IsNullOrWhiteSpace(order.PhoneNumber)) receipt.Add($"Phone: {order.PhoneNumber}");
         }
         else if (order.TableNumber.HasValue)
         {
-            receipt.Add($"Table / 桌号: {order.TableNumber}", Title);
+            receipt.Add($"Table: {order.TableNumber}", Item);
         }
         receipt.Rule();
 
@@ -87,7 +93,7 @@ internal sealed class Receipt
             receipt.AddUnpricedLine(line);
         if (!string.IsNullOrWhiteSpace(order.Note))
         {
-            foreach (var noteLine in $"Note / 备注: {order.Note}".Split('\n'))
+            foreach (var noteLine in $"Note: {order.Note}".Split('\n'))
                 receipt.Add(noteLine.TrimEnd('\r'));
         }
         return receipt;
@@ -96,7 +102,7 @@ internal sealed class Receipt
     public static Receipt ForOpenTable(int table, IReadOnlyList<SavedOrder> orders)
     {
         var receipt = new Receipt();
-        receipt.Add($"Table / 桌号: {table}", Title);
+        receipt.Add($"Table: {table}", Item);
         receipt.Add(DateTime.Now.ToString("yyyy-MM-dd HH:mm"));
         receipt.Rule();
 
@@ -106,14 +112,17 @@ internal sealed class Receipt
                 receipt.AddUnpricedLine(line);
             if (!string.IsNullOrWhiteSpace(order.Note))
             {
-                foreach (var noteLine in $"Note / 备注: {order.Note}".Split('\n'))
+                foreach (var noteLine in $"Note: {order.Note}".Split('\n'))
                     receipt.Add(noteLine.TrimEnd('\r'));
             }
         }
 
+        var vat = orders.Sum(order => order.ServiceCharge);
+        if (vat > 0)
+            receipt.Add("VAT", right: $"£{vat:0.00}");
         var total = orders.Sum(order => order.Total);
         receipt.Rule();
-        receipt.Add("TOTAL / 合计", Title, $"£{total:0.00}");
+        receipt.Add("TOTAL", Item, $"£{total:0.00}");
         return receipt;
     }
 

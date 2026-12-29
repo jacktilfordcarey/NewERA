@@ -21,7 +21,7 @@ Download `dist-native/NewERA-POS.exe`. The executable is self-contained and does
 - Per-order price editing: tap an item's price in the current order to type a different price for that order only; the menu price is never changed
 - Menu item prices use the same touchscreen number pad as order price edits
 - Optional compact receipt printing on printer 1 for large orders at 70% font scale
-- Printer 1 order receipts show item names and quantities without prices or headings, with only the final total; printer 2 prints two copies of a food-only slip without prices or totals, and skips drink-only orders
+- Printer 1 customer receipts show English item names and quantities, no heading or item prices, and a VAT amount (when charged) above the smaller final total; printer 2 prints two copies of an English-only food slip without prices or totals, and skips drink-only orders
 - End-of-day receipt (日结): the day's restaurant orders and takeaways, discounts, service charges and unpaid tables, printed on printer 1
 - Menu item, category, and price management, with search by name, code, or price
 - Add-ons and No / Less requests attach to the last food dish tapped, apply to every portion on that line, and share one menu page
