@@ -224,7 +224,7 @@ public partial class Form1 : Form
         englishButton.Click += (_, _) => SetLanguage(true);
         addButton.Click += (_, _) => ShowItemDialog(null);
         manageButton.Click += (_, _) => ShowManageMenuDialog();
-        endOfDayButton.Click += (_, _) => PrintEndOfDay();
+        endOfDayButton.Click += (_, _) => ShowEndOfDay();
         printerButton.Click += (_, _) => ChoosePrinter();
         secondPrinterButton.Click += (_, _) => ChooseSecondPrinter();
         foodButton.Click += (_, _) => SetDrinkMode(false);
@@ -978,34 +978,5 @@ public partial class Form1 : Form
         else
             MessageBox.Show(this, "订单已保存，但打印失败。\nOrder saved, but printing failed:\n" + string.Join("\n", failures), "打印失败 / Print failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         ClearOrder();
-    }
-
-    /// <summary>Totals the day's orders and takeaways and prints them on printer 1.</summary>
-    private void PrintEndOfDay()
-    {
-        var today = DateTime.Now.Date;
-        var loaded = orders.Load(today);
-        var report = EndOfDay.For(today, loaded.Orders.Where(o => o.CreatedAt.Date == today).ToList(), openOrders, loaded.Unreadable.Count);
-
-        var summary = T(
-            $"堂食：{report.DineInCount} 单　£{report.DineInTotal:0.00}\n外卖：{report.TakeawayCount} 单　£{report.TakeawayTotal:0.00}\n\n合计：{report.Count} 单　£{report.Total:0.00}",
-            $"Restaurant: {Receipt.Orders(report.DineInCount)}  £{report.DineInTotal:0.00}\nTakeaway: {Receipt.Orders(report.TakeawayCount)}  £{report.TakeawayTotal:0.00}\n\nTotal: {Receipt.Orders(report.Count)}  £{report.Total:0.00}");
-        if (report.UnpaidCount > 0)
-            summary += "\n\n" + T($"未结账桌台 {report.UnpaidTables}：£{report.UnpaidTotal:0.00}", $"Not yet paid, tables {report.UnpaidTables}: £{report.UnpaidTotal:0.00}");
-        if (report.Unreadable > 0)
-            summary += "\n\n" + T($"警告：{report.Unreadable} 个订单文件无法读取，未计入。", $"Warning: {report.Unreadable} order file(s) could not be read and are not included.");
-
-        if (MessageBox.Show(this, summary + "\n\n" + T("打印日结小票？", "Print the end-of-day receipt?"), T($"日结 {today:yyyy-MM-dd}", $"End of day {today:yyyy-MM-dd}"), MessageBoxButtons.OKCancel, MessageBoxIcon.Question) != DialogResult.OK)
-            return;
-        if (!EnsurePrinter()) return;
-        try
-        {
-            Receipt.ForEndOfDay(report).Print(receiptPrinter, $"NewERA POS End of day {today:yyyy-MM-dd}");
-            status.Text = T("已发送日结小票", "End-of-day receipt sent");
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show(this, $"无法打印到 {receiptPrinter}\n{ex.Message}", "打印失败 / Print Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
     }
 }

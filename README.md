@@ -67,7 +67,7 @@ Discount and service-charge amounts are rounded to the nearest £0.10; exact 5p 
 
 ## End of day
 
-The **End of day** button counts the orders placed today, shows a summary to confirm, and then prints it on printer 1. Orders placed after midnight count towards the next day.
+The **End of day** button opens a page with today's totals and every order placed today, newest first, with bills still unpaid from earlier days listed below them. Tap an order to see its dishes, note, discount, service charge and total; cancelled orders are marked and not counted. **Print end-of-day receipt** prints the summary on printer 1, and **Close** leaves without printing. Orders placed after midnight count towards the next day.
 
 ## Menu data
 
