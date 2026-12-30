@@ -7,6 +7,7 @@
     <AssemblyName>NewERA-POS-Server</AssemblyName>
     <!-- Runs on its own as a Windows service, not under IIS. -->
     <IsTransformWebConfigDisabled>true</IsTransformWebConfigDisabled>
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
   </PropertyGroup>
 
   <ItemGroup>
