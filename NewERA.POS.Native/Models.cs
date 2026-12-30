@@ -69,8 +69,8 @@ public sealed class SavedOrder
 }
 
 /// <summary>
-/// The amounts for an order. The discount applies to food only; the service charge is then added
-/// to everything that is left to pay (food and drinks, after the discount).
+/// The amounts for an order. The discount applies to food only. The service charge applies to the whole
+/// order, food and drinks, before the discount, so the same percentage of each matches on a food-only order.
 /// </summary>
 internal readonly record struct Bill(decimal Subtotal, decimal Food, decimal Discount, decimal ServiceCharge)
 {
@@ -86,8 +86,7 @@ internal readonly record struct Bill(decimal Subtotal, decimal Food, decimal Dis
             subtotal += amount;
             if (!Categories.IsDrink(line.Item.Category)) food += amount;
         }
-        var discount = Percent(food, discountPercent);
-        return new Bill(subtotal, food, discount, Percent(subtotal - discount, servicePercent));
+        return new Bill(subtotal, food, Percent(food, discountPercent), Percent(subtotal, servicePercent));
     }
 
     private static decimal Percent(decimal amount, decimal percent) =>

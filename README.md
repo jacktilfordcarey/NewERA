@@ -19,7 +19,7 @@ Instructions for employees, in English and Chinese: [Staff Guide](<dist-native/N
 - Restaurant mode with tables 1-25; a table shows as busy (red, with what it owes) from the moment an order is placed until it is marked paid
 - Takeaway mode with customer name and optional phone number
 - Discount (10/15/20% or any percentage) that applies to food only, not drinks
-- Service charge (10/15/20% or any percentage) added to the bill after the discount, food and drinks
+- Service charge (10/15/20% or any percentage) on the whole bill, food and drinks, before the discount
 - Per-order price editing: tap an item's price in the current order to type a different price for that order only; the menu price is never changed
 - Menu item prices use the same touchscreen number pad as order price edits
 - Optional compact receipt printing on printer 1 for large orders at 60% font scale
@@ -61,7 +61,7 @@ Menu item prices can be edited with the same touchscreen number pad from the ite
 
 ## Discount and service charge
 
-The discount is taken off the **food** total only. The service charge is then worked out on everything left to pay (food and drinks, after the discount). Food and drinks are told apart by menu category, so check that each item sits in the right category.
+The discount is taken off the **food** total only. The service charge is worked out on the **whole** bill (food and drinks) before the discount, so on a food-only order the same percentage gives the same amount for both. With drinks, the service charge is larger. For example, 10% of each on £40 of food and £10 of drinks is a £4.00 discount, £5.00 service charge and £51.00 to pay. Food and drinks are told apart by menu category, so check that each item sits in the right category.
 
 Discount and service-charge amounts are rounded to the nearest £0.10; exact 5p ties round up.
 
