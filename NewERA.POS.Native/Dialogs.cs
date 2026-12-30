@@ -43,12 +43,15 @@ public partial class Form1
             var open = OpenOrders(number);
             button.Kind = number == selectedTable ? ButtonKind.Selected : open.Count > 0 ? ButtonKind.Danger : ButtonKind.Plain;
             button.Subtitle = open.Count > 0 ? $"£{open.Sum(o => o.Total):0.00}" : "";
+            button.Invalidate();
         }
 
+        var buttons = new List<(FitButton Button, int Number)>();
         for (var table = 1; table <= TableCount; table++)
         {
             var number = table;
             var button = new FitButton(number.ToString()) { TextSize = 26, SubtitleSize = 13 };
+            buttons.Add((button, number));
             Style(button, number);
             button.Click += (_, _) =>
             {
@@ -88,30 +91,59 @@ public partial class Form1
         AddRow(layout, grid, 0);
         AddRow(layout, legend, 40);
         dialog.Controls.Add(layout);
-        dialog.ShowDialog(this);
+        // Tables placed or paid on the other till change while this is open.
+        void Restyle()
+        {
+            foreach (var (button, number) in buttons) Style(button, number);
+        }
+        DataChanged += Restyle;
+        try
+        {
+            dialog.ShowDialog(this);
+        }
+        finally
+        {
+            DataChanged -= Restyle;
+        }
     }
 
     /// <summary>Asks what to do with a table that still has an unpaid bill. Paying frees the table.</summary>
     private BusyTableChoice AskBusyTable(IWin32Window owner, int table)
     {
-        var open = OpenOrders(table);
-        var total = open.Sum(o => o.Total);
         using var dialog = CreateDialog(T($"桌号 {table}", $"Table {table}"));
         dialog.ClientSize = FitToScreen(520, 410);
         var choice = BusyTableChoice.Cancel;
 
         var summary = new FitLabel
         {
-            Text = T($"桌号 {table} 占用中\n{open.Count} 单　未结 £{total:0.00}", $"Table {table} is busy\n" + (open.Count == 1 ? "1 order" : $"{open.Count} orders") + $"  ·  £{total:0.00} unpaid"),
             TextSize = 20,
             Bold = true,
             Align = StringAlignment.Center
         };
         var change = new FitButton(T("查看 / 修改订单", "View or change the order"), ButtonKind.Selected);
         var print = new FitButton(T("打印顾客小票", "Print customer receipt"));
-        var pay = new FitButton(T($"已结账　£{total:0.00}", $"Mark paid  £{total:0.00}"), ButtonKind.Success);
+        var pay = new FitButton("", ButtonKind.Success);
         var cancel = new FitButton(T("取消", "Cancel")) { DialogResult = DialogResult.Cancel };
         dialog.CancelButton = cancel;
+
+        // The bills on screen. "Mark paid" pays exactly these, or is refused if they have changed.
+        var shown = new List<SavedOrder>();
+        var paying = false;
+        void ShowBill()
+        {
+            if (paying) return;
+            shown = OpenOrders(table);
+            var total = shown.Sum(o => o.Total);
+            summary.Text = shown.Count == 0
+                ? T($"桌号 {table} 已在另一台收银机上结账", $"Table {table} was cleared on the other till")
+                : T($"桌号 {table} 占用中\n{shown.Count} 单　未结 £{total:0.00}", $"Table {table} is busy\n" + (shown.Count == 1 ? "1 order" : $"{shown.Count} orders") + $"  ·  £{total:0.00} unpaid");
+            pay.Text = T($"已结账　£{total:0.00}", $"Mark paid  £{total:0.00}");
+            change.Enabled = print.Enabled = pay.Enabled = shown.Count > 0;
+            summary.Invalidate();
+            pay.Invalidate();
+        }
+        ShowBill();
+
         change.Click += (_, _) =>
         {
             choice = BusyTableChoice.EditOrder;
@@ -120,7 +152,14 @@ public partial class Form1
         print.Click += (_, _) => PrintTableReceipt(dialog, table);
         pay.Click += (_, _) =>
         {
-            if (!MarkTablePaid(dialog, table)) return;
+            paying = true;
+            var paid = MarkTablePaid(dialog, table, shown);
+            paying = false;
+            if (!paid)
+            {
+                ShowBill();
+                return;
+            }
             choice = BusyTableChoice.Paid;
             dialog.Close();
         };
@@ -133,7 +172,15 @@ public partial class Form1
         AddRow(layout, pay, 62);
         AddRow(layout, cancel, 52);
         dialog.Controls.Add(layout);
-        dialog.ShowDialog(owner);
+        DataChanged += ShowBill;
+        try
+        {
+            dialog.ShowDialog(owner);
+        }
+        finally
+        {
+            DataChanged -= ShowBill;
+        }
         return choice;
     }
 
@@ -336,6 +383,41 @@ public partial class Form1
         dialog.CancelButton = cancel;
         dialog.AcceptButton = save;
 
+        // Kept for as long as this window is open, so that pressing Save again cannot add the dish twice.
+        var requestId = Guid.NewGuid().ToString("N");
+        // Set when the other till got there first, to reopen with its version.
+        MenuItem? newer = null;
+
+        // Sends a change to the menu and closes the window once the server has saved it.
+        void Send<TResult>(Func<Task<TResult>> request)
+        {
+            try
+            {
+                Ask(request, dialog);
+            }
+            catch (PosRejectedException ex) when (ex.Error.Code == ErrorCodes.ItemChanged && item != null)
+            {
+                RefreshNow(dialog);
+                newer = menu.Items.FirstOrDefault(other => other.Id == item.Id);
+                MessageBox.Show(dialog, "另一台收银机已修改或删除此菜品，您的修改没有保存。\nThe other till changed or deleted this dish, so your change was not saved.", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                dialog.Close();
+                return;
+            }
+            catch (PosRejectedException ex)
+            {
+                MessageBox.Show(dialog, $"没有保存。\nNot saved.\n\n{ex.Message}", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            catch (PosUnavailableException ex)
+            {
+                SetConnected(false);
+                MessageBox.Show(dialog, $"服务器没有确认，请连接后再试。\nThe server did not confirm the change. Try again when connected.\n\n{ex.Message}", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            RefreshNow(dialog);
+            dialog.Close();
+        }
+
         if (item != null)
         {
             AddButton(T("删除", "Delete"), ButtonKind.Danger).Click += (_, _) =>
@@ -343,10 +425,7 @@ public partial class Form1
                 var displayName = ItemName(item);
                 if (MessageBox.Show(dialog, $"确定删除 {displayName} 吗？\nDelete {displayName}?", "删除菜品 / Delete Item", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
                     return;
-                menu.Items.Remove(item);
-                SaveMenu();
-                RenderMenu();
-                dialog.Close();
+                Send(() => server.DeleteItem(item.Id, item.Version));
             };
         }
         layout.Controls.Add(buttons, 0, layout.RowCount++);
@@ -359,23 +438,22 @@ public partial class Form1
                 MessageBox.Show(dialog, "请输入菜品名称。\nEnter a Chinese or English name.", "菜品名称 / Name", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            var categoryName = categorySelect.Text.Trim();
-            if (categoryName.Length > 0 && !menu.Categories.Contains(categoryName))
-                menu.Categories.Add(categoryName);
-            var target = item;
-            if (target == null) menu.Items.Add(target = new MenuItem());
-            target.Code = code.Text.Trim();
-            target.NameZh = nameZh.Text.Trim();
-            target.NameEn = nameEn.Text.Trim();
-            target.Category = categoryName;
-            target.Price = menuPrice;
-            SaveMenu();
-            RenderMenu();
-            RenderCart();
-            dialog.Close();
+            var target = new MenuItem
+            {
+                Id = item?.Id ?? 0,
+                Version = item?.Version ?? 0,
+                Code = code.Text.Trim(),
+                NameZh = nameZh.Text.Trim(),
+                NameEn = nameEn.Text.Trim(),
+                Category = categorySelect.Text.Trim(),
+                Price = menuPrice
+            };
+            if (item == null) Send(() => server.AddItem(new AddItemRequest(requestId, target)));
+            else Send(() => server.UpdateItem(target));
         };
         dialog.Controls.Add(layout);
         dialog.ShowDialog(this);
+        if (newer != null) ShowItemDialog(newer);
     }
 
     private void ShowManageMenuDialog()
@@ -426,6 +504,7 @@ public partial class Form1
             var price = query.TrimStart('£').Trim();
             if (!price.Contains('.')) price += ".";
             var top = list.TopIndex;
+            var selectedId = (list.SelectedItem as MenuItem)?.Id;
             list.BeginUpdate();
             list.Items.Clear();
             list.Items.AddRange(menu.Items.Where(i =>
@@ -434,6 +513,7 @@ public partial class Form1
                 i.Code.Contains(query, StringComparison.OrdinalIgnoreCase) ||
                 i.Price.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)
                     .StartsWith(price, StringComparison.Ordinal)).ToArray<object>());
+            list.SelectedItem = list.Items.Cast<MenuItem>().FirstOrDefault(i => i.Id == selectedId);
             if (list.Items.Count > 0) list.TopIndex = Math.Clamp(top, 0, list.Items.Count - 1);
             list.EndUpdate();
         }
@@ -460,6 +540,14 @@ public partial class Form1
         AddRow(layout, Columns((edit, 0), (close, 140)), 60);
         dialog.Controls.Add(layout);
         dialog.Shown += (_, _) => Fill();
-        dialog.ShowDialog(this);
+        DataChanged += Fill;
+        try
+        {
+            dialog.ShowDialog(this);
+        }
+        finally
+        {
+            DataChanged -= Fill;
+        }
     }
 }

@@ -7,8 +7,6 @@ public partial class Form1 : Form
 {
     private const int TableCount = 25;
     private const int SearchLimit = 100;
-    // A table bill left unpaid for longer than this is no longer shown as busy.
-    private const int OpenBillDays = 14;
 
     private static readonly Color[] CategoryStripes =
     [
@@ -20,10 +18,8 @@ public partial class Form1 : Form
         Color.FromArgb(190, 150, 20)
     ];
 
-    private readonly string menuPath = Path.Combine(AppContext.BaseDirectory, "menu.json");
     private readonly string printersPath = Path.Combine(AppContext.BaseDirectory, "printers.json");
-    private readonly OrderStore orders = new(Path.Combine(AppContext.BaseDirectory, "orders"));
-    // Table bills that have not been paid yet; their tables show as busy.
+    // Table bills that have not been paid yet, as the server last sent them; their tables show as busy.
     private readonly List<SavedOrder> openOrders = [];
     private MenuData menu = new();
     private readonly List<CartLine> cart = [];
@@ -84,8 +80,7 @@ public partial class Form1 : Form
 
     public Form1()
     {
-        LoadOpenOrders();
-        LoadMenu();
+        SetUpServer();
         BuildInterface();
         ApplyLanguage();
         var dragScroll = new DragScroll(menuGrid, cartGrid);
@@ -97,6 +92,11 @@ public partial class Form1 : Form
             RenderMenu();
             RenderCart();
         };
+        Shown += (_, _) =>
+        {
+            LoadPending();
+            ConnectAtStart();
+        };
     }
 
     private string T(string chinese, string english) => showEnglish ? english : chinese;
@@ -106,28 +106,6 @@ public partial class Form1 : Form
         var (preferred, other) = showEnglish ? (item.NameEn, item.NameZh) : (item.NameZh, item.NameEn);
         return (string.IsNullOrWhiteSpace(preferred) ? other : preferred).Trim();
     }
-
-    private void LoadMenu()
-    {
-        if (File.Exists(menuPath))
-        {
-            try
-            {
-                menu = JsonSerializer.Deserialize<MenuData>(File.ReadAllText(menuPath), new JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new MenuData();
-            }
-            catch (JsonException ex)
-            {
-                // Keep the unreadable file so the next save cannot destroy the menu.
-                File.Copy(menuPath, menuPath + ".bak", true);
-                MessageBox.Show($"菜单文件无法读取，已备份为 menu.json.bak。\nThe menu file could not be read and was backed up to menu.json.bak.\n\n{ex.Message}", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-        }
-        if (menu.Categories.Count == 0) menu.Categories = ["Restaurant", "Takeaway", "Drinks"];
-        if (!File.Exists(menuPath)) SaveMenu();
-    }
-
-    private void SaveMenu() =>
-        File.WriteAllText(menuPath, JsonSerializer.Serialize(menu, new JsonSerializerOptions { WriteIndented = true }));
 
     private static TableLayoutPanel NewGrid() => new() { Dock = DockStyle.Fill, Margin = Padding.Empty };
 
@@ -263,6 +241,12 @@ public partial class Form1 : Form
         discount.Changed += UpdateTotal;
         service.Changed += UpdateTotal;
         placeButton.Click += (_, _) => PlaceOrder();
+        // Tapping the name or the status line opens the server address.
+        brand.Click += (_, _) => ShowServerDialog();
+        status.Click += (_, _) =>
+        {
+            if (!connected) ShowServerDialog();
+        };
     }
 
     private void SetLanguage(bool english)
@@ -298,7 +282,7 @@ public partial class Form1 : Form
         totalCaption.Text = T("合计", "TOTAL");
         note.PlaceholderText = T("订单备注", "Order note");
         ShowOrderMode();
-        status.Text = T("就绪", "Ready");
+        ShowConnection();
     }
 
     private void UpdateCompactReceiptButton()
@@ -545,13 +529,19 @@ public partial class Form1 : Form
         var lines = dish?.Extras ?? cart;
 
         // A line with a hand-typed price or with add-ons is left alone, so tapping the dish again adds a plain one.
-        var line = lines.FirstOrDefault(x => x.PriceOverride == null && x.Extras.Count == 0 && x.Item == item);
+        var line = lines.FirstOrDefault(x => x.PriceOverride == null && x.Extras.Count == 0 && SameDish(x.Item, item));
         if (line == null) lines.Add(line = new CartLine { Item = item, Quantity = 1 });
         else line.Quantity++;
         if (IsDish(line)) lastDish = line;
         RenderCart();
         cartGrid.ScrollControlIntoView(cartGrid.Controls.Cast<Control>().First(row => row.Tag == line));
     }
+
+    // A placed line holds a copy of the dish, so it is matched by what was ordered. A dish edited in the
+    // menu since then gets a line of its own.
+    private static bool SameDish(MenuItem first, MenuItem second) =>
+        first.Code == second.Code && first.NameZh == second.NameZh && first.NameEn == second.NameEn &&
+        first.Category == second.Category && first.Price == second.Price;
 
     private void ChangeQuantity(List<CartLine> lines, CartLine line, int change)
     {
@@ -701,9 +691,6 @@ public partial class Form1 : Form
         RenderCart();
     }
 
-    private void LoadOpenOrders() =>
-        openOrders.AddRange(orders.Load(DateTime.Now.AddDays(-OpenBillDays)).Orders.Where(o => o.Unpaid));
-
     private List<SavedOrder> OpenOrders(int table) => openOrders.Where(o => o.TableNumber == table).ToList();
 
     /// <summary>Shows the selected table on the order panel, in red while it still has an unpaid bill.</summary>
@@ -716,30 +703,44 @@ public partial class Form1 : Form
             : T($"桌号 {selectedTable}　·　点击更换", $"Table {selectedTable}  ·  Change");
     }
 
-    /// <summary>Marks every open bill on the table as paid, which frees the table.</summary>
-    private bool MarkTablePaid(IWin32Window owner, int table)
+    private static List<OrderVersion> Versions(IEnumerable<SavedOrder> orders) =>
+        orders.Select(order => new OrderVersion(order.Id, order.Version)).ToList();
+
+    /// <summary>Replaces what this till holds for one table with what the server has just said.</summary>
+    private void SetOpenOrders(int table, IEnumerable<SavedOrder> latest)
+    {
+        openOrders.RemoveAll(o => o.TableNumber == table);
+        openOrders.AddRange(latest);
+        // The next check fetches the full list again.
+        ordersStamp = "";
+        RefreshTableButton();
+    }
+
+    /// <summary>
+    /// Marks the bills the user was shown as paid, which frees the table. Refused if they have changed on
+    /// the other till, and the newer bills are shown instead.
+    /// </summary>
+    private bool MarkTablePaid(IWin32Window owner, int table, List<SavedOrder> shown)
     {
         if (editing?.TableNumber == table && !LeaveEditing(owner)) return false;
-        var paidAt = DateTime.Now;
-        foreach (var order in OpenOrders(table))
+        try
         {
-            order.Unpaid = false;
-            order.PaidAt = paidAt;
-            try
-            {
-                orders.Save(order);
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                order.Unpaid = true;
-                order.PaidAt = null;
-                MessageBox.Show(owner, $"无法保存订单 #{order.Id}，该桌仍为占用。\nOrder #{order.Id} could not be saved, so the table is still busy.\n\n{ex.Message}", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                RefreshTableButton();
-                return false;
-            }
-            openOrders.Remove(order);
+            Ask(() => server.PayTable(table, new PayTableRequest(Versions(shown))), owner);
         }
-        RefreshTableButton();
+        catch (PosRejectedException ex)
+        {
+            SetOpenOrders(table, ex.Error.OpenOrders ?? []);
+            MessageBox.Show(owner, $"桌号 {table} 已在另一台收银机上修改，现显示最新账单。\nTable {table} was changed on the other till. The newer bill is shown; check it before marking it paid.", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
+        }
+        catch (PosUnavailableException ex)
+        {
+            SetConnected(false);
+            MessageBox.Show(owner, $"服务器没有确认，该桌可能仍为占用。请连接后再试。\nThe server did not confirm the payment, so the table may still be busy. Try again when connected.\n\n{ex.Message}", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return false;
+        }
+        SetOpenOrders(table, []);
+        RefreshNow(owner);
         return true;
     }
 
@@ -850,6 +851,12 @@ public partial class Form1 : Form
             return;
         }
         if (!EnsurePrinter(owner)) return;
+        // The bill is printed as the server has it, never as this till last remembered it.
+        if (!RefreshNow(owner))
+        {
+            MessageBox.Show(owner, T("连接不到服务器，未打印。", "The server cannot be reached, so nothing was printed."), "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
         var open = OpenOrders(table);
         if (open.Count == 0)
         {
@@ -882,35 +889,6 @@ public partial class Form1 : Form
         }
     }
 
-    /// <summary>
-    /// Printer 1 gets the staff slip and the customer receipt; printer 2 gets two copies of the kitchen slip.
-    /// </summary>
-    private List<string> PrintToAll(SavedOrder order, string documentName, bool compactPrinter1)
-    {
-        var failures = new List<string>();
-        if (receiptPrinter.Length > 0)
-        {
-            Attempt(failures, receiptPrinter, () => Receipt.ForStaff(order).Print(receiptPrinter, documentName + " Staff", compactPrinter1));
-            Attempt(failures, receiptPrinter, () => Receipt.ForCustomer(order).Print(receiptPrinter, documentName + " Customer", compactPrinter1));
-        }
-
-        if (secondPrinter.Length > 0 && Receipt.ForKitchen(order) is { } kitchenReceipt)
-            Attempt(failures, secondPrinter, () => kitchenReceipt.Print(secondPrinter, documentName + " Kitchen", copies: 2));
-        return failures;
-    }
-
-    private static void Attempt(List<string> failures, string printer, Action print)
-    {
-        try
-        {
-            print();
-        }
-        catch (Exception ex)
-        {
-            failures.Add($"{printer}: {ex.Message}");
-        }
-    }
-
     private void PlaceOrder()
     {
         if (editing != null)
@@ -929,54 +907,61 @@ public partial class Form1 : Form
             customerName.Focus();
             return;
         }
-        // A table has one order: more dishes are added to it rather than placed separately.
-        if (!takeaway && OpenOrders(selectedTable).Count > 0)
-        {
-            if (MessageBox.Show(this,
-                    $"桌号 {selectedTable} 已有订单。打开原订单并加上这些菜？\nTable {selectedTable} already has an order. Open it with these dishes added?",
-                    "占用 / Table busy", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
-                StartEditing(selectedTable);
-            return;
-        }
-        // Checked before saving so that pressing the button again cannot save a duplicate order.
-        if (!EnsurePrinter()) return;
 
-        var bill = CurrentBill();
-        var order = new SavedOrder
+        var draft = new OrderDraft
         {
-            Id = orders.NextId(),
-            CreatedAt = DateTime.Now,
-            OrderType = takeaway ? "Takeaway" : "Restaurant",
+            Takeaway = takeaway,
             CustomerName = takeaway ? customerName.Text.Trim() : "",
             PhoneNumber = takeaway ? phoneNumber.Text.Trim() : "",
             TableNumber = takeaway ? null : selectedTable,
-            Subtotal = bill.Subtotal,
             DiscountPercent = discount.Percent,
-            Discount = bill.Discount,
             ServicePercent = service.Percent,
-            ServiceCharge = bill.ServiceCharge,
-            Total = bill.Total,
-            // A table stays busy until its bill is marked as paid.
-            Unpaid = !takeaway,
             Note = note.Text,
             Lines = Copy(cart)
         };
+        // Pressing the button again for the same order repeats the same request, which cannot save it twice.
+        var retry = pending?.Place is { } earlier && SameContent(earlier.Order, draft);
+        if (!retry)
+        {
+            if (!ResolvePending()) return;
+            // A table has one order: more dishes are added to it rather than placed separately.
+            if (!takeaway && OpenOrders(selectedTable).Count > 0)
+            {
+                OfferToAddToTable();
+                return;
+            }
+        }
+        if (!EnsurePrinter()) return;
+
+        var attempt = retry ? pending! : new Pending(new PlaceOrderRequest(Guid.NewGuid().ToString("N"), draft), null, null, compactPrinter1Receipt);
+        SavedOrder? order;
         try
         {
-            orders.Save(order);
+            order = Submit(attempt);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        catch (PosRejectedException ex) when (ex.Error.Code == ErrorCodes.TableBusy)
         {
-            MessageBox.Show(this, $"订单无法保存，未下单。\nThe order could not be saved, so it was not placed.\n\n{ex.Message}", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            SetOpenOrders(selectedTable, ex.Error.OpenOrders ?? []);
+            OfferToAddToTable();
             return;
         }
-        if (order.Unpaid) openOrders.Add(order);
+        catch (PosRejectedException ex)
+        {
+            MessageBox.Show(this, $"订单未保存，未下单。\nThe order was not saved, so it was not placed.\n\n{ex.Message}", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return;
+        }
+        if (order == null) return;
 
-        var failures = PrintToAll(order, $"NewERA POS Receipt {order.Id}", compactPrinter1Receipt);
-        if (failures.Count == 0)
-            status.Text = T($"已发送小票 #{order.Id}", $"Receipt #{order.Id} sent");
-        else
-            MessageBox.Show(this, "订单已保存，但打印失败。\nOrder saved, but printing failed:\n" + string.Join("\n", failures), "打印失败 / Print failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        PrintNewOrder(order, compactPrinter1Receipt);
         ClearOrder();
+        RefreshNow();
+    }
+
+    private void OfferToAddToTable()
+    {
+        if (MessageBox.Show(this,
+                $"桌号 {selectedTable} 已有订单。打开原订单并加上这些菜？\nTable {selectedTable} already has an order. Open it with these dishes added?",
+                "占用 / Table busy", MessageBoxButtons.OKCancel, MessageBoxIcon.Question) == DialogResult.OK)
+            StartEditing(selectedTable);
     }
 }

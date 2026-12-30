@@ -5,37 +5,52 @@ public partial class Form1
 {
     private void ShowEndOfDay()
     {
-        var today = DateTime.Now.Date;
-        var loaded = orders.Load(today);
-        var dayOrders = loaded.Orders.Where(o => o.CreatedAt.Date == today).OrderByDescending(o => o.Id).ToList();
-        // Bills left unpaid on earlier days are in the unpaid total, so they are listed too.
-        var earlier = openOrders.Where(o => o.CreatedAt.Date != today).OrderByDescending(o => o.Id).ToList();
-        var report = EndOfDay.For(today, dayOrders, openOrders);
+        DayResponse first;
+        try
+        {
+            first = Ask(() => server.Day());
+        }
+        catch (Exception ex) when (ex is PosUnavailableException or PosRejectedException)
+        {
+            SetConnected(false);
+            MessageBox.Show(this, $"连接不到服务器，无法日结。\nThe server cannot be reached, so the day's figures are not available.\n\n{ex.Message}", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        // "Today" is the date on the host PC, and the figures cover both tills.
+        var today = first.Today.Date;
+        var dayOrders = new List<SavedOrder>();
+        var earlier = new List<SavedOrder>();
+        EndOfDay report = null!;
 
         using var dialog = CreateDialog(T($"日结 {today:yyyy-MM-dd}", $"End of day {today:yyyy-MM-dd}"));
         dialog.ClientSize = FitToScreen(1100, 760);
 
-        var totals = new FitLabel
+        var totals = new FitLabel { TextSize = 20, Bold = true, Align = StringAlignment.Center };
+        var extra = new FitLabel { TextSize = 14, Align = StringAlignment.Center };
+
+        void ShowDay(DayResponse day)
         {
-            Text = T($"堂食 {report.DineInCount} 单 £{report.DineInTotal:0.00}　·　外卖 {report.TakeawayCount} 单 £{report.TakeawayTotal:0.00}　·　合计 {report.Count} 单 £{report.Total:0.00}",
-                $"Restaurant {report.DineInCount}: £{report.DineInTotal:0.00}  ·  Takeaway {report.TakeawayCount}: £{report.TakeawayTotal:0.00}  ·  Total {report.Count}: £{report.Total:0.00}")
+            today = day.Today.Date;
+            dayOrders = day.DayOrders;
+            // Bills left unpaid on earlier days are in the unpaid total, so they are listed too.
+            earlier = day.OpenOrders.Where(o => o.CreatedAt.Date != today).OrderByDescending(o => o.Id).ToList();
+            report = EndOfDay.For(today, dayOrders, day.OpenOrders);
+
+            totals.Text = T($"堂食 {report.DineInCount} 单 £{report.DineInTotal:0.00}　·　外卖 {report.TakeawayCount} 单 £{report.TakeawayTotal:0.00}　·　合计 {report.Count} 单 £{report.Total:0.00}",
+                    $"Restaurant {report.DineInCount}: £{report.DineInTotal:0.00}  ·  Takeaway {report.TakeawayCount}: £{report.TakeawayTotal:0.00}  ·  Total {report.Count}: £{report.Total:0.00}")
                 + "\n" + T($"其中饮品 {report.DrinkCount} 件 £{report.DrinksTotal:0.00}（未含服务费）",
-                    $"Of which drinks ({report.DrinkCount}): £{report.DrinksTotal:0.00} before service charge"),
-            TextSize = 20,
-            Bold = true,
-            Align = StringAlignment.Center
-        };
-        var details = T($"已减优惠 £{report.Discounts:0.00}　·　含服务费 £{report.ServiceCharges:0.00}",
-            $"Discounts £{report.Discounts:0.00}  ·  Service charge included £{report.ServiceCharges:0.00}");
-        if (report.UnpaidCount > 0)
-            details += "\n" + T($"未结账桌台 {report.UnpaidTables}：£{report.UnpaidTotal:0.00}", $"Not yet paid, tables {report.UnpaidTables}: £{report.UnpaidTotal:0.00}");
-        var extra = new FitLabel
-        {
-            Text = details,
-            TextSize = 14,
-            ForeColor = report.UnpaidCount > 0 ? Theme.Danger : Theme.Muted,
-            Align = StringAlignment.Center
-        };
+                    $"Of which drinks ({report.DrinkCount}): £{report.DrinksTotal:0.00} before service charge");
+            var details = T($"已减优惠 £{report.Discounts:0.00}　·　含服务费 £{report.ServiceCharges:0.00}",
+                $"Discounts £{report.Discounts:0.00}  ·  Service charge included £{report.ServiceCharges:0.00}");
+            if (report.UnpaidCount > 0)
+                details += "\n" + T($"未结账桌台 {report.UnpaidTables}：£{report.UnpaidTotal:0.00}", $"Not yet paid, tables {report.UnpaidTables}: £{report.UnpaidTotal:0.00}");
+            extra.Text = details;
+            extra.ForeColor = report.UnpaidCount > 0 ? Theme.Danger : Theme.Muted;
+            totals.Invalidate();
+            extra.Invalidate();
+        }
+        ShowDay(first);
 
         static FlowLayoutPanel Scroller() => new()
         {
@@ -53,6 +68,24 @@ public partial class Form1
         var customerCopy = new FitButton(T("重打顾客小票", "Reprint customer receipt")) { TextSize = 14 };
         var staffCopy = new FitButton(T("重打前台单", "Reprint front slip")) { TextSize = 14 };
         var kitchenCopy = new FitButton(T("重打厨房单", "Reprint kitchen slips")) { TextSize = 14 };
+        Action fill = () => { };
+
+        // Reads the figures again, so that nothing is printed from an out-of-date copy.
+        bool Reload()
+        {
+            try
+            {
+                ShowDay(Ask(() => server.Day(), dialog));
+            }
+            catch (Exception ex) when (ex is PosUnavailableException or PosRejectedException)
+            {
+                SetConnected(false);
+                MessageBox.Show(dialog, $"连接不到服务器，未打印。\nThe server cannot be reached, so nothing was printed.\n\n{ex.Message}", "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            fill();
+            return true;
+        }
 
         void Reprint(string printer, Receipt receipt, string document, int copies = 1)
         {
@@ -66,19 +99,25 @@ public partial class Form1
                 MessageBox.Show(dialog, $"无法打印到 {printer}\n{ex.Message}", "打印失败 / Print Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+        // The order being looked at as it is now, or null if it can no longer be printed.
+        SavedOrder? Current()
+        {
+            var id = selected?.Id;
+            return Reload() && selected is { Cancelled: false } order && order.Id == id ? order : null;
+        }
         customerCopy.Click += (_, _) =>
         {
-            if (EnsurePrinter(dialog)) Reprint(receiptPrinter, Receipt.ForCustomer(selected!), "Customer receipt");
+            if (EnsurePrinter(dialog) && Current() is { } order) Reprint(receiptPrinter, Receipt.ForCustomer(order), "Customer receipt");
         };
         staffCopy.Click += (_, _) =>
         {
-            if (EnsurePrinter(dialog)) Reprint(receiptPrinter, Receipt.ForStaff(selected!, reprint: true), "Front slip");
+            if (EnsurePrinter(dialog) && Current() is { } order) Reprint(receiptPrinter, Receipt.ForStaff(order, reprint: true), "Front slip");
         };
         kitchenCopy.Click += (_, _) =>
         {
             if (secondPrinter.Length == 0)
                 MessageBox.Show(dialog, T("打印机 2 未启用。", "Printer 2 is off."), "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            else if (Receipt.ForKitchen(selected!, reprint: true) is { } slip)
+            else if (Current() is { } order && Receipt.ForKitchen(order, reprint: true) is { } slip)
                 Reprint(secondPrinter, slip, "Kitchen", copies: 2);
         };
 
@@ -87,7 +126,7 @@ public partial class Form1
         var print = new FitButton(T("打印日结小票", "Print end-of-day receipt"), ButtonKind.Success) { TextSize = 20 };
         print.Click += (_, _) =>
         {
-            if (!EnsurePrinter(dialog)) return;
+            if (!EnsurePrinter(dialog) || !Reload()) return;
             try
             {
                 Receipt.ForEndOfDay(report).Print(receiptPrinter, $"NewERA POS End of day {today:yyyy-MM-dd}");
@@ -157,6 +196,8 @@ public partial class Form1
             }
 
             list.SuspendLayout();
+            var scrolled = -list.AutoScrollPosition.Y;
+            var previous = selected?.Id;
             rows.Clear();
             DisposeChildren(list);
             list.AutoScrollPosition = Point.Empty;
@@ -172,11 +213,18 @@ public partial class Form1
             AddOrders(foundEarlier, "MM-dd HH:mm");
             list.ResumeLayout();
             list.PerformLayout();
+            list.AutoScrollPosition = new Point(0, scrolled);
             // Keeps the order being looked at, if the search still shows it.
-            Select(rows.Any(row => row.Order == selected) ? selected : rows.FirstOrDefault().Order);
+            var shown = rows.Select(row => row.Order).ToList();
+            Select(shown.FirstOrDefault(o => o.Id == previous) ?? shown.FirstOrDefault());
         }
+        fill = Fill;
 
-        search.TextChanged += (_, _) => Fill();
+        search.TextChanged += (_, _) =>
+        {
+            list.AutoScrollPosition = Point.Empty;
+            Fill();
+        };
         dialog.Shown += (_, _) =>
         {
             Fill();
@@ -184,14 +232,32 @@ public partial class Form1
             close.Select();
         };
 
+        // Orders placed, changed or paid on either till appear while the page is open.
+        async void Refetch()
+        {
+            try
+            {
+                var day = await server.Day();
+                if (dialog.IsDisposed) return;
+                ShowDay(day);
+                Fill();
+            }
+            catch (Exception ex) when (ex is PosUnavailableException or PosRejectedException or ObjectDisposedException)
+            {
+                // The status line reports a lost connection.
+            }
+        }
+
         var dragScroll = new DragScroll(list, detail);
         Application.AddMessageFilter(dragScroll);
+        DataChanged += Refetch;
         try
         {
             dialog.ShowDialog(this);
         }
         finally
         {
+            DataChanged -= Refetch;
             Application.RemoveMessageFilter(dragScroll);
         }
     }
