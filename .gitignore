@@ -3,6 +3,11 @@
 *.pdb
 *.binlog
 dist-native/orders/
+dist-native/settings.json
+dist-native/pending.json
+*.db
+*.db-wal
+*.db-shm
 *.ldb
 *.laccdb
 *.tmp
