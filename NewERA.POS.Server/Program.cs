@@ -8,12 +8,13 @@ const string Usage = """
     NewERA-POS-Server import <host folder> [<second>]   one-time import of the old POS folders
     NewERA-POS-Server backup <file>                     copy the database; safe while the server runs
     NewERA-POS-Server restore <file>                    replace the database; stop the service first
-    Options: --db <path>   --urls http://0.0.0.0:5080
+    Options: --db <path>   --urls http://*:5080
     """;
 
 var words = new List<string>();
 var databasePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "NewERA POS", "pos.db");
-var url = "http://0.0.0.0:5080";
+// All addresses, IPv4 and IPv6, so that "localhost" on the host connects at once.
+var url = "http://*:5080";
 for (var index = 0; index < args.Length; index++)
 {
     if (args[index] == "--db" && index + 1 < args.Length) databasePath = args[++index];

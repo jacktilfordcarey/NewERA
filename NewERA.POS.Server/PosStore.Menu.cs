@@ -34,7 +34,17 @@ public sealed partial class PosStore
         return ChangeMenu(db =>
         {
             if (Request(db, request.RequestId) is { } earlier)
-                return FindItem(db, earlier.ItemId ?? 0) ?? item;
+            {
+                var added = FindItem(db, earlier.ItemId ?? 0);
+                if (added == null) return item;
+                // The till changed the form before retrying: the same dish takes the new details.
+                if (earlier.Hash != hash)
+                {
+                    SetItem(db, added.Id, item);
+                    db.Execute("UPDATE requests SET hash = @p1 WHERE id = @p0", request.RequestId, hash);
+                }
+                return FindItem(db, added.Id)!;
+            }
             AddCategory(db, item.Category);
             var id = InsertItem(db, item);
             Remember(db, request.RequestId, hash, itemId: id);
@@ -53,13 +63,18 @@ public sealed partial class PosStore
                        current.Category == item.Category && current.Price == item.Price;
             if (current.Version != item.Version)
                 return same ? current : throw Refuse(ErrorCodes.ItemChanged, "This dish was changed on the other till.");
-            AddCategory(db, item.Category);
-            db.Execute("""
-                UPDATE menu_items SET version = version + 1, code = @p1, name_en = @p2, name_zh = @p3, category = @p4, price_pence = @p5
-                WHERE id = @p0
-                """, item.Id, item.Code, item.NameEn, item.NameZh, item.Category, Money.ToPence(item.Price));
+            SetItem(db, item.Id, item);
             return FindItem(db, item.Id)!;
         });
+    }
+
+    private static void SetItem(Db db, int id, MenuItem item)
+    {
+        AddCategory(db, item.Category);
+        db.Execute("""
+            UPDATE menu_items SET version = version + 1, code = @p1, name_en = @p2, name_zh = @p3, category = @p4, price_pence = @p5
+            WHERE id = @p0
+            """, id, item.Code, item.NameEn, item.NameZh, item.Category, Money.ToPence(item.Price));
     }
 
     public bool DeleteItem(int id, int version) => ChangeMenu(db =>

@@ -18,8 +18,13 @@ public sealed class PosClient : IDisposable
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private readonly HttpClient http;
 
+    // The server is on the local network, so a proxy set up for the internet must not be used.
     public PosClient(string serverUrl, TimeSpan? timeout = null) =>
-        http = new HttpClient { BaseAddress = new Uri(serverUrl), Timeout = timeout ?? TimeSpan.FromSeconds(8) };
+        http = new HttpClient(new SocketsHttpHandler { UseProxy = false, ConnectTimeout = TimeSpan.FromSeconds(4) })
+        {
+            BaseAddress = new Uri(serverUrl),
+            Timeout = timeout ?? TimeSpan.FromSeconds(8)
+        };
 
     public void Dispose() => http.Dispose();
 
