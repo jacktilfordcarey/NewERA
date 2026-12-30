@@ -16,7 +16,19 @@ public static class DatabaseFiles
     {
         using var source = Open(from, SqliteOpenMode.ReadWrite);
         using var destination = Open(to, SqliteOpenMode.ReadWriteCreate);
-        source.BackupDatabase(destination);
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                source.BackupDatabase(destination);
+                return;
+            }
+            // Busy or locked: the running server has the database for a moment. The copy does not wait by itself.
+            catch (SqliteException ex) when (ex.SqliteErrorCode is 5 or 6 && attempt < 50)
+            {
+                Thread.Sleep(100);
+            }
+        }
     }
 
     /// <summary>Returns where the replaced database was kept, or null if there was none.</summary>
