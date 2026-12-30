@@ -52,15 +52,14 @@ public sealed record EndOfDay(
     int TakeawayCount, decimal TakeawayTotal,
     decimal Discounts, decimal ServiceCharges,
     int UnpaidCount, decimal UnpaidTotal, string UnpaidTables,
-    int DrinkCount, decimal DrinksTotal,
-    int Unreadable)
+    int DrinkCount, decimal DrinksTotal)
 {
     public int Count => DineInCount + TakeawayCount;
     public decimal Total => DineInTotal + TakeawayTotal;
 
     /// <param name="dayOrders">Every order placed on <paramref name="date"/>.</param>
     /// <param name="openOrders">Every table bill that is still unpaid, whichever day it was placed.</param>
-    public static EndOfDay For(DateTime date, IReadOnlyCollection<SavedOrder> dayOrders, IReadOnlyCollection<SavedOrder> openOrders, int unreadable)
+    public static EndOfDay For(DateTime date, IReadOnlyCollection<SavedOrder> dayOrders, IReadOnlyCollection<SavedOrder> openOrders)
     {
         dayOrders = dayOrders.Where(o => !o.Cancelled).ToList();
         var takeaways = dayOrders.Where(o => o.OrderType == "Takeaway").ToList();
@@ -74,8 +73,7 @@ public sealed record EndOfDay(
             openOrders.Count, openOrders.Sum(o => o.Total), string.Join(", ", tables),
             dayOrders.Sum(o => o.Lines.Where(line => Categories.IsDrink(line.Item.Category)).Sum(line => line.Quantity)),
             // At the prices charged, before any service charge. Drinks are never discounted.
-            dayOrders.Sum(o => Bill.For(o.Lines, 0, 0).Drinks),
-            unreadable);
+            dayOrders.Sum(o => Bill.For(o.Lines, 0, 0).Drinks));
     }
 }
 

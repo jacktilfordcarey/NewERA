@@ -253,11 +253,6 @@ internal sealed class Receipt
             receipt.Add("Unpaid / 未结账", Item, $"£{day.UnpaidTotal:0.00}");
             receipt.Add($"Tables / 桌号: {day.UnpaidTables}");
         }
-        if (day.Unreadable > 0)
-        {
-            receipt.Rule();
-            receipt.Add($"WARNING: {day.Unreadable} order file(s) could not be read and are NOT in these totals.", Item);
-        }
         return receipt;
     }
 

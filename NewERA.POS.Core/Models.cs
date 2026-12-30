@@ -4,6 +4,12 @@ namespace NewERA.POS;
 
 public sealed class MenuItem
 {
+    /// <summary>Given by the server; codes and names are not unique. Zero on the copy kept in a saved order.</summary>
+    public int Id { get; set; }
+
+    /// <summary>Goes up on every edit, so one till cannot silently overwrite the other's.</summary>
+    public int Version { get; set; }
+
     public string Code { get; set; } = "";
     public string NameEn { get; set; } = "";
     public string NameZh { get; set; } = "";
@@ -43,6 +49,10 @@ public sealed class CartLine
 public sealed class SavedOrder
 {
     public int Id { get; set; }
+
+    /// <summary>Goes up on every save. A till's change is rejected if the order has moved on.</summary>
+    public int Version { get; set; }
+
     public DateTime CreatedAt { get; set; }
     public string OrderType { get; set; } = "Restaurant";
     public string CustomerName { get; set; } = "";

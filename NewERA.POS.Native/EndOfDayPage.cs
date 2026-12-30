@@ -10,7 +10,7 @@ public partial class Form1
         var dayOrders = loaded.Orders.Where(o => o.CreatedAt.Date == today).OrderByDescending(o => o.Id).ToList();
         // Bills left unpaid on earlier days are in the unpaid total, so they are listed too.
         var earlier = openOrders.Where(o => o.CreatedAt.Date != today).OrderByDescending(o => o.Id).ToList();
-        var report = EndOfDay.For(today, dayOrders, openOrders, loaded.Unreadable.Count);
+        var report = EndOfDay.For(today, dayOrders, openOrders);
 
         using var dialog = CreateDialog(T($"日结 {today:yyyy-MM-dd}", $"End of day {today:yyyy-MM-dd}"));
         dialog.ClientSize = FitToScreen(1100, 760);
@@ -29,13 +29,11 @@ public partial class Form1
             $"Discounts £{report.Discounts:0.00}  ·  Service charge included £{report.ServiceCharges:0.00}");
         if (report.UnpaidCount > 0)
             details += "\n" + T($"未结账桌台 {report.UnpaidTables}：£{report.UnpaidTotal:0.00}", $"Not yet paid, tables {report.UnpaidTables}: £{report.UnpaidTotal:0.00}");
-        if (report.Unreadable > 0)
-            details += "\n" + T($"警告：{report.Unreadable} 个订单文件无法读取，未计入。", $"Warning: {report.Unreadable} order file(s) could not be read and are not included.");
         var extra = new FitLabel
         {
             Text = details,
             TextSize = 14,
-            ForeColor = report.UnpaidCount > 0 || report.Unreadable > 0 ? Theme.Danger : Theme.Muted,
+            ForeColor = report.UnpaidCount > 0 ? Theme.Danger : Theme.Muted,
             Align = StringAlignment.Center
         };
 
