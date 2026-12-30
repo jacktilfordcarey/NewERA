@@ -15,4 +15,8 @@
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\NewERA.POS.Core\NewERA.POS.Core.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace NewERA.POS.Native;
+namespace NewERA.POS;
 
 public sealed class MenuItem
 {
@@ -72,7 +72,7 @@ public sealed class SavedOrder
 /// The amounts for an order. The discount applies to food only. The service charge applies to the whole
 /// order, food and drinks, before the discount, so the same percentage of each matches on a food-only order.
 /// </summary>
-internal readonly record struct Bill(decimal Subtotal, decimal Food, decimal Discount, decimal ServiceCharge)
+public readonly record struct Bill(decimal Subtotal, decimal Food, decimal Discount, decimal ServiceCharge)
 {
     public decimal Drinks => Subtotal - Food;
     public decimal Total => Subtotal - Discount + ServiceCharge;
@@ -93,7 +93,7 @@ internal readonly record struct Bill(decimal Subtotal, decimal Food, decimal Dis
         Math.Round(amount * percent / 10m, MidpointRounding.AwayFromZero) / 10m;
 }
 
-internal static class Categories
+public static class Categories
 {
     private static readonly Dictionary<string, string> Translations = new(StringComparer.Ordinal)
     {
