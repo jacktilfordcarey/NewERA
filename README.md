@@ -40,7 +40,7 @@ Instructions for employees, in English and Chinese: [Staff Guide](<dist-native/N
 | Receipt | Printer | Contents |
 | --- | --- | --- |
 | Front of house | 1 | **外卖 TAKEAWAY** or **桌号 TABLE n** in bold, takeaway name and phone, every item in Chinese with English in small, note and total |
-| Customer | 1 | Restaurant name, VAT number, table or takeaway details, every item in English with its price, note, subtotal, discount, VAT (the service charge) and total; printed 15% larger than the other receipts' body text |
+| Customer | 1 | Restaurant name, VAT number, table or takeaway details, every item in English with its price, note, subtotal, discount, VAT (the service charge) and total; printed 25% larger than the other receipts' body text |
 | Kitchen (2 copies) | 2 | The same heading as front of house, food only, in Chinese with English in small, and the note; no prices. Drink-only orders are skipped |
 
 ## Tables
