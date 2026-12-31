@@ -16,7 +16,7 @@ internal sealed class Receipt
     private static readonly Font CustomerName = new("Microsoft YaHei", 13, FontStyle.Bold);
 
     private const float Indent = 20;
-    private const float CustomerScale = 1.20F;
+    private const float CustomerScale = 0.96F;
 
     private const string CompanyName = "NEWERA Brighton Ltd";
     private const string VatNumber = "246648184";

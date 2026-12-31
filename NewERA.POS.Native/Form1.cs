@@ -866,7 +866,7 @@ public partial class Form1 : Form
 
         try
         {
-            Receipt.ForOpenTable(open).Print(receiptPrinter, $"NewERA POS Table {table} Customer Receipt", compact: true);
+            Receipt.ForOpenTable(open).Print(receiptPrinter, $"NewERA POS Table {table} Customer Receipt");
             status.Text = T($"桌号 {table} 顾客小票已发送", $"Table {table} customer receipt sent");
             MessageBox.Show(owner, T("顾客小票已发送至打印机 1。", "Customer receipt sent to printer 1."), "NewERA POS", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }

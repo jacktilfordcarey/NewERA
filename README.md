@@ -40,12 +40,12 @@ Instructions for employees, in English and Chinese: [Staff Guide](<dist-native/N
 | Receipt | Printer | Contents |
 | --- | --- | --- |
 | Front of house | 1 | **外卖 TAKEAWAY** or **桌号 TABLE n** in bold, takeaway name and phone, every item in Chinese with English in small, note and total |
-| Customer | 1 | Restaurant name, VAT number, table or takeaway details, every item in English with its price, note, subtotal, discount, VAT (the service charge) and total; printed 20% larger than the other receipts' body text |
+| Customer | 1 | Restaurant name, VAT number, table or takeaway details, every item in English with its price, note, subtotal, discount, VAT (the service charge) and total; table receipts and reprints use the same text size |
 | Kitchen (2 copies) | 2 | The same heading as front of house, food only, in Chinese with English in small, and the note; no prices. Drink-only orders are skipped |
 
 ## Tables
 
-Tap the table button on the order panel to open the table picker. Free tables are white; a table with an unpaid bill is red and shows the amount owed. Tapping a busy table lets you **view or change the order**, print one compact customer receipt for the table, or mark it **paid**, which frees it. The customer receipt prints on printer 1 at 60% font scale. Takeaway orders never make a table busy.
+Tap the table button on the order panel to open the table picker. Free tables are white; a table with an unpaid bill is red and shows the amount owed. Tapping a busy table lets you **view or change the order**, print one customer receipt for the table, or mark it **paid**, which frees it. The customer receipt prints on printer 1 at the same size as a customer receipt reprint. Takeaway orders never make a table busy.
 
 ### Changing a placed order
 
