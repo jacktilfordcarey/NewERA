@@ -52,7 +52,7 @@ Tap the table button on the order panel to open the table picker. Free tables ar
 **View or change the order** puts the placed order on the order panel, where dishes, quantities, prices, the note, discount and service charge can all be changed. A table has one order: dishes tapped in before choosing a busy table are added to it. **Save changes & Print** keeps the same order number and prints:
 
 - printer 1: an updated front-of-house slip (no customer receipt; print that from the table when the bill is wanted)
-- printer 2: two copies of only what changed (**取消 CANCEL**, **改 ALTER** for different add-ons, **加菜 ADD**, and the note). Nothing prints in the kitchen for drink or price changes.
+- printer 2: two copies showing the table details and only what changed (**取消 CANCEL**, **改 ALTER** for different add-ons, **加菜 ADD**, and changes to the note). Nothing prints in the kitchen for drink or price changes.
 
 **Discard** leaves the placed order as it was. Saving with every line removed cancels the order, frees the table and leaves it out of the end-of-day figures. Takeaway orders cannot be changed.
 

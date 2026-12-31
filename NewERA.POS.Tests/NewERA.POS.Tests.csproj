@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
@@ -9,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\NewERA.POS.Core\NewERA.POS.Core.csproj" />
+    <ProjectReference Include="..\NewERA.POS.Native\NewERA.POS.Native.csproj" />
     <ProjectReference Include="..\NewERA.POS.Server\NewERA.POS.Server.csproj" />
   </ItemGroup>
 

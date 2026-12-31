@@ -101,10 +101,13 @@ internal sealed class Receipt
             }
             receipt.Rule();
         }
-        if (noteChanged && string.IsNullOrWhiteSpace(after.Note))
-            receipt.Add("备注取消 / Note removed", Item);
-        else
-            receipt.AddNote(after.Note, noteChanged ? "新备注 / New note" : "备注 / Note");
+        if (noteChanged)
+        {
+            if (string.IsNullOrWhiteSpace(after.Note))
+                receipt.Add("备注取消 / Note removed", Item);
+            else
+                receipt.AddNote(after.Note, "新备注 / New note");
+        }
         return receipt;
     }
 

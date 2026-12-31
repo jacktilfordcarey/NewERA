@@ -19,4 +19,8 @@
     <ProjectReference Include="..\NewERA.POS.Core\NewERA.POS.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <InternalsVisibleTo Include="NewERA.POS.Tests" />
+  </ItemGroup>
+
 </Project>
